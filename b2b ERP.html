@@ -1,1057 +1,328 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B2B ERP System</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>B2B ERP</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --border: #cbd5e1;
-      --border-light: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-soft: #94a3b8;
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
-      --primary-soft: #dbeafe;
-      --success: #047857;
-      --success-soft: #d1fae5;
-      --warning: #b45309;
-      --warning-soft: #fef3c7;
-      --danger: #b91c1c;
-      --danger-soft: #fee2e2;
-      --wa: #16a34a;
-      --wa-hover: #15803d;
       --sidebar-bg: #0f172a;
-      --sidebar-text: #cbd5e1;
-      --sidebar-active: #1e293b;
+      --sidebar-text: #e2e8f0;
+      --danger: #dc2626;
+      --success: #059669;
     }
-
-    html.dark {
-      --bg: #020617;
-      --surface: #0f172a;
-      --surface-2: #1e293b;
-      --border: #334155;
-      --border-light: #1e293b;
-      --text: #f8fafc;
-      --text-muted: #cbd5e1;
-      --text-soft: #64748b;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.18);
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.18);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.18);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.18);
-      --wa: #22c55e;
-      --wa-hover: #16a34a;
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #1f2937;
       --sidebar-bg: #020617;
-      --sidebar-active: #0f172a;
     }
-
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-    }
-    .tabular { font-variant-numeric: tabular-nums; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-
-    /* App Shell */
-    .app-shell { display: flex; min-height: 100vh; width: 100%; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
     .sidebar {
-      width: 268px;
-      background: var(--sidebar-bg);
-      color: var(--sidebar-text);
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-      border-right: 1px solid #1e293b;
-      transition: transform 0.2s ease, width 0.2s ease;
-      z-index: 50;
+      width: 240px; background: var(--sidebar-bg); color: var(--sidebar-text);
+      padding: 16px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;
     }
-    .sidebar.collapsed { width: 0; overflow: hidden; border-right: none; }
+    .sidebar h2 { font-size: 16px; margin: 0 0 12px; color: #fff; }
     .nav-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: var(--sidebar-text);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.15s, color 0.15s;
-      margin-bottom: 2px;
+      background: transparent; border: none; color: var(--sidebar-text);
+      text-align: left; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 14px;
     }
-    .nav-btn:hover { background: var(--sidebar-active); color: #fff; }
-    .nav-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
-
-    .surface-card {
-      background: var(--surface);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    .nav-btn:hover, .nav-btn.active { background: #1e293b; color: #fff; }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .surface-head {
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border-light);
+    .topbar-left { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      background: var(--primary); color: #fff; border: none; padding: 8px 14px;
+      border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
     }
-    .erp-input, .erp-textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12.5px;
-      outline: none;
+    .btn:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
     }
-    .erp-input::placeholder, .erp-textarea::placeholder {
-      color: var(--text-soft);
-      opacity: 0.85;
-      font-style: italic;
+    .content { padding: 16px; max-width: 1100px; width: 100%; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
     }
-    .erp-input:focus, .erp-textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px var(--primary-soft);
+    .card-title { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .card-value { font-size: 24px; font-weight: 700; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--bg); color: var(--text); font-size: 14px; margin-top: 4px;
     }
-
-    .erp-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.14s;
-      white-space: nowrap;
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; }
+    .hidden { display: none !important; }
+    .lang-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .lang-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); cursor: pointer; font-size: 13px;
     }
-    .erp-btn:hover:not(:disabled) { background: var(--surface-2); }
-    .erp-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .erp-btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .erp-btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
-    .erp-btn-success { background: var(--success); border-color: var(--success); color: #fff; }
-    .erp-btn-wa { background: var(--wa); border-color: var(--wa); color: #fff; }
-    .erp-btn-wa:hover:not(:disabled) { background: var(--wa-hover); }
-    .erp-btn-danger { background: var(--danger-soft); border-color: #fca5a5; color: var(--danger); }
-    .erp-btn-danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; }
-
-    table.erp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    table.erp-table th {
-      background: var(--surface-2);
-      color: var(--text-muted);
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 9px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    table.erp-table td {
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border-light);
-      vertical-align: middle;
-    }
-    table.erp-table tr:last-child td { border-bottom: none; }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-    }
-    .badge-success { background: var(--success-soft); color: var(--success); }
-    .badge-warning { background: var(--warning-soft); color: var(--warning); }
-    .badge-danger { background: var(--danger-soft); color: var(--danger); }
-    .badge-primary { background: var(--primary-soft); color: var(--primary); }
-
-    .dropzone {
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      text-align: center;
-      background: var(--surface-2);
-      cursor: pointer;
-    }
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.6);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      width: 100%;
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .sb-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 40;
-    }
-    .sb-overlay.open { display: block; }
-
-    @media (max-width: 1024px) {
-      .sidebar {
-        position: fixed;
-        top: 0; left: 0; bottom: 0;
-        transform: translateX(-100%);
-      }
-      .sidebar.open { transform: translateX(0); width: 268px; }
-    }
-
-    /* Clean A4 Print Layout */
-    .print-doc { color: #000; background: #fff; font-family: Arial, sans-serif; font-size: 11px; line-height: 1.45; }
-    .print-doc table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 10px; }
-    .print-doc th, .print-doc td { border: 1px solid #000; padding: 6px 8px; color: #000; background: #fff; }
-    .print-doc th { background: #e5e7eb !important; font-weight: 700; }
-    .print-box { border: 1px solid #000; padding: 8px 10px; margin-top: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    @media print {
-      @page { size: A4 portrait; margin: 10mm; }
-      body * { visibility: hidden !important; }
-      #print-area, #print-area * { visibility: visible !important; }
-      #print-area {
-        position: fixed !important;
-        inset: 0 !important;
-        width: 100% !important;
-        background: #fff !important;
-        color: #000 !important;
-        padding: 0 !important;
-        overflow: visible !important;
-      }
-      .no-print { display: none !important; }
+    .lang-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; left: -260px; top: 0; bottom: 0; z-index: 50; transition: 0.2s; }
+      .sidebar.open { left: 0; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Mobile Sidebar Overlay -->
-    <div id="sb-overlay" class="sb-overlay" onclick="toggleMobileSidebar(false)"></div>
+  <aside class="sidebar" id="sidebar">
+    <h2 id="sideCompany">Your Company Name</h2>
+    <button class="nav-btn active" onclick="navigate('dashboard')">Dashboard</button>
+    <button class="nav-btn" onclick="navigate('sales')">Sales / Tax Invoices</button>
+    <button class="nav-btn" onclick="navigate('receipts')">Cash Receipts (Sanad)</button>
+    <button class="nav-btn" onclick="navigate('purchases')">Raw Material Purchases</button>
+    <button class="nav-btn" onclick="navigate('inventory')">Inventory SKUs</button>
+    <button class="nav-btn" onclick="navigate('manual')">User Manual (4 Languages)</button>
+    <button class="nav-btn" onclick="navigate('settings')">Settings</button>
+  </aside>
 
-    <!-- Collapsible Left Sidebar -->
-    <aside id="sidebar" class="sidebar">
-      <div class="h-16 px-4 flex items-center justify-between border-b border-slate-800 shrink-0">
-        <div class="flex items-center gap-3 min-w-0">
-          <div id="sb-logo" class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">ERP</div>
-          <div class="min-w-0">
-            <div id="sb-company" class="text-sm font-bold text-white truncate">B2B ERP System</div>
-            <div id="sb-branch-sub" class="text-[11px] text-slate-400 truncate">White-Label Edition</div>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-outline" onclick="toggleSidebar()">☰</button>
+        <button class="btn-outline" onclick="goBack()">←</button>
+        <button class="btn-outline" onclick="goForward()">→</button>
+      </div>
+      <button class="btn-outline" onclick="toggleDark()" id="darkBtn">Dark</button>
+    </header>
+
+    <main class="content">
+      <section id="view-dashboard">
+        <h1 style="margin:0 0 4px;">Dashboard</h1>
+        <p id="dashSubtitle" style="margin:0 0 12px;color:var(--muted);">Your Company Name · Main Branch</p>
+        <button class="btn" onclick="navigate('manual')">User Manual (4 Languages)</button>
+        <div class="grid">
+          <div class="card">
+            <div class="card-title">TOTAL SALES</div>
+            <div class="card-value" style="color:var(--primary);" id="statSales">SAR 0.00</div>
+            <div class="card-sub" id="statSalesSub">0 Tax Invoices</div>
+          </div>
+          <div class="card">
+            <div class="card-title">CASH RECEIPTS (SANAD)</div>
+            <div class="card-value" style="color:var(--success);" id="statReceipts">SAR 0.00</div>
+            <div class="card-sub" id="statReceiptsSub">0 Receipts</div>
+          </div>
+          <div class="card">
+            <div class="card-title">RAW MATERIAL PURCHASES</div>
+            <div class="card-value" style="color:#d97706;" id="statPurchases">SAR 0.00</div>
+            <div class="card-sub" id="statPurchasesSub">0 Bills</div>
+          </div>
+          <div class="card">
+            <div class="card-title">INVENTORY SKUS</div>
+            <div class="card-value" id="statSkus">0</div>
+            <div class="card-sub" id="statSkusSub">0 Finished · 0 Raw</div>
           </div>
         </div>
-        <button type="button" class="lg:hidden text-slate-300 hover:text-white text-xl px-2" onclick="toggleMobileSidebar(false)">&times;</button>
-      </div>
+      </section>
 
-      <nav class="flex-1 overflow-y-auto px-2.5 py-3 space-y-4">
-        <div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-3 mb-1">Overview</div>
-          <button class="nav-btn" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</button>
+      <section id="view-sales" class="hidden">
+        <h2>Sales / Tax Invoices</h2>
+        <div class="card">
+          <label>Customer Name<input id="saleCustomer" placeholder="Enter customer name" /></label>
+          <label>Amount (SAR)<input id="saleAmount" type="number" step="0.01" placeholder="0.00" /></label>
+          <button class="btn" style="margin-top:12px;" onclick="addSale()">Add Tax Invoice</button>
         </div>
-
-        <div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-3 mb-1">Procurement &amp; Stock</div>
-          <button class="nav-btn" data-tab="raw-purchase" onclick="switchTab('raw-purchase')">Raw Material &amp; Bill Scan</button>
-          <button class="nav-btn" data-tab="inventory" onclick="switchTab('inventory')">Inventory &amp; Stock</button>
-          <button class="nav-btn" data-tab="transfers" onclick="switchTab('transfers')">Stock Transfer (Indoor)</button>
+        <div class="card" style="margin-top:14px;">
+          <table><thead><tr><th>Customer</th><th>Amount</th><th>VAT</th><th>Total</th></tr></thead><tbody id="salesBody"></tbody></table>
         </div>
+      </section>
 
-        <div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-3 mb-1">Sales &amp; Financials</div>
-          <button class="nav-btn" data-tab="invoicing" onclick="switchTab('invoicing')">Inv. By Dragging Orders</button>
-          <button class="nav-btn" data-tab="sanad" onclick="switchTab('sanad')">Financial Trans. (Sanad)</button>
+      <section id="view-receipts" class="hidden">
+        <h2>Cash Receipts (Sanad)</h2>
+        <div class="card">
+          <label>Received From<input id="recFrom" placeholder="Enter name" /></label>
+          <label>Amount (SAR)<input id="recAmount" type="number" step="0.01" placeholder="0.00" /></label>
+          <button class="btn" style="margin-top:12px;" onclick="addReceipt()">Save Receipt</button>
         </div>
-
-        <div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-3 mb-1">Reports &amp; Audit</div>
-          <button class="nav-btn" data-tab="aging" onclick="switchTab('aging')">Clients Aging Report</button>
-          <button class="nav-btn" data-tab="repcard" onclick="switchTab('repcard')">Rep. Bal. Client Card</button>
-          <button class="nav-btn" data-tab="journal" onclick="switchTab('journal')">Sales Journal</button>
+        <div class="card" style="margin-top:14px;">
+          <table><thead><tr><th>From</th><th>Amount</th></tr></thead><tbody id="receiptsBody"></tbody></table>
         </div>
+      </section>
 
-        <div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-3 mb-1">Comms, Help &amp; System</div>
-          <button class="nav-btn" data-tab="whatsapp" onclick="switchTab('whatsapp')">WhatsApp Direct Hub</button>
-          <button class="nav-btn" data-tab="manual" onclick="switchTab('manual')">User Manual (4 Languages)</button>
-          <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">Settings</button>
+      <section id="view-purchases" class="hidden">
+        <h2>Raw Material Purchases</h2>
+        <div class="card">
+          <label>Supplier Name<input id="purSupplier" placeholder="Enter supplier name" /></label>
+          <label>Amount (SAR)<input id="purAmount" type="number" step="0.01" placeholder="0.00" /></label>
+          <button class="btn" style="margin-top:12px;" onclick="addPurchase()">Add Purchase Bill</button>
         </div>
-      </nav>
-
-      <div class="px-4 py-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
-        <span id="sb-footer-branch" class="truncate">Main Branch</span>
-        <span id="sb-tax-pill" class="badge badge-success">SAR · 15%</span>
-      </div>
-    </aside>
-
-    <!-- Main Area -->
-    <div class="flex-1 flex flex-col min-w-0">
-      <!-- Top Header Bar -->
-      <header class="h-16 sticky top-0 z-30 flex items-center justify-between gap-2 px-3 sm:px-5 border-b" style="background: var(--surface); border-color: var(--border-light);">
-        <div class="flex items-center gap-2">
-          <!-- Collapse / Mobile Menu Button -->
-          <button type="button" class="erp-btn px-2.5 py-1.5" onclick="handleSidebarToggle()" title="Toggle Sidebar">☰</button>
-          <!-- Working Back / Forward History Buttons -->
-          <div class="flex items-center gap-1 p-0.5 rounded-lg border" style="background: var(--surface-2); border-color: var(--border-light);">
-            <button type="button" id="btn-back" class="erp-btn px-2.5 py-1 border-0 bg-transparent" onclick="goBack()" disabled title="Back (Alt + ←)">←</button>
-            <button type="button" id="btn-fwd" class="erp-btn px-2.5 py-1 border-0 bg-transparent" onclick="goForward()" disabled title="Forward (Alt + →)">→</button>
-          </div>
-          <span id="header-page-title" class="hidden sm:inline-block font-bold text-sm ml-1 truncate">Dashboard</span>
+        <div class="card" style="margin-top:14px;">
+          <table><thead><tr><th>Supplier</th><th>Amount</th></tr></thead><tbody id="purchasesBody"></tbody></table>
         </div>
+      </section>
 
-        <div class="flex items-center gap-2">
-          <button type="button" class="erp-btn text-xs" onclick="toggleTheme()" id="theme-btn">Dark</button>
-          <span id="top-branch-pill" class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border" style="background: var(--surface-2); border-color: var(--border-light);">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span id="top-branch-text">Main · SAR</span>
-          </span>
+      <section id="view-inventory" class="hidden">
+        <h2>Inventory SKUs</h2>
+        <div class="card">
+          <label>Item Name<input id="skuName" placeholder="Enter item name" /></label>
+          <label>Type<select id="skuType"><option value="Finished">Finished</option><option value="Raw">Raw</option></select></label>
+          <label>Quantity<input id="skuQty" type="number" placeholder="0" /></label>
+          <button class="btn" style="margin-top:12px;" onclick="addSku()">Add SKU</button>
         </div>
-      </header>
+        <div class="card" style="margin-top:14px;">
+          <table><thead><tr><th>Item</th><th>Type</th><th>Qty</th></tr></thead><tbody id="skuBody"></tbody></table>
+        </div>
+      </section>
 
-      <!-- Dynamic Content Container -->
-      <main id="main-content" class="flex-1 p-4 sm:p-6 max-w-[1520px] w-full mx-auto"></main>
-    </div>
+      <section id="view-manual" class="hidden">
+        <h2>User Manual (4 Languages)</h2>
+        <div class="lang-tabs">
+          <button class="lang-btn active" onclick="setLang('ta', this)">தமிழ்</button>
+          <button class="lang-btn" onclick="setLang('ar', this)">العربية</button>
+          <button class="lang-btn" onclick="setLang('hi', this)">हिन्दी</button>
+          <button class="lang-btn" onclick="setLang('en', this)">English</button>
+        </div>
+        <div class="card" id="manualContent"></div>
+      </section>
+
+      <section id="view-settings" class="hidden">
+        <h2>Settings</h2>
+        <div class="card">
+          <label>Company Name<input id="setCompany" placeholder="Your Company Name" /></label>
+          <label>Branch Name<input id="setBranch" placeholder="Main Branch" /></label>
+          <label>Tax / VAT Number<input id="setTaxNo" placeholder="Enter VAT number" /></label>
+          <label>VAT Percentage (%)<input id="setVat" type="number" step="0.01" placeholder="15" /></label>
+          <button class="btn" style="margin-top:12px;" onclick="saveSettings()">Save Settings</button>
+        </div>
+      </section>
+    </main>
   </div>
-
-  <!-- A4 Print Preview Modal -->
-  <div id="print-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('print-modal')">
-    <div class="modal-box max-w-4xl">
-      <div class="surface-head px-4 py-3 flex items-center justify-between no-print">
-        <div class="flex items-center gap-3">
-          <button type="button" class="erp-btn text-xs" onclick="closeModal('print-modal')">← Close</button>
-          <strong class="text-sm">A4 Print Preview</strong>
-        </div>
-        <button type="button" class="erp-btn erp-btn-primary text-xs" onclick="window.print()">Print A4</button>
-      </div>
-      <div id="print-area" class="p-6 overflow-y-auto print-doc"></div>
-    </div>
-  </div>
-
-  <!-- Confirm Clear Data Modal (Inside Settings -> Danger Zone) -->
-  <div id="confirm-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('confirm-modal')">
-    <div class="modal-box max-w-md">
-      <div class="surface-head px-4 py-3">
-        <strong class="text-sm">Confirm: Clear All Data</strong>
-      </div>
-      <div class="p-5">
-        <p class="text-sm mb-4" style="color: var(--text-muted);">
-          This will permanently erase all saved records in <code class="mono">b2b_erp_app</code> and reset the application to a clean slate. Are you sure?
-        </p>
-        <div class="flex justify-end gap-2">
-          <button type="button" class="erp-btn" onclick="closeModal('confirm-modal')">Cancel</button>
-          <button type="button" class="erp-btn erp-btn-danger-solid" onclick="executeClearAllData()">Yes, Clear All Data</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Container -->
-  <div id="toasts" class="fixed bottom-4 right-4 z-[200] flex flex-col gap-2"></div>
 
   <script>
-    // Isolated localStorage persistence key
-    var STORAGE_KEY = 'b2b_erp_app';
+    const STORAGE_KEY = 'b2b_erp_app';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+      settings: { company: '', branch: '', taxNo: '', vat: 15 },
+      sales: [], receipts: [], purchases: [], skus: []
+    };
+    let historyStack = ['dashboard'], historyIndex = 0;
 
-    var activeTab = 'dashboard';
-    var historyStack = ['dashboard'];
-    var historyIndex = 0;
-    var inventorySubTab = 'finished';
-    var manualLang = 'ta'; // 'ta' | 'ar' | 'hi' | 'en'
-    var scannedFileMeta = { name: '', type: '', dataUrl: '' };
-
-    function esc(s) {
-      return String(s == null ? '' : s)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-    function num(n, d) {
-      var dec = d === undefined ? 2 : d;
-      return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    }
-    function getCur() { return (state.settings && state.settings.currency) ? state.settings.currency : 'SAR'; }
-    function getVatRate() {
-      var v = state.settings && state.settings.vatRate;
-      return (v === '' || v === undefined || v === null) ? 15 : Number(v);
-    }
-    function money(n) { return getCur() + ' ' + num(n, 2); }
-    function getCompanyDisplay() { return (state.settings && state.settings.companyName) ? state.settings.companyName : 'Your Company Name'; }
-    function getBranchDisplay() { return (state.settings && state.settings.branchName) ? state.settings.branchName : 'Main Branch'; }
-
-    function createEmptyState() {
-      return {
-        settings: { companyName: '', branchName: '', logoInitials: '', currency: '', vatRate: '', vatNo: '' },
-        rawPurchases: [],
-        rawInventory: [],
-        items: [],
-        transfers: [],
-        issueOrders: [],
-        invoices: [],
-        sanads: [],
-        clients: [],
-        reps: []
-      };
-    }
-
-    function loadState() {
-      try {
-        var raw = window.localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          var base = createEmptyState();
-          return Object.assign(base, parsed, { settings: Object.assign(base.settings, parsed.settings || {}) });
-        }
-      } catch (e) {}
-      return createEmptyState();
-    }
-
-    var state = loadState();
-    function saveState() {
-      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
-
-    function toast(msg, type) {
-      var wrap = document.getElementById('toasts');
-      var el = document.createElement('div');
-      el.className = 'px-4 py-2.5 rounded-lg text-white text-xs font-semibold shadow-lg';
-      el.style.background = type === 'error' ? '#b91c1c' : (type === 'info' ? '#334155' : '#047857');
-      el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 2800);
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-    function toggleMobileSidebar(open) {
-      document.getElementById('sidebar').classList.toggle('open', open);
-      document.getElementById('sb-overlay').classList.toggle('open', open);
-    }
-
-    function handleSidebarToggle() {
-      if (window.innerWidth <= 1024) {
-        var isOpen = document.getElementById('sidebar').classList.contains('open');
-        toggleMobileSidebar(!isOpen);
-      } else {
-        document.getElementById('sidebar').classList.toggle('collapsed');
-      }
-    }
-
-    function toggleTheme() {
-      var isDark = document.documentElement.classList.toggle('dark');
-      document.getElementById('theme-btn').textContent = isDark ? 'Light' : 'Dark';
-    }
-
-    var TITLES = {
-      'dashboard': 'Dashboard',
-      'raw-purchase': 'Raw Material & Auto Bill Scanner',
-      'inventory': 'Inventory & Stock Management',
-      'transfers': 'Stock Transfer (Indoor)',
-      'invoicing': 'Inv. By Dragging Orders',
-      'sanad': 'Financial Trans. (Sanad - Doc Type 18)',
-      'aging': 'Clients Aging Report',
-      'repcard': 'Rep. Bal. Client Card',
-      'journal': 'Sales Journal',
-      'whatsapp': 'WhatsApp Direct Share Hub',
-      'manual': 'User Manual (4 Languages)',
-      'settings': 'Settings'
+    const manuals = {
+      ta: '<h3>தமிழ் வழிகாட்டி</h3><ol><li><b>Settings:</b> முதலில் Settings பகுதிக்குச் சென்று உங்கள் கம்பெனி பெயர், கிளை, வரி எண் மற்றும் 15% VAT சேமிக்கவும்.</li><li><b>Sales:</b> வாடிக்கையாளர் பில் போட Sales / Tax Invoices பகுதியைத் திறக்கவும்.</li><li><b>Receipts:</b> பணம் பெற்ற விவரங்களை Cash Receipts (Sanad)-இல் சேமிக்கவும்.</li><li><b>Purchases & Inventory:</b> மூலப்பொருள் வாங்கியதை Purchases-லும், சரக்கு இருப்பை Inventory-லும் பதிவு செய்யவும்.</li></ol>',
+      ar: '<div dir="rtl"><h3>دليل الاستخدام (العربية)</h3><ol><li><b>الإعدادات (Settings):</b> أدخل اسم الشركة، الفرع، الرقم الضريبي، ونسبة الضريبة 15% ثم اضغط حفظ.</li><li><b>المبيعات (Sales):</b> أضف فواتير الضريبة للعملاء.</li><li><b>سندات القبض (Receipts):</b> سجل المبالغ المستلمة.</li><li><b>المشتريات والمخزون:</b> تابع مشتريات المواد الخام والمخزون.</li></ol></div>',
+      hi: '<h3>उपयोगकर्ता मार्गदर्शिका (हिन्दी)</h3><ol><li><b>Settings:</b> सबसे पहले कंपनी का नाम, ब्रांच, टैक्स नंबर और 15% VAT सेव करें।</li><li><b>Sales:</b> ग्राहकों के टैक्स इनवॉइस जोड़ें।</li><li><b>Receipts:</b> प्राप्त नकद रसीदें दर्ज करें।</li><li><b>Purchases & Inventory:</b> कच्चे माल की खरीद और स्टॉक यहाँ ट्रैक करें।</li></ol>',
+      en: '<h3>User Manual (English)</h3><ol><li><b>Settings:</b> Enter your Company Name, Branch, Tax/VAT Number, and VAT % (e.g., 15%) and click Save.</li><li><b>Sales:</b> Record customer Tax Invoices with automatic VAT calculation.</li><li><b>Cash Receipts (Sanad):</b> Track all incoming payments.</li><li><b>Purchases & Inventory:</b> Log raw material bills and manage finished/raw SKUs.</li></ol>'
     };
 
-    function switchTab(tab, push) {
-      if (push === undefined) push = true;
-      if (push && tab !== historyStack[historyIndex]) {
+    function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); }
+    function navigate(view, push = true) {
+      document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('view-' + view).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (push) {
         historyStack = historyStack.slice(0, historyIndex + 1);
-        historyStack.push(tab);
+        historyStack.push(view);
         historyIndex = historyStack.length - 1;
       }
-      activeTab = tab;
-      if (window.innerWidth <= 1024) toggleMobileSidebar(false);
-
-      document.querySelectorAll('.nav-btn').forEach(function(b) {
-        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
-      });
-      document.getElementById('btn-back').disabled = historyIndex <= 0;
-      document.getElementById('btn-fwd').disabled = historyIndex >= historyStack.length - 1;
-      document.getElementById('header-page-title').textContent = TITLES[tab] || 'Dashboard';
-      render();
+      document.getElementById('sidebar').classList.remove('open');
     }
-
-    function goBack() {
-      if (historyIndex > 0) {
-        historyIndex--;
-        switchTab(historyStack[historyIndex], false);
-      }
+    function goBack() { if (historyIndex > 0) { historyIndex--; navigate(historyStack[historyIndex], false); } }
+    function goForward() { if (historyIndex < historyStack.length - 1) { historyIndex++; navigate(historyStack[historyIndex], false); } }
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      document.getElementById('darkBtn').textContent = document.body.classList.contains('dark') ? 'Light' : 'Dark';
     }
-
-    function goForward() {
-      if (historyIndex < historyStack.length - 1) {
-        historyIndex++;
-        switchTab(historyStack[historyIndex], false);
-      }
+    function setLang(code, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('manualContent').innerHTML = manuals[code];
     }
-
-    document.addEventListener('keydown', function(e) {
-      if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); goBack(); }
-      else if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); goForward(); }
-      else if (e.key === 'Escape') { closeModal('print-modal'); closeModal('confirm-modal'); }
-    });
-
-    function syncBranding() {
-      var comp = (state.settings && state.settings.companyName) ? state.settings.companyName : 'B2B ERP System';
-      var logo = (state.settings && state.settings.logoInitials) ? state.settings.logoInitials.slice(0, 3).toUpperCase() : 'ERP';
-      var br = getBranchDisplay();
-      var cur = getCur();
-      var vr = getVatRate();
-      document.getElementById('sb-logo').textContent = logo;
-      document.getElementById('sb-company').textContent = comp;
-      document.getElementById('sb-branch-sub').textContent = state.settings.companyName ? br : 'White-Label Edition';
-      document.getElementById('sb-footer-branch').textContent = br;
-      document.getElementById('sb-tax-pill').textContent = cur + ' · ' + vr + '%';
-      document.getElementById('top-branch-text').textContent = br + ' · ' + cur;
-      document.title = comp + ' — B2B ERP';
+    function saveSettings() {
+      state.settings.company = document.getElementById('setCompany').value.trim();
+      state.settings.branch = document.getElementById('setBranch').value.trim();
+      state.settings.taxNo = document.getElementById('setTaxNo').value.trim();
+      state.settings.vat = parseFloat(document.getElementById('setVat').value) || 0;
+      persist();
+      alert('Settings saved!');
     }
-
-    function openWhatsAppLink(phone, message) {
-      var clean = String(phone || '').replace(/[^0-9]/g, '');
-      window.open('https://wa.me/' + clean + '?text=' + encodeURIComponent(message || ''), '_blank', 'noopener,noreferrer');
+    function addSale() {
+      const c = document.getElementById('saleCustomer').value.trim();
+      const a = parseFloat(document.getElementById('saleAmount').value) || 0;
+      if (!c || a <= 0) return;
+      const vat = +(a * (state.settings.vat || 0) / 100).toFixed(2);
+      state.sales.push({ customer: c, amount: a, vat, total: +(a + vat).toFixed(2) });
+      document.getElementById('saleCustomer').value = '';
+      document.getElementById('saleAmount').value = '';
+      persist();
     }
-    function quickWA(name, phone, text) {
-      state.prefillWA = { name: name || '', phone: phone || '', message: text || '' };
-      switchTab('whatsapp');
+    function addReceipt() {
+      const f = document.getElementById('recFrom').value.trim();
+      const a = parseFloat(document.getElementById('recAmount').value) || 0;
+      if (!f || a <= 0) return;
+      state.receipts.push({ from: f, amount: a });
+      document.getElementById('recFrom').value = '';
+      document.getElementById('recAmount').value = '';
+      persist();
     }
-
+    function addPurchase() {
+      const s = document.getElementById('purSupplier').value.trim();
+      const a = parseFloat(document.getElementById('purAmount').value) || 0;
+      if (!s || a <= 0) return;
+      state.purchases.push({ supplier: s, amount: a });
+      document.getElementById('purSupplier').value = '';
+      document.getElementById('purAmount').value = '';
+      persist();
+    }
+    function addSku() {
+      const n = document.getElementById('skuName').value.trim();
+      const t = document.getElementById('skuType').value;
+      const q = parseInt(document.getElementById('skuQty').value, 10) || 0;
+      if (!n) return;
+      state.skus.push({ name: n, type: t, qty: q });
+      document.getElementById('skuName').value = '';
+      document.getElementById('skuQty').value = '';
+      persist();
+    }
     function render() {
-      syncBranding();
-      var map = {
-        'dashboard': viewDashboard,
-        'raw-purchase': viewRawPurchase,
-        'inventory': viewInventory,
-        'transfers': viewTransfers,
-        'invoicing': viewInvoicing,
-        'sanad': viewSanad,
-        'aging': viewAging,
-        'repcard': viewRepCard,
-        'journal': viewJournal,
-        'whatsapp': viewWhatsApp,
-        'manual': viewManual,
-        'settings': viewSettings
-      };
-      document.getElementById('main-content').innerHTML = (map[activeTab] || viewDashboard)();
-    }
+      const comp = state.settings.company || 'Your Company Name';
+      const br = state.settings.branch || 'Main Branch';
+      document.getElementById('sideCompany').textContent = comp;
+      document.getElementById('dashSubtitle').textContent = comp + ' · ' + br;
+      document.getElementById('setCompany').value = state.settings.company;
+      document.getElementById('setBranch').value = state.settings.branch;
+      document.getElementById('setTaxNo').value = state.settings.taxNo;
+      document.getElementById('setVat').value = state.settings.vat;
 
-    // 1. DASHBOARD
-    function viewDashboard() {
-      var sales = state.invoices.reduce(function(s, i) { return s + Number(i.netTotal || 0); }, 0);
-      var rcpts = state.sanads.reduce(function(s, x) { return s + Number(x.amount || 0); }, 0);
-      var raw = state.rawPurchases.reduce(function(s, r) { return s + Number(r.total || 0); }, 0);
-      var totalSkus = state.items.length + state.rawInventory.length;
+      const salesSum = state.sales.reduce((s, x) => s + x.total, 0);
+      const recSum = state.receipts.reduce((s, x) => s + x.amount, 0);
+      const purSum = state.purchases.reduce((s, x) => s + x.amount, 0);
+      const finCount = state.skus.filter(x => x.type === 'Finished').length;
+      const rawCount = state.skus.filter(x => x.type === 'Raw').length;
 
-      return '<div class="flex flex-wrap items-center justify-between gap-3 mb-4">'
-        + '<div><h1 class="text-xl font-extrabold">Dashboard</h1><p class="text-xs" style="color:var(--text-muted)">' + esc(getCompanyDisplay()) + ' · ' + esc(getBranchDisplay()) + '</p></div>'
-        + '<button type="button" class="erp-btn erp-btn-primary text-xs" onclick="switchTab(\'manual\')">User Manual (4 Languages)</button>'
-        + '</div>'
-        + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">'
-        + '<div class="surface-card p-4"><div class="text-[11px] font-bold uppercase" style="color:var(--text-muted)">Total Sales</div><div class="text-xl font-extrabold tabular mt-1" style="color:var(--primary)">' + money(sales) + '</div><div class="text-[11px] mt-1" style="color:var(--text-soft)">' + state.invoices.length + ' Tax Invoices</div></div>'
-        + '<div class="surface-card p-4"><div class="text-[11px] font-bold uppercase" style="color:var(--text-muted)">Cash Receipts (Sanad)</div><div class="text-xl font-extrabold tabular mt-1" style="color:var(--success)">' + money(rcpts) + '</div><div class="text-[11px] mt-1" style="color:var(--text-soft)">' + state.sanads.length + ' Receipts</div></div>'
-        + '<div class="surface-card p-4"><div class="text-[11px] font-bold uppercase" style="color:var(--text-muted)">Raw Material Purchases</div><div class="text-xl font-extrabold tabular mt-1" style="color:var(--warning)">' + money(raw) + '</div><div class="text-[11px] mt-1" style="color:var(--text-soft)">' + state.rawPurchases.length + ' Bills</div></div>'
-        + '<div class="surface-card p-4"><div class="text-[11px] font-bold uppercase" style="color:var(--text-muted)">Inventory SKUs</div><div class="text-xl font-extrabold tabular mt-1">' + totalSkus + '</div><div class="text-[11px] mt-1" style="color:var(--text-soft)">' + state.items.length + ' Finished · ' + state.rawInventory.length + ' Raw</div></div>'
-        + '</div>'
-        + '<div class="surface-card mb-4"><div class="surface-head px-4 py-3 font-bold text-sm">Quick Actions</div><div class="p-4 flex flex-wrap gap-2">'
-        + '<button type="button" class="erp-btn erp-btn-primary" onclick="switchTab(\'raw-purchase\')">+ Scan Raw Bill</button>'
-        + '<button type="button" class="erp-btn" onclick="switchTab(\'invoicing\')">+ Issue Order → Invoice</button>'
-        + '<button type="button" class="erp-btn erp-btn-success" onclick="switchTab(\'sanad\')">+ Record Sanad</button>'
-        + '<button type="button" class="erp-btn erp-btn-wa" onclick="switchTab(\'whatsapp\')">WhatsApp Hub</button>'
-        + '<button type="button" class="erp-btn" onclick="switchTab(\'settings\')">Settings</button>'
-        + '</div></div>'
-        + '<div class="surface-card"><div class="surface-head px-4 py-3 font-bold text-sm">Recent Invoices</div><div class="overflow-x-auto"><table class="erp-table"><thead><tr><th>Invoice No</th><th>Date</th><th>Client</th><th style="text-align:right">Net Total</th></tr></thead><tbody>'
-        + (state.invoices.length ? state.invoices.slice(0, 5).map(function(i) {
-            return '<tr><td class="mono font-bold" style="color:var(--primary)">' + esc(i.docNo) + '</td><td>' + esc(i.date) + '</td><td>' + esc(i.clientName) + '</td><td class="tabular font-bold" style="text-align:right">' + money(i.netTotal) + '</td></tr>';
-          }).join('') : '<tr><td colspan="4" class="text-center py-6 italic" style="color:var(--text-soft)">No recent activity yet. Start by configuring Settings or creating an order.</td></tr>')
-        + '</tbody></table></div></div>';
-    }
+      document.getElementById('statSales').textContent = 'SAR ' + salesSum.toFixed(2);
+      document.getElementById('statSalesSub').textContent = state.sales.length + ' Tax Invoices';
+      document.getElementById('statReceipts').textContent = 'SAR ' + recSum.toFixed(2);
+      document.getElementById('statReceiptsSub').textContent = state.receipts.length + ' Receipts';
+      document.getElementById('statPurchases').textContent = 'SAR ' + purSum.toFixed(2);
+      document.getElementById('statPurchasesSub').textContent = state.purchases.length + ' Bills';
+      document.getElementById('statSkus').textContent = state.skus.length;
+      document.getElementById('statSkusSub').textContent = finCount + ' Finished · ' + rawCount + ' Raw';
 
-    // 2. RAW MATERIAL PURCHASE & AUTO BILL SCANNER
-    function viewRawPurchase() {
-      var prev = '';
-      if (scannedFileMeta.dataUrl) {
-        prev = scannedFileMeta.type.indexOf('image/') === 0
-          ? '<img src="' + scannedFileMeta.dataUrl + '" class="max-h-56 mx-auto mt-3 rounded-lg border" alt="Bill Preview" />'
-          : '<div class="mt-3 badge badge-primary">PDF Loaded: ' + esc(scannedFileMeta.name) + '</div>';
-      }
-      return '<div class="mb-4"><h1 class="text-xl font-extrabold">Raw Material Purchase &amp; Auto Bill Scanner</h1><p class="text-xs" style="color:var(--text-muted)">Upload a supplier bill Photo or PDF, preview it, and save directly into raw material inventory</p></div>'
-        + '<div class="surface-card mb-4"><div class="surface-head px-4 py-3 font-bold text-sm">1. Upload Supplier Bill (Photo / PDF)</div><div class="p-4">'
-        + '<div class="dropzone" onclick="document.getElementById(\'raw-bill-input\').click()" ondragover="event.preventDefault();this.classList.add(\'dragover\')" ondragleave="this.classList.remove(\'dragover\')" ondrop="handleBillDrop(event)">'
-        + '<div class="font-bold text-sm mb-1">Click or Drag &amp; Drop Bill (JPG, PNG, PDF)</div>'
-        + '<div class="text-xs" style="color:var(--text-muted)">Instant preview &amp; draft field extraction</div>'
-        + '<input id="raw-bill-input" type="file" accept="image/*,application/pdf" class="hidden" onchange="handleBillFiles(this.files)" />' + prev + '</div>'
-        + '<div class="flex flex-wrap items-center gap-3 mt-3"><button type="button" class="erp-btn erp-btn-primary" onclick="runOCR()">Auto-Extract Bill Details</button><span id="ocr-status" class="text-xs" style="color:var(--text-muted)"></span></div></div></div>'
-        + '<div class="surface-card mb-4"><div class="surface-head px-4 py-3 font-bold text-sm">2. Verify &amp; Save to Inventory</div><div class="p-4"><form id="raw-form" onsubmit="saveRawPurchase(event)">'
-        + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Supplier Name *</label><input name="supplier" class="erp-input" value="" placeholder="e.g. Supplier Name" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Bill No *</label><input name="billNo" class="erp-input mono" value="" placeholder="e.g. BILL-1001" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Date</label><input name="date" type="date" class="erp-input" value="" /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Category</label><input name="category" class="erp-input" value="" placeholder="e.g. Foam / Fabric" /></div></div>'
-        + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Item Code *</label><input name="matCode" class="erp-input mono" value="" placeholder="e.g. RM-001" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Item Name *</label><input name="matName" class="erp-input" value="" placeholder="e.g. Raw Material Item" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Qty *</label><input name="qty" type="number" step="0.01" class="erp-input mono" value="" placeholder="e.g. 50" oninput="calcRawTotal()" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Unit</label><input name="unit" class="erp-input" value="" placeholder="e.g. Sheet / Roll / Kg" /></div></div>'
-        + '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Unit Price *</label><input name="unitPrice" type="number" step="0.01" class="erp-input mono" value="" placeholder="e.g. 45.00" oninput="calcRawTotal()" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Total (Auto)</label><input name="total" class="erp-input mono" value="" placeholder="e.g. 2250.00" /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Reorder Level</label><input name="reorderLevel" type="number" step="0.01" class="erp-input mono" value="" placeholder="e.g. 10" /></div></div>'
-        + '<button type="submit" class="erp-btn erp-btn-success">Save to Raw Material Inventory</button></form></div></div>'
-        + '<div class="surface-card"><div class="overflow-x-auto"><table class="erp-table"><thead><tr><th>Bill No</th><th>Date</th><th>Supplier</th><th>Material</th><th style="text-align:right">Qty</th><th style="text-align:right">Total</th></tr></thead><tbody>'
-        + (state.rawPurchases.length ? state.rawPurchases.map(function(r) {
-            return '<tr><td class="mono font-bold">' + esc(r.billNo) + '</td><td>' + esc(r.date || '-') + '</td><td>' + esc(r.supplier) + '</td><td>' + esc(r.matCode + ' - ' + r.matName) + '</td><td style="text-align:right">' + r.qty + ' ' + esc(r.unit) + '</td><td class="tabular font-bold" style="text-align:right">' + money(r.total) + '</td></tr>';
-          }).join('') : '<tr><td colspan="6" class="text-center py-6 italic" style="color:var(--text-soft)">No raw material purchase bills yet.</td></tr>')
-        + '</tbody></table></div></div>';
+      document.getElementById('salesBody').innerHTML = state.sales.map(x => `<tr><td>${x.customer}</td><td>${x.amount.toFixed(2)}</td><td>${x.vat.toFixed(2)}</td><td>${x.total.toFixed(2)}</td></tr>`).join('');
+      document.getElementById('receiptsBody').innerHTML = state.receipts.map(x => `<tr><td>${x.from}</td><td>${x.amount.toFixed(2)}</td></tr>`).join('');
+      document.getElementById('purchasesBody').innerHTML = state.purchases.map(x => `<tr><td>${x.supplier}</td><td>${x.amount.toFixed(2)}</td></tr>`).join('');
+      document.getElementById('skuBody').innerHTML = state.skus.map(x => `<tr><td>${x.name}</td><td>${x.type}</td><td>${x.qty}</td></tr>`).join('');
     }
-    function handleBillDrop(e) { e.preventDefault(); e.currentTarget.classList.remove('dragover'); handleBillFiles(e.dataTransfer.files); }
-    function handleBillFiles(files) {
-      if (!files || !files[0]) return;
-      var f = files[0], r = new FileReader();
-      r.onload = function(ev) { scannedFileMeta = { name: f.name, type: f.type, dataUrl: ev.target.result }; toast('Bill loaded: ' + f.name, 'info'); render(); };
-      r.readAsDataURL(f);
-    }
-    function calcRawTotal() {
-      var f = document.getElementById('raw-form'); if (!f) return;
-      var q = Number(f.qty.value) || 0, p = Number(f.unitPrice.value) || 0;
-      if (q && p) f.total.value = (q * p).toFixed(2);
-    }
-    function runOCR() {
-      if (!scannedFileMeta.name) return toast('Upload a bill photo or PDF first', 'error');
-      var st = document.getElementById('ocr-status'); if (st) st.textContent = 'Scanning bill...';
-      setTimeout(function() {
-        var f = document.getElementById('raw-form'), base = scannedFileMeta.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
-        if (f) {
-          if (!f.supplier.value) f.supplier.value = base || 'Supplier';
-          if (!f.billNo.value) f.billNo.value = 'BILL-' + String(Math.floor(1000 + Math.random() * 9000));
-          if (!f.date.value) f.date.value = new Date().toISOString().slice(0, 10);
-          if (!f.matCode.value) f.matCode.value = 'RM-' + String(Math.floor(100 + Math.random() * 900));
-          if (!f.unit.value) f.unit.value = 'Sheet';
-        }
-        if (st) st.textContent = 'Draft extracted — please verify Qty, Item & Price before saving.';
-        toast('Bill details drafted for review');
-      }, 350);
-    }
-    function saveRawPurchase(e) {
-      e.preventDefault(); var fd = new FormData(e.target);
-      var qty = Number(fd.get('qty')) || 0, unitPrice = Number(fd.get('unitPrice')) || 0;
-      var total = Number(fd.get('total')) || (qty * unitPrice);
-      var matCode = String(fd.get('matCode')).trim(), matName = String(fd.get('matName')).trim();
-      var unit = String(fd.get('unit') || 'Unit').trim(), category = String(fd.get('category') || 'Raw Material').trim();
-      var reorderLevel = Number(fd.get('reorderLevel')) || 0;
-      state.rawPurchases.unshift({ supplier: String(fd.get('supplier')).trim(), billNo: String(fd.get('billNo')).trim(), date: String(fd.get('date') || ''), category: category, matCode: matCode, matName: matName, qty: qty, unit: unit, unitPrice: unitPrice, total: total });
-      var ex = state.rawInventory.find(function(x) { return x.code === matCode; });
-      if (ex) { ex.stock = Number(ex.stock || 0) + qty; ex.cost = unitPrice; if (reorderLevel) ex.reorderLevel = reorderLevel; }
-      else { state.rawInventory.unshift({ code: matCode, name: matName, category: category, unit: unit, cost: unitPrice, stock: qty, reorderLevel: reorderLevel }); }
-      saveState(); scannedFileMeta = { name: '', type: '', dataUrl: '' }; toast('Saved to Raw Material Inventory'); render();
-    }
-
-    // 3. INVENTORY & STOCK MANAGEMENT
-    function viewInventory() {
-      var tabF = inventorySubTab === 'finished';
-      return '<div class="mb-4"><h1 class="text-xl font-extrabold">Inventory &amp; Stock Management</h1><p class="text-xs" style="color:var(--text-muted)">Manage Finished Goods &amp; Raw Materials stock</p></div>'
-        + '<div class="flex gap-2 mb-3">'
-        + '<button type="button" class="erp-btn ' + (tabF ? 'erp-btn-primary' : '') + '" onclick="inventorySubTab=\'finished\';render();">Finished Goods (' + state.items.length + ')</button>'
-        + '<button type="button" class="erp-btn ' + (!tabF ? 'erp-btn-primary' : '') + '" onclick="inventorySubTab=\'raw\';render();">Raw Materials (' + state.rawInventory.length + ')</button>'
-        + '</div>'
-        + (tabF
-          ? '<div class="surface-card mb-4 p-4"><form onsubmit="saveFinishedItem(event)">'
-            + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">'
-            + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Item Code *</label><input name="code" class="erp-input mono" value="" placeholder="e.g. ITEM-001" required /></div>'
-            + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Item Name *</label><input name="name" class="erp-input" value="" placeholder="e.g. Product Name" required /></div>'
-            + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Unit Price *</label><input name="price" type="number" step="0.01" class="erp-input mono" value="" placeholder="e.g. 400.00" required /></div>'
-            + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Stock Qty *</label><input name="stock" type="number" step="0.01" class="erp-input mono" value="" placeholder="e.g. 20" required /></div></div>'
-            + '<button type="submit" class="erp-btn erp-btn-primary">+ Save Item</button></form></div>'
-            + '<div class="surface-card"><div class="overflow-x-auto"><table class="erp-table"><thead><tr><th>Code</th><th>Item Name</th><th style="text-align:right">Price</th><th style="text-align:right">Stock</th></tr></thead><tbody>'
-            + (state.items.length ? state.items.map(function(i) {
-                return '<tr><td class="mono font-bold" style="color:var(--primary)">' + esc(i.code) + '</td><td>' + esc(i.name) + '</td><td class="tabular" style="text-align:right">' + money(i.price) + '</td><td class="tabular font-bold" style="text-align:right">' + i.stock + '</td></tr>';
-              }).join('') : '<tr><td colspan="4" class="text-center py-6 italic" style="color:var(--text-soft)">No finished items added yet.</td></tr>')
-            + '</tbody></table></div></div>'
-          : '<div class="surface-card"><div class="overflow-x-auto"><table class="erp-table"><thead><tr><th>Code</th><th>Material Name</th><th>Category</th><th style="text-align:right">Last Cost</th><th style="text-align:right">Stock</th></tr></thead><tbody>'
-            + (state.rawInventory.length ? state.rawInventory.map(function(m) {
-                return '<tr><td class="mono font-bold" style="color:var(--primary)">' + esc(m.code) + '</td><td>' + esc(m.name) + '</td><td>' + esc(m.category) + '</td><td class="tabular" style="text-align:right">' + money(m.cost) + '</td><td class="tabular font-bold" style="text-align:right">' + m.stock + ' ' + esc(m.unit) + '</td></tr>';
-              }).join('') : '<tr><td colspan="5" class="text-center py-6 italic" style="color:var(--text-soft)">No raw materials in stock yet.</td></tr>')
-            + '</tbody></table></div></div>');
-    }
-    function saveFinishedItem(e) {
-      e.preventDefault(); var fd = new FormData(e.target);
-      state.items.unshift({ code: String(fd.get('code')).trim(), name: String(fd.get('name')).trim(), price: Number(fd.get('price')) || 0, stock: Number(fd.get('stock')) || 0 });
-      saveState(); toast('Item saved'); render();
-    }
-
-    // 4. INV. BY DRAGGING ORDERS
-    function viewInvoicing() {
-      var vr = getVatRate();
-      return '<div class="mb-4"><h1 class="text-xl font-extrabold">Inv. By Dragging Orders</h1><p class="text-xs" style="color:var(--text-muted)">Create Issue Orders and convert one-click into a ' + vr + '% Tax Invoice with A4 Print &amp; WhatsApp share</p></div>'
-        + '<div class="surface-card mb-4"><div class="surface-head px-4 py-3 font-bold text-sm">Create Issue Order</div><div class="p-4"><form onsubmit="saveIssueOrder(event)">'
-        + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Order No *</label><input name="orderNo" class="erp-input mono" value="" placeholder="e.g. ORD-001" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Client Name *</label><input name="clientName" class="erp-input" value="" placeholder="e.g. Client Name" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Client WhatsApp</label><input name="clientPhone" class="erp-input mono" value="" placeholder="e.g. 9665XXXXXXXX" /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Pay Term</label><input name="payTerm" class="erp-input" value="" placeholder="e.g. Cash / Credit" /></div></div>'
-        + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Item Code *</label><input name="itemCode" class="erp-input mono" value="" placeholder="e.g. ITEM-001" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Item Name *</label><input name="itemName" class="erp-input" value="" placeholder="e.g. Product Name" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Qty *</label><input name="qty" type="number" min="1" class="erp-input mono" value="" placeholder="e.g. 2" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Unit Price *</label><input name="unitPrice" type="number" step="0.01" class="erp-input mono" value="" placeholder="e.g. 400.00" required /></div></div>'
-        + '<button type="submit" class="erp-btn erp-btn-primary">+ Save Issue Order</button></form></div></div>'
-        + '<div class="surface-card mb-4"><div class="surface-head px-4 py-3 font-bold text-sm">Issue Orders</div><div class="overflow-x-auto"><table class="erp-table"><thead><tr><th>Order No</th><th>Client</th><th>Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Subtotal</th><th>Status</th><th style="text-align:right">Action</th></tr></thead><tbody>'
-        + (state.issueOrders.length ? state.issueOrders.map(function(o, idx) {
-            return '<tr><td class="mono font-bold">' + esc(o.orderNo) + '</td><td>' + esc(o.clientName) + '</td><td>' + esc(o.itemName) + '</td><td style="text-align:right">' + o.qty + '</td><td class="tabular" style="text-align:right">' + money(o.qty * o.unitPrice) + '</td><td><span class="badge ' + (o.status === 'Invoiced' ? 'badge-success' : 'badge-warning') + '">' + esc(o.status) + '</span></td><td style="text-align:right">' + (o.status === 'Invoiced' ? 'Done' : '<button type="button" class="erp-btn erp-btn-primary text-xs py-1" onclick="convertOrder(' + idx + ')">Convert → Invoice</button>') + '</td></tr>';
-          }).join('') : '<tr><td colspan="7" class="text-center py-6 italic" style="color:var(--text-soft)">No issue orders yet.</td></tr>')
-        + '</tbody></table></div></div>'
-        + '<div class="surface-card"><div class="surface-head px-4 py-3 font-bold text-sm">Issued Tax Invoices (' + vr + '% Tax)</div><div class="overflow-x-auto"><table class="erp-table"><thead><tr><th>Invoice No</th><th>Client</th><th style="text-align:right">Subtotal</th><th style="text-align:right">Tax</th><th style="text-align:right">Net Total</th><th style="text-align:right">Actions</th></tr></thead><tbody>'
-        + (state.invoices.length ? state.invoices.map(function(inv, idx) {
-            var msg = 'Hello ' + inv.clientName + ', Tax Invoice ' + inv.docNo + ' from ' + getCompanyDisplay() + '. Net Total (incl. ' + inv.vatRate + '% VAT): ' + money(inv.netTotal) + '. Thank you!';
-            return '<tr><td class="mono font-bold" style="color:var(--primary)">' + esc(inv.docNo) + '</td><td>' + esc(inv.clientName) + '</td><td class="tabular" style="text-align:right">' + num(inv.subtotal) + '</td><td class="tabular" style="text-align:right">' + num(inv.vatAmount) + '</td><td class="tabular font-bold" style="text-align:right">' + money(inv.netTotal) + '</td><td style="text-align:right;white-space:nowrap;"><button type="button" class="erp-btn erp-btn-wa text-xs py-1" onclick="quickWA(\'' + esc(inv.clientName) + '\',\'' + esc(inv.clientPhone) + '\',\'' + esc(msg) + '\')">WA</button> <button type="button" class="erp-btn text-xs py-1" onclick="printInvoice(' + idx + ')">Print A4</button></td></tr>';
-          }).join('') : '<tr><td colspan="6" class="text-center py-6 italic" style="color:var(--text-soft)">No invoices issued yet.</td></tr>')
-        + '</tbody></table></div></div>';
-    }
-    function saveIssueOrder(e) {
-      e.preventDefault(); var fd = new FormData(e.target);
-      state.issueOrders.unshift({ orderNo: String(fd.get('orderNo')).trim(), clientName: String(fd.get('clientName')).trim(), clientPhone: String(fd.get('clientPhone') || '').trim(), payTerm: String(fd.get('payTerm') || '').trim(), itemCode: String(fd.get('itemCode')).trim(), itemName: String(fd.get('itemName')).trim(), qty: Number(fd.get('qty')) || 1, unitPrice: Number(fd.get('unitPrice')) || 0, status: 'Open' });
-      saveState(); toast('Issue Order saved'); render();
-    }
-    function convertOrder(idx) {
-      var o = state.issueOrders[idx]; if (!o || o.status === 'Invoiced') return;
-      var vr = getVatRate(), sub = o.qty * o.unitPrice, vat = sub * (vr / 100), net = sub + vat;
-      var docNo = 'INV-' + String(state.invoices.length + 1).padStart(4, '0');
-      var cl = state.clients.find(function(c) { return c.name.toLowerCase() === o.clientName.toLowerCase(); });
-      if (cl) cl.balance = Number(cl.balance || 0) + net;
-      state.invoices.unshift({ docNo: docNo, orderNo: o.orderNo, date: new Date().toISOString().slice(0, 10), clientName: o.clientName, clientPhone: o.clientPhone || '', itemCode: o.itemCode, itemName: o.itemName, qty: o.qty, unitPrice: o.unitPrice, subtotal: sub, vatRate: vr, vatAmount: vat, netTotal: net, payTerm: o.payTerm || '' });
-      o.status = 'Invoiced'; saveState(); toast('Converted to ' + docNo); render(); printInvoice(0);
-    }
-    function printInvoice(idx) {
-      var inv = state.invoices[idx]; if (!inv) return;
-      var s = state.settings || {};
-      document.getElementById('print-area').innerHTML = '<div class="print-doc">'
-        + '<div style="display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:8px;"><div><strong style="font-size:16px;">' + esc(getCompanyDisplay()) + '</strong><br/>' + esc(getBranchDisplay()) + (s.vatNo ? ' · TRN/VAT: ' + esc(s.vatNo) : '') + '</div><div style="text-align:right"><strong>TAX INVOICE</strong><br/>' + esc(inv.docNo) + '<br/>' + esc(inv.date) + '</div></div>'
-        + '<div class="print-box"><div><strong>Client:</strong> ' + esc(inv.clientName) + '</div><div><strong>Order Ref:</strong> ' + esc(inv.orderNo) + '</div></div>'
-        + '<table><thead><tr><th>Item Code</th><th>Item Name</th><th style="text-align:right">Qty</th><th style="text-align:right">Unit Price</th><th style="text-align:right">Subtotal</th></tr></thead><tbody><tr><td class="mono">' + esc(inv.itemCode) + '</td><td>' + esc(inv.itemName) + '</td><td style="text-align:right">' + inv.qty + '</td><td style="text-align:right">' + num(inv.unitPrice) + '</td><td style="text-align:right">' + num(inv.subtotal) + '</td></tr></tbody></table>'
-        + '<div style="text-align:right;margin-top:12px;">Subtotal: <strong>' + money(inv.subtotal) + '</strong><br/>VAT (' + inv.vatRate + '%): <strong>' + money(inv.vatAmount) + '</strong><br/><span style="font-size:14px;">Net Total: <strong>' + money(inv.netTotal) + '</strong></span></div></div>';
-      openModal('print-modal');
-    }
-
-    // 5. FINANCIAL TRANS. (SANAD DOC TYPE 18)
-    function viewSanad() {
-      return '<div class="mb-4"><h1 class="text-xl font-extrabold">Financial Trans. (Sanad / Cash Receipt — Doc Type 18)</h1><p class="text-xs" style="color:var(--text-muted)">Record incoming customer payments and auto-update client balances</p></div>'
-        + '<div class="surface-card mb-4 p-4"><form onsubmit="saveSanad(event)">'
-        + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Sanad No *</label><input name="docNo" class="erp-input mono" value="" placeholder="e.g. SND-001" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Client Name *</label><input name="clientName" class="erp-input" value="" placeholder="e.g. Client Name" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Safe / Account</label><input name="safe" class="erp-input" value="" placeholder="e.g. Main Safe" /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Amount *</label><input name="amount" type="number" step="0.01" class="erp-input mono" value="" placeholder="e.g. 500.00" required /></div></div>'
-        + '<button type="submit" class="erp-btn erp-btn-success">Save Sanad (Doc Type 18)</button></form></div>'
-        + '<div class="surface-card"><div class="overflow-x-auto"><table class="erp-table"><thead><tr><th>Sanad No</th><th>Type</th><th>Client</th><th>Safe</th><th style="text-align:right">Amount</th></tr></thead><tbody>'
-        + (state.sanads.length ? state.sanads.map(function(s) {
-            return '<tr><td class="mono font-bold">' + esc(s.docNo) + '</td><td><span class="badge badge-primary">18</span></td><td>' + esc(s.clientName) + '</td><td>' + esc(s.safe || '-') + '</td><td class="tabular font-bold" style="text-align:right;color:var(--success)">' + money(s.amount) + '</td></tr>';
-          }).join('') : '<tr><td colspan="5" class="text-center py-6 italic" style="color:var(--text-soft)">No Sanad receipts yet.</td></tr>')
-        + '</tbody></table></div></div>';
-    }
-    function saveSanad(e) {
-      e.preventDefault(); var fd = new FormData(e.target), amt = Number(fd.get('amount')) || 0, cn = String(fd.get('clientName')).trim();
-      var cl = state.clients.find(function(c) { return c.name.toLowerCase() === cn.toLowerCase(); });
-      if (cl) cl.balance = Math.max(0, Number(cl.balance || 0) - amt);
-      state.sanads.unshift({ docNo: String(fd.get('docNo')).trim(), clientName: cn, safe: String(fd.get('safe') || '').trim(), amount: amt });
-      saveState(); toast('Sanad saved'); render();
-    }
-
-    // 6. STOCK TRANSFER (INDOOR)
-    function viewTransfers() {
-      return '<div class="mb-4"><h1 class="text-xl font-extrabold">Stock Transfer (Indoor / Between Branches)</h1></div>'
-        + '<div class="surface-card mb-4 p-4"><form onsubmit="saveTransfer(event)">'
-        + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Transfer No *</label><input name="transNo" class="erp-input mono" value="" placeholder="e.g. TR-001" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">From Store *</label><input name="fromStore" class="erp-input" value="" placeholder="e.g. Main Store" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">To Store *</label><input name="toStore" class="erp-input" value="" placeholder="e.g. Branch B" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Date</label><input name="date" type="date" class="erp-input" value="" /></div></div>'
-        + '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Item Code *</label><input name="itemCode" class="erp-input mono" value="" placeholder="e.g. ITEM-001" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Item Name *</label><input name="itemName" class="erp-input" value="" placeholder="e.g. Product Name" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Qty *</label><input name="qty" type="number" min="1" class="erp-input mono" value="" placeholder="e.g. 5" required /></div></div>'
-        + '<button type="submit" class="erp-btn erp-btn-primary">+ Save Transfer</button></form></div>'
-        + '<div class="surface-card"><div class="overflow-x-auto"><table class="erp-table"><thead><tr><th>Trans No</th><th>From</th><th>To</th><th>Item</th><th style="text-align:right">Qty</th></tr></thead><tbody>'
-        + (state.transfers.length ? state.transfers.map(function(t) {
-            return '<tr><td class="mono font-bold">' + esc(t.transNo) + '</td><td>' + esc(t.fromStore) + '</td><td>' + esc(t.toStore) + '</td><td>' + esc(t.itemCode + ' - ' + t.itemName) + '</td><td style="text-align:right">' + t.qty + '</td></tr>';
-          }).join('') : '<tr><td colspan="5" class="text-center py-6 italic" style="color:var(--text-soft)">No stock transfers yet.</td></tr>')
-        + '</tbody></table></div></div>';
-    }
-    function saveTransfer(e) {
-      e.preventDefault(); var fd = new FormData(e.target);
-      state.transfers.unshift({ transNo: String(fd.get('transNo')).trim(), fromStore: String(fd.get('fromStore')).trim(), toStore: String(fd.get('toStore')).trim(), itemCode: String(fd.get('itemCode')).trim(), itemName: String(fd.get('itemName')).trim(), qty: Number(fd.get('qty')) || 1 });
-      saveState(); toast('Transfer saved'); render();
-    }
-
-    // 7. CLIENTS AGING REPORT (WITH A4 PRINT)
-    function viewAging() {
-      return '<div class="flex flex-wrap items-center justify-between gap-2 mb-4">'
-        + '<div><h1 class="text-xl font-extrabold">Clients Aging Report</h1><p class="text-xs" style="color:var(--text-muted)">Manage clients &amp; print aging statements</p></div>'
-        + '<button type="button" class="erp-btn text-xs" onclick="printAgingReport()">Print A4 Report</button></div>'
-        + '<div class="surface-card mb-4 p-4"><form onsubmit="saveClient(event)">'
-        + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Client Code *</label><input name="code" class="erp-input mono" value="" placeholder="e.g. CL-001" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Client Name *</label><input name="name" class="erp-input" value="" placeholder="e.g. Client Name" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">WhatsApp Phone</label><input name="phone" class="erp-input mono" value="" placeholder="e.g. 9665XXXXXXXX" /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Opening Balance</label><input name="balance" type="number" step="0.01" class="erp-input mono" value="" placeholder="e.g. 0.00" /></div></div>'
-        + '<button type="submit" class="erp-btn erp-btn-primary">+ Save Client</button></form></div>'
-        + '<div class="surface-card"><div class="overflow-x-auto"><table class="erp-table"><thead><tr><th>Code</th><th>Client Name</th><th>Phone</th><th style="text-align:right">Balance</th><th style="text-align:right">Action</th></tr></thead><tbody>'
-        + (state.clients.length ? state.clients.map(function(c) {
-            var msg = 'Hello ' + c.name + ', reminder from ' + getCompanyDisplay() + ' regarding your balance of ' + money(c.balance) + '. Thank you!';
-            return '<tr><td class="mono font-bold">' + esc(c.code) + '</td><td>' + esc(c.name) + '</td><td class="mono">' + esc(c.phone || '-') + '</td><td class="tabular font-bold" style="text-align:right;color:var(--danger)">' + money(c.balance) + '</td><td style="text-align:right"><button type="button" class="erp-btn erp-btn-wa text-xs py-1" onclick="quickWA(\'' + esc(c.name) + '\',\'' + esc(c.phone) + '\',\'' + esc(msg) + '\')">WA</button></td></tr>';
-          }).join('') : '<tr><td colspan="5" class="text-center py-6 italic" style="color:var(--text-soft)">No clients added yet.</td></tr>')
-        + '</tbody></table></div></div>';
-    }
-    function saveClient(e) {
-      e.preventDefault(); var fd = new FormData(e.target);
-      state.clients.unshift({ code: String(fd.get('code')).trim(), name: String(fd.get('name')).trim(), phone: String(fd.get('phone') || '').trim(), balance: Number(fd.get('balance')) || 0 });
-      saveState(); toast('Client saved'); render();
-    }
-    function printAgingReport() {
-      var total = state.clients.reduce(function(s, c) { return s + Number(c.balance || 0); }, 0);
-      document.getElementById('print-area').innerHTML = '<div class="print-doc">'
-        + '<div style="border-bottom:2px solid #000;padding-bottom:8px;"><strong>' + esc(getCompanyDisplay()) + '</strong> — Clients Aging Report<br/>' + esc(getBranchDisplay()) + '</div>'
-        + '<table><thead><tr><th>Code</th><th>Client Name</th><th>Phone</th><th style="text-align:right">Balance</th></tr></thead><tbody>'
-        + (state.clients.length ? state.clients.map(function(c) {
-            return '<tr><td>' + esc(c.code) + '</td><td>' + esc(c.name) + '</td><td>' + esc(c.phone || '-') + '</td><td style="text-align:right">' + money(c.balance) + '</td></tr>';
-          }).join('') : '<tr><td colspan="4" style="text-align:center">No records</td></tr>')
-        + '</tbody></table><div style="text-align:right;margin-top:10px;"><strong>Total Receivable: ' + money(total) + '</strong></div></div>';
-      openModal('print-modal');
-    }
-
-    // 8. REP. BAL. CLIENT CARD
-    function viewRepCard() {
-      return '<div class="mb-4"><h1 class="text-xl font-extrabold">Rep. Bal. Client Card</h1><p class="text-xs" style="color:var(--text-muted)">Sales representative balance cards</p></div>'
-        + '<div class="surface-card mb-4 p-4"><form onsubmit="saveRep(event)">'
-        + '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Rep Code *</label><input name="code" class="erp-input mono" value="" placeholder="e.g. REP-01" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Rep Name *</label><input name="name" class="erp-input" value="" placeholder="e.g. Rep Name" required /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Phone</label><input name="phone" class="erp-input mono" value="" placeholder="e.g. 9665XXXXXXXX" /></div></div>'
-        + '<button type="submit" class="erp-btn erp-btn-primary">+ Save Sales Rep</button></form></div>'
-        + '<div class="surface-card"><div class="overflow-x-auto"><table class="erp-table"><thead><tr><th>Code</th><th>Name</th><th>Phone</th></tr></thead><tbody>'
-        + (state.reps.length ? state.reps.map(function(r) {
-            return '<tr><td class="mono font-bold">' + esc(r.code) + '</td><td>' + esc(r.name) + '</td><td class="mono">' + esc(r.phone || '-') + '</td></tr>';
-          }).join('') : '<tr><td colspan="3" class="text-center py-6 italic" style="color:var(--text-soft)">No sales representatives added yet.</td></tr>')
-        + '</tbody></table></div></div>';
-    }
-    function saveRep(e) {
-      e.preventDefault(); var fd = new FormData(e.target);
-      state.reps.unshift({ code: String(fd.get('code')).trim(), name: String(fd.get('name')).trim(), phone: String(fd.get('phone') || '').trim() });
-      saveState(); toast('Sales Rep saved'); render();
-    }
-
-    // 9. SALES JOURNAL (WITH A4 PRINT)
-    function viewJournal() {
-      return '<div class="flex flex-wrap items-center justify-between gap-2 mb-4">'
-        + '<div><h1 class="text-xl font-extrabold">Sales Journal</h1><p class="text-xs" style="color:var(--text-muted)">Complete invoice ledger with tax breakdown</p></div>'
-        + '<button type="button" class="erp-btn text-xs" onclick="printSalesJournal()">Print A4 Journal</button></div>'
-        + '<div class="surface-card"><div class="overflow-x-auto"><table class="erp-table"><thead><tr><th>Invoice No</th><th>Date</th><th>Client</th><th style="text-align:right">Subtotal</th><th style="text-align:right">Tax</th><th style="text-align:right">Net Total</th></tr></thead><tbody>'
-        + (state.invoices.length ? state.invoices.map(function(i) {
-            return '<tr><td class="mono font-bold">' + esc(i.docNo) + '</td><td>' + esc(i.date) + '</td><td>' + esc(i.clientName) + '</td><td class="tabular" style="text-align:right">' + money(i.subtotal) + '</td><td class="tabular" style="text-align:right">' + money(i.vatAmount) + '</td><td class="tabular font-bold" style="text-align:right">' + money(i.netTotal) + '</td></tr>';
-          }).join('') : '<tr><td colspan="6" class="text-center py-6 italic" style="color:var(--text-soft)">No sales journal entries yet.</td></tr>')
-        + '</tbody></table></div></div>';
-    }
-    function printSalesJournal() {
-      var net = state.invoices.reduce(function(s, i) { return s + Number(i.netTotal || 0); }, 0);
-      document.getElementById('print-area').innerHTML = '<div class="print-doc">'
-        + '<div style="border-bottom:2px solid #000;padding-bottom:8px;"><strong>' + esc(getCompanyDisplay()) + '</strong> — Sales Journal<br/>' + esc(getBranchDisplay()) + '</div>'
-        + '<table><thead><tr><th>Invoice No</th><th>Date</th><th>Client</th><th style="text-align:right">Subtotal</th><th style="text-align:right">VAT</th><th style="text-align:right">Net Total</th></tr></thead><tbody>'
-        + (state.invoices.length ? state.invoices.map(function(i) {
-            return '<tr><td>' + esc(i.docNo) + '</td><td>' + esc(i.date) + '</td><td>' + esc(i.clientName) + '</td><td style="text-align:right">' + num(i.subtotal) + '</td><td style="text-align:right">' + num(i.vatAmount) + '</td><td style="text-align:right">' + num(i.netTotal) + '</td></tr>';
-          }).join('') : '<tr><td colspan="6" style="text-align:center">No records</td></tr>')
-        + '</tbody></table><div style="text-align:right;margin-top:10px;"><strong>Grand Total: ' + money(net) + '</strong></div></div>';
-      openModal('print-modal');
-    }
-
-    // 10. WHATSAPP DIRECT SHARE HUB
-    function viewWhatsApp() {
-      var pre = state.prefillWA || { name: '', phone: '', message: '' }; state.prefillWA = null;
-      return '<div class="mb-4"><h1 class="text-xl font-extrabold">WhatsApp Direct Share Hub</h1><p class="text-xs" style="color:var(--text-muted)">Send direct WhatsApp messages via wa.me</p></div>'
-        + '<div class="surface-card max-w-2xl p-5">'
-        + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Client Name</label><input id="wa-name" class="erp-input" value="' + esc(pre.name) + '" placeholder="e.g. Client Name" /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">WhatsApp Number *</label><input id="wa-phone" class="erp-input mono" value="' + esc(pre.phone) + '" placeholder="e.g. 9665XXXXXXXX" /></div></div>'
-        + '<div class="flex flex-wrap gap-2 mb-3">'
-        + '<button type="button" class="erp-btn text-xs py-1" onclick="applyWATpl(\'invoice\')">Invoice</button>'
-        + '<button type="button" class="erp-btn text-xs py-1" onclick="applyWATpl(\'balance\')">Balance Reminder</button>'
-        + '<button type="button" class="erp-btn text-xs py-1" onclick="applyWATpl(\'order\')">Order Confirmation</button></div>'
-        + '<div class="mb-3"><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Message *</label><textarea id="wa-msg" class="erp-textarea min-h-[100px]" placeholder="Type your WhatsApp message...">' + esc(pre.message) + '</textarea></div>'
-        + '<button type="button" class="erp-btn erp-btn-wa" onclick="sendWA()">Open in WhatsApp</button></div>';
-    }
-    function applyWATpl(t) {
-      var n = document.getElementById('wa-name').value.trim() || 'Valued Client', c = getCompanyDisplay(), el = document.getElementById('wa-msg');
-      if (t === 'invoice') el.value = 'Hello ' + n + ', your invoice from ' + c + ' is ready. Thank you!';
-      else if (t === 'balance') el.value = 'Hello ' + n + ', gentle reminder from ' + c + ' regarding your pending balance. Thank you!';
-      else el.value = 'Hello ' + n + ', your order with ' + c + ' has been confirmed. Thank you!';
-    }
-    function sendWA() {
-      var p = document.getElementById('wa-phone').value.trim(), m = document.getElementById('wa-msg').value.trim();
-      if (!p || !m) return toast('Enter phone number and message', 'error');
-      openWhatsAppLink(p, m);
-    }
-
-    // 11. USER MANUAL (4 LANGUAGES: TA, AR [RTL], HI, EN)
-    var MANUAL_DATA = {
-      ta: {
-        title: 'பயனர் கையேடு (User Manual)',
-        sub: 'இந்த ஆப்பை எளிமையாகப் பயன்படுத்துவதற்கான தமிழ் வழிகாட்டி',
-        rtl: false,
-        steps: [
-          ['1. அமைப்புகள் (Settings)', 'முதலில் இடது பக்க மெனுவில் உள்ள Settings சென்று உங்கள் நிறுவனப் பெயர், கிளை, லோகோ எழுத்துக்கள், நாணயம் (SAR), வரி எண் மற்றும் 15% வரியைப் பதிவு செய்து சேமிக்கவும்.'],
-          ['2. இன்வாய்ஸ் (Inv. By Dragging Orders)', 'வாடிக்கையாளரின் Issue Order உருவாக்கி, ஒரே கிளிக்கில் 15% VAT உடன் Sales Invoice ஆக மாற்றவும். அங்கேயே A4 Print மற்றும் வாட்ஸ்அப்பில் பில் அனுப்பலாம்.'],
-          ['3. ரா மெட்டீரியல் & ஆட்டோ பில் ஸ்கேனர்', 'Raw Material & Bill Scan பகுதிக்குச் சென்று சப்ளையர் பில் போட்டோ அல்லது PDF கோப்பை அப்லோட் செய்து விவரங்களைச் சரிபார்த்து ஸ்டாக்கில் சேமிக்கவும்.'],
-          ['4. பண வசூல் (Sanad - Doc Type 18)', 'வாடிக்கையாளர் பணம் கொடுக்கும்போது Financial Trans. (Sanad) பகுதியில் பதிவு செய்தால், அந்தத் தொகை வாடிக்கையாளர் நிலுவையிலிருந்து கழிந்து Safe கணக்கில் சேரும்.'],
-          ['5. ஸ்டாக் மாற்றம் (Stock Transfer)', 'ஒரு கிளையிலிருந்து மற்றொரு கிளைக்குப் பொருட்களை அனுப்ப Stock Transfer (Indoor) பயன்படுத்திப் பதிவு செய்யலாம்.'],
-          ['6. ரிப்போர்ட்ஸ் & வாட்ஸ்அப்', 'Clients Aging Report, Rep. Bal. Client Card, Sales Journal ஆகியவற்றில் கணக்குகளைப் பார்த்து A4 பிரிண்ட் எடுக்கலாம். WhatsApp Hub மூலம் நேரடியாகச் செய்தி அனுப்பலாம்.'],
-          ['7. பின்/முன் செல்ல & டேட்டா அழிக்க', 'மேலே உள்ள ← / → பட்டன்களைப் பயன்படுத்தி பக்கங்களுக்கு மாறலாம். அனைத்துத் தரவையும் அழிக்க Settings → Danger Zone → Clear All Data பயன்படுத்தவும்.']
-        ]
-      },
-      ar: {
-        title: 'دليل المستخدم (User Manual)',
-        sub: 'دليل سريع لاستخدام جميع أقسام النظام باللغة العربية',
-        rtl: true,
-        steps: [
-          ['1. الإعدادات (Settings)', 'افتح قسم الإعدادات لإدخال اسم الشركة، الفرع، أحرف الشعار، العملة (SAR)، الرقم الضريبي، ونسبة ضريبة القيمة المضافة (15%) ثم احفظ.'],
-          ['2. الفواتير (Inv. By Dragging Orders)', 'أنشئ أمر صرف (Issue Order) للعميل، ثم حوّله بنقرة واحدة إلى فاتورة ضريبية مع ضريبة 15% مع إمكانية الطباعة A4 والإرسال عبر واتساب.'],
-          ['3. مشتريات المواد الخام والماسح التلقائي', 'ارفع صورة فاتورة المورد أو ملف PDF لاستخراج البيانات ومراجعتها وحفظها مباشرة في مخزون المواد الخام.'],
-          ['4. سندات القبض (Sanad - 18)', 'سجّل دفعات العملاء في قسم Sanad ليُخصم المبلغ تلقائياً من رصيد العميل.'],
-          ['5. التحويل المخزني (Stock Transfer)', 'استخدم التحويل الداخلي لنقل البضائع بين الفروع والمستودعات.'],
-          ['6. التقارير وواتساب', 'راجع تقارير أعمار الديون وكشوف العملاء ودفتر المبيعات مع إمكانية الطباعة بحجم A4 والإرسال المباشر عبر واتساب.'],
-          ['7. التنقل وحذف البيانات', 'استخدم زري ← / → في الشريط العلوي للتنقل بين الصفحات. لحذف جميع البيانات انتقل إلى Settings → Danger Zone → Clear All Data.']
-        ]
-      },
-      hi: {
-        title: 'उपयोगकर्ता गाइड (User Manual)',
-        sub: 'इस ऐप को आसानी से उपयोग करने के लिए हिंदी मार्गदर्शिका',
-        rtl: false,
-        steps: [
-          ['1. सेटिंग्स (Settings)', 'सबसे पहले Settings में जाकर कंपनी का नाम, शाखा, लोगो अक्षर, करेंसी (SAR), टैक्स नंबर और 15% VAT दर्ज कर सेव करें।'],
-          ['2. इनवॉइस (Inv. By Dragging Orders)', 'ग्राहक का Issue Order बनाकर एक क्लिक में 15% VAT के साथ Sales Invoice में बदलें। यहीं से A4 Print और WhatsApp कर सकते हैं।'],
-          ['3. रॉ मटेरियल और ऑटो बिल स्कैनर', 'Raw Material & Bill Scan में सप्लायर बिल की फ़ोटो या PDF अपलोड कर विवरण जांचें और स्टॉक में सेव करें।'],
-          ['4. कैश रसीद (Sanad - 18)', 'भुगतान मिलने पर Sanad में एंट्री करें; राशि ग्राहक के बकाये से अपने आप घट जाएगी।'],
-          ['5. स्टॉक ट्रांसफर (Stock Transfer)', 'एक शाखा से दूसरी शाखा में माल भेजने के लिए Stock Transfer का उपयोग करें।'],
-          ['6. रिपोर्ट्स और व्हाट्सएप', 'Clients Aging Report, Rep. Bal. Client Card, और Sales Journal से हिसाब देखकर A4 प्रिंट निकालें और WhatsApp Hub से संदेश भेजें।'],
-          ['7. नेविगेशन और डेटा रीसेट', 'ऊपर दिए गए ← / → बटन से पेज बदलें। सारा डेटा हटाने के लिए Settings → Danger Zone → Clear All Data का उपयोग करें।']
-        ]
-      },
-      en: {
-        title: 'User Manual (Quick Start Guide)',
-        sub: 'Step-by-step instructions for every module in this ERP',
-        rtl: false,
-        steps: [
-          ['1. Settings', 'Open Settings first to configure your Company Name, Branch, Logo Initials, Currency (SAR), VAT Number, and 15% Tax Rate.'],
-          ['2. Inv. By Dragging Orders', 'Create a customer Issue Order and convert it in one click to a 15% VAT Sales Invoice with A4 Print and WhatsApp share.'],
-          ['3. Raw Material & Auto Bill Scanner', 'Upload a supplier bill Photo or PDF to extract details for review and save directly into Raw Material Inventory.'],
-          ['4. Financial Trans. (Sanad - 18)', 'Record customer cash receipts to automatically deduct from the client balance.'],
-          ['5. Stock Transfer (Indoor)', 'Transfer inventory items between branches and stores.'],
-          ['6. Reports & WhatsApp Hub', 'View and A4-print Clients Aging Report, Rep. Bal. Client Card, and Sales Journal. Send direct messages via WhatsApp Hub.'],
-          ['7. Navigation & Clear Data', 'Use top-bar ← / → buttons to navigate. To reset all data, go to Settings → Danger Zone → Clear All Data.']
-        ]
-      }
-    };
-
-    function viewManual() {
-      var d = MANUAL_DATA[manualLang] || MANUAL_DATA.ta;
-      return '<div class="mb-4"><h1 class="text-xl font-extrabold">' + esc(d.title) + '</h1><p class="text-xs" style="color:var(--text-muted)">' + esc(d.sub) + '</p></div>'
-        + '<div class="flex flex-wrap gap-2 mb-4">'
-        + '<button type="button" class="erp-btn ' + (manualLang === 'ta' ? 'erp-btn-primary' : '') + '" onclick="manualLang=\'ta\';render();">தமிழ் (Tamil)</button>'
-        + '<button type="button" class="erp-btn ' + (manualLang === 'ar' ? 'erp-btn-primary' : '') + '" onclick="manualLang=\'ar\';render();">العربية (Arabic)</button>'
-        + '<button type="button" class="erp-btn ' + (manualLang === 'hi' ? 'erp-btn-primary' : '') + '" onclick="manualLang=\'hi\';render();">हिन्दी (Hindi)</button>'
-        + '<button type="button" class="erp-btn ' + (manualLang === 'en' ? 'erp-btn-primary' : '') + '" onclick="manualLang=\'en\';render();">English</button>'
-        + '</div>'
-        + '<div class="surface-card p-5" ' + (d.rtl ? 'dir="rtl"' : '') + '>'
-        + '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">'
-        + d.steps.map(function(st) {
-            return '<div class="p-4 rounded-xl border" style="background:var(--surface-2);border-color:var(--border-light)">'
-              + '<div class="font-bold text-sm mb-1" style="color:var(--primary)">' + esc(st[0]) + '</div>'
-              + '<div class="text-xs leading-relaxed">' + esc(st[1]) + '</div></div>';
-          }).join('')
-        + '</div></div>';
-    }
-
-    // 12. SETTINGS & DANGER ZONE
-    function viewSettings() {
-      var s = state.settings || {};
-      return '<div class="mb-4"><h1 class="text-xl font-extrabold">Settings</h1><p class="text-xs" style="color:var(--text-muted)">White-label branding, tax rate &amp; Danger Zone</p></div>'
-        + '<div class="surface-card max-w-2xl mb-4"><div class="surface-head px-4 py-3 font-bold text-sm">Company Profile &amp; Branding</div><div class="p-5"><form onsubmit="saveSettings(event)">'
-        + '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Company Name</label><input name="companyName" class="erp-input" value="' + esc(s.companyName) + '" placeholder="e.g. Company Name" /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Branch</label><input name="branchName" class="erp-input" value="' + esc(s.branchName) + '" placeholder="e.g. Main Branch" /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Logo Initials</label><input name="logoInitials" class="erp-input mono" value="' + esc(s.logoInitials) + '" placeholder="e.g. AB" maxlength="3" /></div></div>'
-        + '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Currency</label><input name="currency" class="erp-input mono" value="' + esc(s.currency) + '" placeholder="e.g. SAR" /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">Tax Rate %</label><input name="vatRate" type="number" step="0.01" class="erp-input mono" value="' + esc(s.vatRate) + '" placeholder="e.g. 15" /></div>'
-        + '<div><label class="block text-[10px] font-bold uppercase mb-1" style="color:var(--text-muted)">VAT Number / TRN</label><input name="vatNo" class="erp-input mono" value="' + esc(s.vatNo) + '" placeholder="e.g. 300XXXXXXXXX003" /></div></div>'
-        + '<div class="flex justify-end"><button type="submit" class="erp-btn erp-btn-primary">Save Settings</button></div></form></div></div>'
-        + '<div class="surface-card max-w-2xl" style="border-color:#fca5a5"><div class="surface-head px-4 py-3"><div class="font-bold text-sm" style="color:var(--danger)">Danger Zone</div><div class="text-xs" style="color:var(--text-muted)">Permanently erase all local data in b2b_erp_app</div></div><div class="p-5">'
-        + '<button type="button" class="erp-btn erp-btn-danger" onclick="openModal(\'confirm-modal\')">Clear All Data</button></div></div>';
-    }
-    function saveSettings(e) {
-      e.preventDefault(); var fd = new FormData(e.target);
-      state.settings = {
-        companyName: String(fd.get('companyName') || '').trim(),
-        branchName: String(fd.get('branchName') || '').trim(),
-        logoInitials: String(fd.get('logoInitials') || '').trim().toUpperCase(),
-        currency: String(fd.get('currency') || '').trim().toUpperCase(),
-        vatRate: String(fd.get('vatRate') || '').trim(),
-        vatNo: String(fd.get('vatNo') || '').trim()
-      };
-      saveState(); toast('Settings saved'); render();
-    }
-    function executeClearAllData() {
-      state = createEmptyState();
-      saveState();
-      closeModal('confirm-modal');
-      toast('All data cleared', 'info');
-      render();
-    }
-
-    switchTab('dashboard', false);
+    document.getElementById('manualContent').innerHTML = manuals.ta;
+    render();
   </script>
 </body>
 </html>
-```
