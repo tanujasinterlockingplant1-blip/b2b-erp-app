@@ -550,10 +550,90 @@
     }
 
     const manuals = {
-      ta: '<h3>தமிழ் வழிகாட்டி</h3><ol><li><b>Quick Invoice:</b> ஒரே கிளிக்கில் வாடிக்கையாளருக்கு 15% VAT உடன் பில் போட்டு WhatsApp-இல் அனுப்பலாம்.</li><li><b>Raw Material Purchases (Auto Scan):</b> பில் போட்டோ (JPG/PNG) அல்லது PDF அப்லோட் செய்தால், Supplier பெயர், Material, தேதி, Qty மற்றும் தொகை தானாகவே நிரம்பும்.</li><li><b>WhatsApp Share:</b> Quick Invoice, Invoices, Customers, Aging Report, Rep Balance ஆகிய இடங்களில் மட்டும் பச்சை நிற <b>WhatsApp</b> பட்டன் இருக்கும்.</li><li><b>Stock Daily Transaction & Reports:</b> தினசரி ஸ்டாக், Sales Journal, Aging Report, Financial Transactions மற்றும் Rep Balance அறிக்கைகளைப் பார்க்கலாம்.</li></ol>',
-      ar: '<div dir="rtl"><h3>دليل الاستخدام (العربية)</h3><ol><li><b>فاتورة سريعة (Quick Invoice):</b> إنشاء فاتورة مع ضريبة 15% وإرسالها عبر واتساب فوراً.</li><li><b>مسح فواتير المشتريات:</b> ارفع صورة الفاتورة أو ملف PDF ليتم تعبئة اسم المورد والكمية والمبلغ تلقائياً.</li><li><b>تذكير واتساب:</b> متوفر داخل الفواتير والعملاء وتقارير أعمار الديون.</li></ol></div>',
-      hi: '<h3>उपयोगकर्ता मार्गदर्शिका (हिन्दी)</h3><ol><li><b>Quick Invoice:</b> एक क्लिक में 15% VAT के साथ इनवॉइस बनाएं और WhatsApp पर भेजें।</li><li><b>Purchase Bill Scanner:</b> बिल की फोटो या PDF अपलोड करने पर Supplier, Material, Qty और Amount अपने आप भर जाएंगे।</li><li><b>WhatsApp Reminder:</b> इनवॉइस, ग्राहक और Aging Report में हरे WhatsApp बटन से रिमाइंडर भेजें।</li></ol>',
-      en: '<h3>User Manual (English)</h3><ol><li><b>Quick Invoice:</b> Create a VAT invoice in seconds and share directly on WhatsApp.</li><li><b>Purchase Bill Auto-Scan:</b> Upload a photo (JPG/PNG) or PDF in Raw Material Purchases to auto-extract Supplier Name, Material, Date, Qty, and Amount.</li><li><b>WhatsApp Reminders:</b> Available inside Quick Invoice, Invoices, Customers, Aging Report, and Rep Balance.</li><li><b>Reports & Backup:</b> Run Sales Journal, Aging Report, Rep Balance, and download JSON backups from Settings.</li></ol>'
+      ta: `<h3>தமிழ் வழிகாட்டி (முழுமையான புதிய பதிப்பு)</h3>
+<ol>
+  <li><b>ஆப் இன்ஸ்டால் செய்வது (Mobile / PC):</b> பிரவுசரில் <code>⋮</code> மெனுவைத் தட்டி <b>Add to Home screen</b> / <b>Install app</b> கொடுத்தால் போன் அல்லது கம்ப்யூட்டரில் ஆப் மாதிரியே சேமித்துக்கொள்ளலாம்.</li>
+  <li><b>Settings & Backup:</b> முதலில் கம்பெனி பெயர், கிளை, வரி எண், கரன்சி மற்றும் <b>15% VAT</b> போட்டு Save செய்யவும். டேட்டாவை பாதுகாக்க <b>Download Backup (JSON)</b> எடுத்துக்கொள்ளலாம். மேலே உள்ள <b>Print</b> மற்றும் <b>Dark/Light</b> பட்டன்களையும் பயன்படுத்தலாம்.</li>
+  <li><b>Quick Invoice:</b> ஒரே கிளிக்கில் வாடிக்கையாளர் பெயர், எண், அளவு (Qty) மற்றும் விலையைப் போட்டு 15% VAT உடன் பில் சேமித்து, <b>Save & Send WhatsApp</b> மூலம் நேரடியாக வாட்ஸ்அப்பில் அனுப்பலாம்.</li>
+  <li><b>Stock Daily Transaction:</b> தினசரி IN Stock / OUT Stock / Transfer விவரங்களை Branch Code, Doc No, W.O, Sub W.O, Stage, Item Code, Barcode, Unit, Qty மற்றும் Posting டிக் பாக்ஸ்களுடன் பதிவு செய்யவும்.</li>
+  <li><b>Inv. By Dragging Issue Orders:</b> Order No, Due Date, Sales Rep, Client, Pay Term (CRED/CASH) மற்றும் 15% VAT தானாகக் கணக்கிடப்பட்டு Invoice உருவாகும். ஒவ்வொரு Invoice-க்கும் நேராகப் பச்சை நிற <b>WhatsApp</b> பட்டன் மூலம் ரிமைண்டர் அனுப்பலாம்.</li>
+  <li><b>Cash Receipts (Sanad):</b> ரொக்கம் (Cash), வங்கிப் பரிமாற்றம் (Bank Transfer) அல்லது POS/Card வழியாகப் பெற்ற பணத்தைப் பதிவு செய்யவும்.</li>
+  <li><b>Raw Material Purchases (Auto Photo / PDF Bill Scanner):</b> பில் போட்டோ (JPG/PNG) அல்லது <b>PDF</b> அப்லோட் செய்தால், Supplier பெயர், Material, தேதி, Qty மற்றும் Amount தானாகவே நிரம்பும். சரிபார்த்து <b>Add Purchase</b> கொடுக்கவும்.</li>
+  <li><b>Expenses & Petty Cash:</b> வாடகை, சம்பளம், போக்குவரத்து, மின்சாரம் மற்றும் சில்லறைச் செலவுகளைப் பதிவு செய்யவும்.</li>
+  <li><b>Reports & Auditing (5 அறிக்கைகள்):</b>
+    <ul>
+      <li><b>Sales Orders By Item:</b> பொருள் வாரியான மற்றும் தேதி வாரியான விற்பனை ஆர்டர்கள்.</li>
+      <li><b>Sales Journal:</b> Subtotal, VAT, Net Total சுருக்கத்துடன் முழு விற்பனை ஜர்னல்.</li>
+      <li><b>Clients Statements - Aging Report:</b> 0–30, 31–60, 61–90, 90+ நாட்கள் நிலுவைப் பட்டியல் + நேரடி <b>WhatsApp</b> ரிமைண்டர்.</li>
+      <li><b>Financial Transactions In Per:</b> தேதி வாரியான Debit (Sales) மற்றும் Credit (Receipt) கணக்கு.</li>
+      <li><b>Rep. Bal. (Detail) Client Card:</b> ஒவ்வொரு Sales Rep மற்றும் வாடிக்கையாளரின் நிலுவை + நேரடி <b>WhatsApp</b> ரிமைண்டர்.</li>
+    </ul>
+  </li>
+  <li><b>Customers, Sales Reps & Inventory SKUs:</b> வாடிக்கையாளர் Credit Limit, WhatsApp எண் மற்றும் Finished/Raw சரக்கு இருப்பைப் பராமரிக்கவும்.</li>
+</ol>`,
+      ar: `<div dir="rtl"><h3>دليل الاستخدام (الإصدار الكامل والمحدّث)</h3>
+<ol>
+  <li><b>تثبيت التطبيق:</b> من المتصفح اضغط <code>⋮</code> ثم <b>Add to Home screen / Install app</b> لتثبيت التطبيق على الجوال أو الكمبيوتر.</li>
+  <li><b>الإعدادات والنسخ الاحتياطي (Settings & Backup):</b> أدخل اسم الشركة، الفرع، الرقم الضريبي، العملة، وضريبة <b>15% VAT</b> ثم احفظ. يمكنك تحميل نسخة احتياطية <b>JSON</b> في أي وقت.</li>
+  <li><b>فاتورة سريعة (Quick Invoice):</b> إنشاء فاتورة مع حساب تلقائي لضريبة 15% وإرسالها فوراً عبر زر <b>Save & Send WhatsApp</b>.</li>
+  <li><b>حركة المخزون اليومية (Stock Daily Transaction):</b> سجل IN/OUT/Transfer مع Branch Code، W.O، Stage، Item Code، Barcode، Unit، Qty وحالة الترحيل (Posted).</li>
+  <li><b>فواتير أوامر الصرف (Inv. By Dragging Issue Orders):</b> تسجيل الفواتير مع Order No، تاريخ الاستحقاق، المندوب، شروط الدفع (CRED/CASH)، حساب الضريبة تلقائياً، وزر <b>WhatsApp</b> للتذكير.</li>
+  <li><b>سندات القبض (Cash Receipts / Sanad):</b> تسجيل المدفوعات نقداً أو تحويل بنكي أو POS/Card.</li>
+  <li><b>مشتريات المواد الخام (Auto Photo / PDF Scan):</b> ارفع صورة الفاتورة أو ملف <b>PDF</b> ليتم تعبئة اسم المورد، المادة، التاريخ، الكمية، والمبلغ تلقائياً.</li>
+  <li><b>المصروفات (Expenses & Petty Cash):</b> تسجيل الإيجار والرواتب والمواصلات والمصروفات النثرية.</li>
+  <li><b>التقارير والتدقيق:</b>
+    <ul>
+      <li><b>Sales Orders By Item:</b> مبيعات الأصناف حسب التاريخ والمستودع.</li>
+      <li><b>Sales Journal:</b> يومية المبيعات مع إجمالي Subtotal و VAT و Net.</li>
+      <li><b>Clients Statements - Aging Report:</b> أعمار الديون (0–30، 31–60، 61–90، +90 يوم) مع زر تذكير <b>WhatsApp</b>.</li>
+      <li><b>Financial Transactions In Per:</b> الحركات المالية (مدين/دائن).</li>
+      <li><b>Rep. Bal. (Detail) Client Card:</b> أرصدة العملاء حسب المندوب مع زر <b>WhatsApp</b>.</li>
+    </ul>
+  </li>
+  <li><b>العملاء والمخزون (Customers & SKUs):</b> إدارة حد الائتمان وأرقام واتساب وأرصدة المنتجات الجاهزة والمواد الخام.</li>
+</ol></div>`,
+      hi: `<h3>उपयोगकर्ता मार्गदर्शिका (नवीनतम पूर्ण संस्करण)</h3>
+<ol>
+  <li><b>ऐप इंस्टॉल करें:</b> ब्राउज़र में <code>⋮</code> मेन्यू से <b>Add to Home screen</b> / <b>Install app</b> चुनकर फोन या PC पर ऐप की तरह सेव करें।</li>
+  <li><b>Settings & Backup:</b> कंपनी का नाम, ब्रांच, VAT नंबर, करेंसी और <b>15% VAT</b> सेव करें। कभी भी <b>Download Backup (JSON)</b> लें। ऊपर <b>Print</b> और <b>Dark/Light</b> बटन भी हैं।</li>
+  <li><b>Quick Invoice:</b> एक क्लिक में 15% VAT के साथ बिल बनाएं और <b>Save & Send WhatsApp</b> से सीधे ग्राहक को भेजें।</li>
+  <li><b>Stock Daily Transaction:</b> IN/OUT/Transfer, Branch, W.O, Stage, Item Code, Barcode, Unit, Qty और Posting फ्लैग दर्ज करें।</li>
+  <li><b>Inv. By Dragging Issue Orders:</b> Order No, Due Date, Sales Rep, Client, CRED/CASH, ऑटो 15% VAT और हर इनवॉइस के लिए हरा <b>WhatsApp</b> रिमाइंडर बटन।</li>
+  <li><b>Cash Receipts (Sanad):</b> Cash, Bank Transfer या POS/Card पेमेंट रिकॉर्ड करें।</li>
+  <li><b>Raw Material Purchases (Auto Photo / PDF Scan):</b> बिल की फोटो (JPG/PNG) या <b>PDF</b> अपलोड करें — Supplier, Material, Date, Qty और Amount अपने आप भर जाएंगे।</li>
+  <li><b>Expenses & Petty Cash:</b> किराया, सैलरी, ट्रांसपोर्ट, बिजली और अन्य खर्च दर्ज करें।</li>
+  <li><b>Reports & Auditing:</b>
+    <ul>
+      <li><b>Sales Orders By Item:</b> आइटम और तारीख के अनुसार सेल्स ऑर्डर रिपोर्ट।</li>
+      <li><b>Sales Journal:</b> Subtotal, VAT और Net सारांश।</li>
+      <li><b>Clients Statements - Aging Report:</b> 0–30, 31–60, 61–90, 90+ दिन बकाया + <b>WhatsApp</b> रिमाइंडर।</li>
+      <li><b>Financial Transactions In Per:</b> तारीख के अनुसार Debit/Credit लेज़र।</li>
+      <li><b>Rep. Bal. (Detail) Client Card:</b> सेल्स रेप और ग्राहक का बकाया + <b>WhatsApp</b> रिमाइंडर।</li>
+    </ul>
+  </li>
+  <li><b>Customers & Inventory SKUs:</b> ग्राहक की Credit Limit, WhatsApp नंबर और Finished/Raw स्टॉक मैनेज करें।</li>
+</ol>`,
+      en: `<h3>User Manual (Latest Complete Edition)</h3>
+<ol>
+  <li><b>Install as App (Mobile / PC):</b> Open the browser menu (<code>⋮</code>) and tap <b>Add to Home screen</b> / <b>Install app</b> to save it like a native app.</li>
+  <li><b>Settings & Backup:</b> Configure Company Name, Branch, Tax/VAT Number, Currency, and <b>15% VAT</b>. Use <b>Download Backup (JSON)</b> regularly. Use top-bar <b>Print</b> and <b>Dark/Light</b> mode anytime.</li>
+  <li><b>Quick Invoice:</b> Create a VAT invoice in seconds and tap <b>Save & Send WhatsApp</b> to share immediately with the customer.</li>
+  <li><b>Stock Daily Transaction:</b> Log IN/OUT/Transfer entries with Branch Code, Doc No, W.O, Sub W.O, Stage, Item Code, Barcode, Unit, Qty, and posting checkboxes.</li>
+  <li><b>Inv. By Dragging Issue Orders:</b> Create detailed invoices with Order No, Due Date, Sales Rep, Client, CRED/CASH terms, auto VAT calculation, and a direct <b>WhatsApp</b> reminder button per invoice.</li>
+  <li><b>Cash Receipts (Sanad):</b> Track incoming payments via Cash, Bank Transfer, or POS/Card.</li>
+  <li><b>Raw Material Purchases (Auto Photo / PDF Bill Scanner):</b> Upload an invoice photo (JPG/PNG) or <b>PDF</b> to automatically extract Supplier Name, Material, Date, Qty, and Amount. Verify and click <b>Add Purchase</b>.</li>
+  <li><b>Expenses & Petty Cash:</b> Log Rent, Salaries, Transport/Fuel, Utilities, and Petty Cash.</li>
+  <li><b>Reports & Auditing:</b>
+    <ul>
+      <li><b>Sales Orders By Item:</b> Filter orders by item, date, store, and payment status.</li>
+      <li><b>Sales Journal:</b> Review Subtotal, Output VAT, and Net Total summaries.</li>
+      <li><b>Clients Statements - Aging Report:</b> Track 0–30, 31–60, 61–90, and 90+ day dues with one-tap <b>WhatsApp</b> reminders.</li>
+      <li><b>Financial Transactions In Per:</b> Chronological Debit (Sales) and Credit (Receipt) ledger.</li>
+      <li><b>Rep. Bal. (Detail) Client Card:</b> Rep-wise customer balances with direct <b>WhatsApp</b> reminders.</li>
+    </ul>
+  </li>
+  <li><b>Customers, Sales Reps & Inventory SKUs:</b> Manage client Credit Limits, WhatsApp phone numbers, and Finished/Raw stock across stores.</li>
+</ol>`
     };
 
     const today = new Date().toISOString().split('T')[0];
