@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>B2B ERP — Complete Suite</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --bg: #f3f5f9;
@@ -18,6 +20,8 @@
       --danger: #dc2626;
       --success: #059669;
       --warning: #d97706;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
     }
     body.dark {
       --bg: #0b1120;
@@ -28,28 +32,43 @@
       --sidebar-bg: #020617;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+    body { display: flex; }
+    /* Strict mobile scroll lock when menu is open */
+    body.menu-open {
+      position: fixed !important;
+      left: 0; right: 0; width: 100% !important;
+      overflow: hidden !important;
+      touch-action: none !important;
+    }
+    .backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 40;
+      touch-action: none;
+    }
+    .backdrop.open { display: block; }
     .sidebar {
       width: 265px; background: var(--sidebar-bg); color: var(--sidebar-text);
-      padding: 14px 10px; display: flex; flex-direction: column; gap: 3px; flex-shrink: 0;
+      padding: 14px 10px 40px; display: flex; flex-direction: column; gap: 3px; flex-shrink: 0;
       overflow-y: auto; max-height: 100vh; position: sticky; top: 0;
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
     }
     .sidebar h2 { font-size: 15.5px; margin: 0 0 10px 8px; color: #fff; }
     .nav-group { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; padding: 8px 10px 3px; font-weight: 700; }
     .nav-btn {
       background: transparent; border: none; color: var(--sidebar-text);
-      text-align: left; padding: 8px 11px; border-radius: 7px; cursor: pointer; font-size: 13px;
+      text-align: left; padding: 9px 11px; border-radius: 7px; cursor: pointer; font-size: 13px;
       display: flex; align-items: center; gap: 8px; width: 100%;
     }
     .nav-btn:hover, .nav-btn.active { background: #1e293b; color: #fff; font-weight: 600; }
     .nav-sep { height: 1px; background: #1e293b; margin: 6px 4px; }
-    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; width: 100%; }
     .topbar {
       background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
       position: sticky; top: 0; z-index: 20;
     }
-    .topbar-left { display: flex; align-items: center; gap: 8px; }
+    .topbar-left { display: flex; align-items: center; gap: 6px; }
     .btn {
       background: var(--primary); color: #fff; border: none; padding: 8px 14px;
       border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
@@ -57,23 +76,34 @@
     .btn:hover { background: var(--primary-hover); }
     .btn-success { background: var(--success); }
     .btn-danger { background: var(--danger); }
+    .btn-wa {
+      background: var(--wa); color: #fff; border: none; padding: 6px 12px;
+      border-radius: 7px; cursor: pointer; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-wa:hover { background: var(--wa-hover); }
     .btn-outline {
       background: transparent; color: var(--text); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+      padding: 6px 11px; border-radius: 8px; cursor: pointer; font-size: 13px;
     }
-    .content { padding: 16px; max-width: 1220px; width: 100%; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+    .content { padding: 14px; max-width: 1220px; width: 100%; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 15px; margin-bottom: 12px;
     }
+    .scan-box {
+      border: 2px dashed var(--primary); border-radius: 10px; padding: 14px;
+      background: rgba(29, 78, 216, 0.05); margin-bottom: 12px; text-align: center;
+    }
+    .scan-status { font-size: 12.5px; color: var(--primary); margin-top: 8px; font-weight: 600; }
     .card-title { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; font-weight: 600; }
     .card-value { font-size: 21px; font-weight: 700; }
     .card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
     input, select, textarea {
-      width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px;
-      background: var(--bg); color: var(--text); font-size: 13.5px; margin-top: 3px;
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px;
+      background: var(--bg); color: var(--text); font-size: 14px; margin-top: 3px;
     }
     label { display: block; font-size: 12px; font-weight: 600; margin-top: 6px; }
     .hidden { display: none !important; }
@@ -83,8 +113,8 @@
       background: var(--card); color: var(--text); cursor: pointer; font-size: 13px;
     }
     .lang-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px; min-width: 580px; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px; min-width: 600px; }
     th, td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
     th { font-size: 11px; color: var(--muted); text-transform: uppercase; }
     .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; display: inline-block; }
@@ -96,20 +126,22 @@
     .check-row label { display: flex; align-items: center; gap: 5px; margin: 0; font-weight: 500; }
     .check-row input[type="checkbox"] { width: auto; margin: 0; }
     @media (max-width: 768px) {
-      .sidebar { position: fixed; left: -275px; top: 0; bottom: 0; z-index: 50; transition: 0.2s; }
-      .sidebar.open { left: 0; box-shadow: 4px 0 24px rgba(0,0,0,0.4); }
+      .sidebar { position: fixed; left: -280px; top: 0; bottom: 0; height: 100dvh; z-index: 50; transition: left 0.2s ease; }
+      .sidebar.open { left: 0; box-shadow: 4px 0 24px rgba(0,0,0,0.45); }
     }
     @media print {
-      .sidebar, .topbar, .no-print { display: none !important; }
-      body { background: #fff; color: #000; }
+      .sidebar, .topbar, .no-print, .backdrop { display: none !important; }
+      body { position: static !important; background: #fff; color: #000; overflow: visible !important; }
       .content { max-width: 100%; padding: 0; }
     }
   </style>
 </head>
 <body>
+  <div class="backdrop" id="backdrop" onclick="closeSidebar()"></div>
   <aside class="sidebar" id="sidebar">
     <h2 id="sideCompany">Your Company Name</h2>
     <button class="nav-btn active" data-view="dashboard" onclick="navigate('dashboard')">Dashboard</button>
+    <button class="nav-btn" data-view="quickinv" onclick="navigate('quickinv')">Quick Invoice</button>
 
     <div class="nav-group">Core Transactions</div>
     <button class="nav-btn" data-view="stocktx" onclick="navigate('stocktx')">Stock Daily Transaction</button>
@@ -140,7 +172,8 @@
         <button class="btn-outline" onclick="goBack()">←</button>
         <button class="btn-outline" onclick="goForward()">→</button>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;">
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="btn-wa" onclick="openQuickWhatsApp()">WhatsApp</button>
         <button class="btn-outline" onclick="window.print()">Print</button>
         <button class="btn-outline" onclick="toggleDark()" id="darkBtn">Dark</button>
       </div>
@@ -152,10 +185,10 @@
         <h1 style="margin:0 0 4px;">Dashboard</h1>
         <p id="dashSubtitle" style="margin:0 0 12px;color:var(--muted);">Your Company Name · Main Branch</p>
         <div class="actions-row no-print" style="margin-top:0;margin-bottom:10px;">
-          <button class="btn" onclick="navigate('manual')">User Manual (4 Languages)</button>
-          <button class="btn-outline" onclick="navigate('stocktx')">+ Stock Daily Tx</button>
-          <button class="btn-outline" onclick="navigate('invdrag')">+ Inv. Issue Order</button>
-          <button class="btn-outline" onclick="navigate('aging')">Aging Report</button>
+          <button class="btn" onclick="navigate('quickinv')">+ Quick Invoice</button>
+          <button class="btn-wa" onclick="openQuickWhatsApp()">WhatsApp Reminder</button>
+          <button class="btn-outline" onclick="navigate('purchases')">Scan Purchase Bill</button>
+          <button class="btn-outline" onclick="navigate('manual')">User Manual (4 Lang)</button>
         </div>
         <div class="grid">
           <div class="card">
@@ -187,6 +220,28 @@
             <div class="card-title">Inventory SKUs</div>
             <div class="card-value" id="statSkus">0</div>
             <div class="card-sub" id="statSkusSub">0 Finished · 0 Raw</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK INVOICE -->
+      <section id="view-quickinv" class="hidden">
+        <h2>Quick Invoice</h2>
+        <div class="card">
+          <div class="form-grid">
+            <label>Customer Name<input id="qiClient" placeholder="Enter customer name" /></label>
+            <label>Phone (WhatsApp)<input id="qiPhone" placeholder="e.g., 9665XXXXXXXX" /></label>
+            <label>Item / Description<input id="qiItem" placeholder="e.g., Mattress 200x140" /></label>
+            <label>Qty<input id="qiQty" type="number" value="1" oninput="calcQuickTotal()" /></label>
+            <label>Unit Price (Excl. VAT)<input id="qiPrice" type="number" step="0.01" placeholder="0.00" oninput="calcQuickTotal()" /></label>
+            <label>Payment Term<select id="qiPay"><option value="CASH">CASH</option><option value="CRED">CRED (Credit)</option></select></label>
+          </div>
+          <div style="margin-top:12px;padding:10px;border-radius:8px;background:var(--bg);font-size:13.5px;font-weight:600;" id="qiPreview">
+            Subtotal: 0.00 | VAT (15%): 0.00 | Net Total: 0.00
+          </div>
+          <div class="actions-row">
+            <button class="btn" onclick="saveQuickInvoice(false)">Save Invoice</button>
+            <button class="btn-wa" onclick="saveQuickInvoice(true)">Save & Send WhatsApp</button>
           </div>
         </div>
       </section>
@@ -245,6 +300,7 @@
             <label>Due Date<input id="idDueDate" type="date" /></label>
             <label>Sales Rep<input id="idRep" placeholder="Rep code & name" /></label>
             <label>Client Code & Name<input id="idClient" placeholder="Client name" /></label>
+            <label>Client Phone (WhatsApp)<input id="idPhone" placeholder="e.g., 9665XXXXXXXX" /></label>
             <label>Journal Code<input id="idJournal" placeholder="1 - GENERAL LEDGER" /></label>
             <label>Direct Code<input id="idDirect" placeholder="1 - Sales" /></label>
             <label>Price List<input id="idPriceList" placeholder="Price List 1" /></label>
@@ -267,7 +323,7 @@
         </div>
         <div class="card">
           <div class="table-wrap">
-            <table><thead><tr><th>Doc / Ord</th><th>Date / Due</th><th>Client</th><th>Rep</th><th>Item</th><th>Qty</th><th>Total</th><th>VAT</th><th>Net</th><th>Term</th><th>Action</th></tr></thead><tbody id="invDragBody"></tbody></table>
+            <table><thead><tr><th>WhatsApp</th><th>Doc / Ord</th><th>Date / Due</th><th>Client</th><th>Rep</th><th>Item</th><th>Qty</th><th>Total</th><th>VAT</th><th>Net</th><th>Term</th><th>Action</th></tr></thead><tbody id="invDragBody"></tbody></table>
           </div>
         </div>
       </section>
@@ -327,7 +383,7 @@
         </div>
         <div class="card">
           <div class="table-wrap">
-            <table><thead><tr><th>Client</th><th>0–30 Days</th><th>31–60 Days</th><th>61–90 Days</th><th>90+ Days</th><th>Total Billed</th><th>Paid</th><th>Net Due</th></tr></thead><tbody id="agingBody"></tbody></table>
+            <table><thead><tr><th>WhatsApp</th><th>Client</th><th>0–30 Days</th><th>31–60 Days</th><th>61–90 Days</th><th>90+ Days</th><th>Total Billed</th><th>Paid</th><th>Net Due</th></tr></thead><tbody id="agingBody"></tbody></table>
           </div>
         </div>
       </section>
@@ -363,7 +419,7 @@
         </div>
         <div class="card">
           <div class="table-wrap">
-            <table><thead><tr><th>Sales Rep</th><th>Client</th><th>Debit (Invoiced)</th><th>Credit (Collected)</th><th>Net Balance</th></tr></thead><tbody id="repBalBody"></tbody></table>
+            <table><thead><tr><th>WhatsApp</th><th>Sales Rep</th><th>Client</th><th>Debit (Invoiced)</th><th>Credit (Collected)</th><th>Net Balance</th></tr></thead><tbody id="repBalBody"></tbody></table>
           </div>
         </div>
       </section>
@@ -384,16 +440,22 @@
         <div class="card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>Method</th><th>Amount</th><th>Note</th><th>Action</th></tr></thead><tbody id="receiptsBody"></tbody></table></div></div>
       </section>
 
-      <!-- RAW MATERIAL PURCHASES -->
+      <!-- RAW MATERIAL PURCHASES WITH AUTO PHOTO / PDF BILL SCANNER -->
       <section id="view-purchases" class="hidden">
         <h2>Raw Material Purchases</h2>
         <div class="card">
+          <div class="scan-box">
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Auto-Fill from Bill Photo or PDF</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Upload an invoice photo (JPG/PNG) or PDF — Supplier Name, Material, Date, Qty & Amount will auto-fill below.</div>
+            <input type="file" id="billFile" accept="image/*,application/pdf" style="max-width:300px;margin:0 auto;display:block;background:var(--card);" onchange="scanPurchaseBill(event)" />
+            <div class="scan-status" id="scanStatus"></div>
+          </div>
           <div class="form-grid">
             <label>Date<input id="purDate" type="date" /></label>
             <label>Supplier<input id="purSupplier" placeholder="Supplier name" /></label>
             <label>Material<input id="purItem" placeholder="Material description" /></label>
-            <label>Qty<input id="purQty" type="number" step="0.01" /></label>
-            <label>Amount<input id="purAmount" type="number" step="0.01" /></label>
+            <label>Qty<input id="purQty" type="number" step="0.01" placeholder="0" /></label>
+            <label>Amount<input id="purAmount" type="number" step="0.01" placeholder="0.00" /></label>
           </div>
           <button class="btn" style="margin-top:10px;" onclick="addPurchase()">Add Purchase</button>
         </div>
@@ -424,11 +486,11 @@
             <label>Client Name<input id="custName" placeholder="Company name" /></label>
             <label>Sales Rep<input id="custRep" placeholder="Assigned Rep" /></label>
             <label>Credit Limit<input id="custLimit" type="number" step="0.01" placeholder="0.00" /></label>
-            <label>Phone<input id="custPhone" placeholder="Phone" /></label>
+            <label>Phone (WhatsApp)<input id="custPhone" placeholder="e.g., 9665XXXXXXXX" /></label>
           </div>
           <button class="btn" style="margin-top:10px;" onclick="addCustomer()">Add Customer</button>
         </div>
-        <div class="card"><div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Sales Rep</th><th>Credit Limit</th><th>Phone</th><th>Action</th></tr></thead><tbody id="customersBody"></tbody></table></div></div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>WhatsApp</th><th>Code</th><th>Name</th><th>Sales Rep</th><th>Credit Limit</th><th>Phone</th><th>Action</th></tr></thead><tbody id="customersBody"></tbody></table></div></div>
       </section>
 
       <!-- INVENTORY SKUs -->
@@ -490,12 +552,17 @@
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultState;
     for (const k of Object.keys(defaultState)) { if (!state[k]) state[k] = defaultState[k]; }
     let historyStack = ['dashboard'], historyIndex = 0;
+    let savedScrollY = 0;
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
 
     const manuals = {
-      ta: '<h3>தமிழ் வழிகாட்டி</h3><ol><li><b>Stock Daily Transaction:</b> தினசரி IN Stock / Production / Transfer விவரங்களை Branch, W.O, Stage, Item Code, Barcode, Unit, Qty உடன் பதிவு செய்யவும்.</li><li><b>Inv. By Dragging Issue Orders:</b> Order No, Client, Sales Rep, Pay Term (CRED/CASH) மற்றும் 15% VAT தானாகக் கணக்கிடப்பட்டு Invoice உருவாகும்.</li><li><b>Reports & Auditing:</b> Sales Orders By Item, Sales Journal, Clients Aging Report, Financial Transactions In Per, Rep. Bal. Client Card ஆகிய 5 அறிக்கைகளையும் உடனுக்குடன் பார்க்கலாம்.</li><li><b>Settings & Backup:</b> Company Name, Branch, VAT % சேமித்து JSON Backup எடுத்துக்கொள்ளவும்.</li></ol>',
-      ar: '<div dir="rtl"><h3>دليل الاستخدام (العربية)</h3><ol><li><b>حركة المخزون اليومية (Stock Daily Transaction):</b> سجل أوامر الإنتاج والمخزون اليومي مع رقم المستند والباركود.</li><li><b>فواتير أوامر الصرف (Inv. By Dragging Issue Orders):</b> حساب تلقائي لضريبة 15% وشروط الدفع.</li><li><b>التقارير والتدقيق:</b> مبيعات الأصناف، يومية المبيعات، أعمار الديون (Aging)، الحركات المالية، وبطاقة العميل للمندوب.</li></ol></div>',
-      hi: '<h3>उपयोगकर्ता मार्गदर्शिका (हिन्दी)</h3><ol><li><b>Stock Daily Transaction:</b> W.O, Stage, Item Code, Barcode और Qty के साथ दैनिक स्टॉक एंट्री करें।</li><li><b>Inv. By Dragging Issue Orders:</b> ऑर्डर नंबर, सेल्स रेप, CRED/CASH और 15% VAT के साथ इनवॉइस बनाएं।</li><li><b>Reports:</b> Sales Orders By Item, Sales Journal, Aging Report, Financial Transactions और Rep. Balance देखें।</li></ol>',
-      en: '<h3>User Manual (English)</h3><ol><li><b>Stock Daily Transaction:</b> Log IN/OUT stock, production W.O/Stage, Item Code, Barcode, Unit, Qty, and posting flags.</li><li><b>Inv. By Dragging Issue Orders:</b> Create sales invoices with auto VAT calculation, Sales Rep, Due Date, and CRED/CASH terms.</li><li><b>Reports & Auditing:</b> Run Sales Orders By Item, Sales Journal, Clients Aging Report, Financial Transactions In Per, and Rep. Bal. Client Card.</li><li><b>Settings & Backup:</b> Set Company/Branch details and export JSON backups anytime.</li></ol>'
+      ta: '<h3>தமிழ் வழிகாட்டி</h3><ol><li><b>Quick Invoice:</b> ஒரே கிளிக்கில் வாடிக்கையாளருக்கு 15% VAT உடன் பில் போட்டு WhatsApp-இல் அனுப்பலாம்.</li><li><b>Raw Material Purchases (Auto Scan):</b> பில் போட்டோ (JPG/PNG) அல்லது PDF அப்லோட் செய்தால், Supplier பெயர், Material, தேதி, Qty மற்றும் தொகை தானாகவே நிரம்பும்.</li><li><b>WhatsApp Reminder:</b> மேல் பார், Dashboard, Invoices, Customers, Aging Report, Rep Balance ஆகிய எல்லா இடங்களிலும் உள்ள பச்சை நிற <b>WhatsApp</b> பட்டனைப் பயன்படுத்தலாம்.</li><li><b>Stock Daily Transaction & Reports:</b> தினசரி ஸ்டாக், Sales Journal, Aging Report, Financial Transactions மற்றும் Rep Balance அறிக்கைகளைப் பார்க்கலாம்.</li></ol>',
+      ar: '<div dir="rtl"><h3>دليل الاستخدام (العربية)</h3><ol><li><b>فاتورة سريعة (Quick Invoice):</b> إنشاء فاتورة مع ضريبة 15% وإرسالها عبر واتساب فوراً.</li><li><b>مسح فواتير المشتريات:</b> ارفع صورة الفاتورة أو ملف PDF ليتم تعبئة اسم المورد والكمية والمبلغ تلقائياً.</li><li><b>تذكير واتساب:</b> زر واتساب الأخضر متوفر في الأعلى وفي التقارير لتذكير العملاء بالرصيد المستحق.</li></ol></div>',
+      hi: '<h3>उपयोगकर्ता मार्गदर्शिका (हिन्दी)</h3><ol><li><b>Quick Invoice:</b> एक क्लिक में 15% VAT के साथ इनवॉइस बनाएं और WhatsApp पर भेजें।</li><li><b>Purchase Bill Scanner:</b> बिल की फोटो या PDF अपलोड करने पर Supplier, Material, Qty और Amount अपने आप भर जाएंगे।</li><li><b>WhatsApp Reminder:</b> ऊपर बार, Dashboard, Invoices, Customers और Aging Report में हरे WhatsApp बटन से रिमाइंडर भेजें।</li></ol>',
+      en: '<h3>User Manual (English)</h3><ol><li><b>Quick Invoice:</b> Create a VAT invoice in seconds and share directly on WhatsApp.</li><li><b>Purchase Bill Auto-Scan:</b> Upload a photo (JPG/PNG) or PDF in Raw Material Purchases to auto-extract Supplier Name, Material, Date, Qty, and Amount.</li><li><b>WhatsApp Reminders:</b> Available in the top bar, Dashboard, Invoices, Customers, Aging Report, and Rep Balance.</li><li><b>Reports & Backup:</b> Run Sales Journal, Aging Report, Rep Balance, and download JSON backups from Settings.</li></ol>'
     };
 
     const today = new Date().toISOString().split('T')[0];
@@ -504,13 +571,64 @@
     });
 
     function cur() { return (state.settings.currency || 'SAR') + ' '; }
+    function cleanPhone(p) { return (p || '').replace(/[^\d]/g, ''); }
+    function findClientPhone(name) {
+      const c = state.customers.find(x => x.name.toLowerCase() === (name || '').toLowerCase());
+      if (c && c.phone) return c.phone;
+      const inv = state.invOrders.find(x => x.client.toLowerCase() === (name || '').toLowerCase() && x.phone);
+      return inv ? inv.phone : '';
+    }
+    function sendWhatsApp(client, amount, phone, extra) {
+      const comp = state.settings.company || 'Our Company';
+      const ph = cleanPhone(phone || findClientPhone(client));
+      const msg = `Hello ${client},
+
+Friendly payment reminder from *${comp}*.
+${extra ? extra + '
+' : ''}Amount Due: *${cur()}${Number(amount).toFixed(2)}*
+
+Thank you for your business!`;
+      const url = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+    function openQuickWhatsApp() {
+      const totalDue = Math.max(0, state.invOrders.reduce((s,x)=>s+x.net,0) - state.receipts.reduce((s,x)=>s+x.amount,0));
+      sendWhatsApp('Customer', totalDue, '', 'Payment Reminder');
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('open');
+      if (document.body.classList.contains('menu-open')) {
+        document.body.classList.remove('menu-open');
+        document.body.style.top = '';
+        window.scrollTo(0, savedScrollY);
+      }
+    }
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const willOpen = !sb.classList.contains('open');
+      if (willOpen) {
+        sb.classList.add('open');
+        document.getElementById('backdrop').classList.add('open');
+        if (window.innerWidth <= 768) {
+          savedScrollY = window.scrollY || window.pageYOffset || 0;
+          document.body.style.top = `-${savedScrollY}px`;
+          document.body.classList.add('menu-open');
+        }
+      } else {
+        closeSidebar();
+      }
+    }
+
     function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); }
     function navigate(view, push = true) {
       document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
       document.getElementById('view-' + view).classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
       if (push) { historyStack = historyStack.slice(0, historyIndex + 1); historyStack.push(view); historyIndex = historyStack.length - 1; }
-      document.getElementById('sidebar').classList.remove('open');
+      closeSidebar();
+      window.scrollTo(0, 0);
       if (view === 'salesbyitem') renderSalesByItem();
       if (view === 'salesjournal') renderSalesJournal();
       if (view === 'aging') renderAging();
@@ -519,7 +637,6 @@
     }
     function goBack() { if (historyIndex > 0) { historyIndex--; navigate(historyStack[historyIndex], false); } }
     function goForward() { if (historyIndex < historyStack.length - 1) { historyIndex++; navigate(historyStack[historyIndex], false); } }
-    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
     function toggleDark() {
       document.body.classList.toggle('dark');
       document.getElementById('darkBtn').textContent = document.body.classList.contains('dark') ? 'Light' : 'Dark';
@@ -530,6 +647,100 @@
       document.getElementById('manualContent').innerHTML = manuals[code];
     }
     function delItem(arr, i) { state[arr].splice(i, 1); persist(); }
+
+    function calcQuickTotal() {
+      const qty = parseFloat(document.getElementById('qiQty').value) || 0;
+      const price = parseFloat(document.getElementById('qiPrice').value) || 0;
+      const sub = qty * price;
+      const vatPct = state.settings.vat || 0;
+      const vat = +(sub * vatPct / 100).toFixed(2);
+      const net = +(sub + vat).toFixed(2);
+      document.getElementById('qiPreview').textContent = `Subtotal: ${sub.toFixed(2)} | VAT (${vatPct}%): ${vat.toFixed(2)} | Net Total: ${cur()}${net.toFixed(2)}`;
+      return { qty, sub, vat, net };
+    }
+    function saveQuickInvoice(sendWa) {
+      const client = document.getElementById('qiClient').value.trim();
+      const { qty, sub, vat, net } = calcQuickTotal();
+      if (!client || sub <= 0) { alert('Please enter Customer Name and Price.'); return; }
+      const phone = document.getElementById('qiPhone').value.trim();
+      const item = document.getElementById('qiItem').value.trim() || 'General Item';
+      const payTerm = document.getElementById('qiPay').value;
+      const docNo = String(10800 + state.invOrders.length + 1);
+      state.invOrders.push({
+        docNo, orderNo: docNo, date: today, dueDate: today,
+        rep: 'Quick Invoice', client, phone, payTerm,
+        store: 'MAIN', itemCode: '', itemName: item,
+        qty, subtotal: sub, vat, net, posted: true
+      });
+      persist();
+      if (sendWa) sendWhatsApp(client, net, phone, `Invoice #${docNo} — ${item}`);
+      else alert(`Quick Invoice #${docNo} saved!`);
+      ['qiClient','qiPhone','qiItem','qiPrice'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('qiQty').value = '1';
+      calcQuickTotal();
+    }
+
+    async function scanPurchaseBill(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const status = document.getElementById('scanStatus');
+      status.textContent = 'Reading bill... please wait';
+      try {
+        let text = '';
+        if (file.type === 'application/pdf') {
+          if (!window.pdfjsLib) throw new Error('PDF reader unavailable');
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+          const pages = Math.min(pdf.numPages, 2);
+          for (let p = 1; p <= pages; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            text += content.items.map(it => it.str).join(' ') + '
+';
+          }
+        } else {
+          if (!window.Tesseract) throw new Error('OCR engine unavailable');
+          const res = await Tesseract.recognize(file, 'eng', {
+            logger: m => { if (m.status === 'recognizing text') status.textContent = `Scanning photo: ${Math.round((m.progress||0)*100)}%`; }
+          });
+          text = res.data.text || '';
+        }
+        autoFillPurchase(text);
+        status.textContent = 'Auto-filled! Please verify Supplier, Material, Qty & Amount before clicking Add Purchase.';
+      } catch (err) {
+        status.textContent = 'Could not read file automatically. Please enter details manually.';
+      }
+    }
+    function autoFillPurchase(text) {
+      const lines = text.split(/?
+/).map(l => l.trim()).filter(l => l.length > 2);
+      if (lines.length > 0 && !document.getElementById('purSupplier').value) {
+        const supLine = lines.find(l => /supplier|vendor|from|traders|company|est\.|co\./i.test(l)) || lines[0];
+        document.getElementById('purSupplier').value = supLine.replace(/supplier|vendor|from|:/gi, '').trim().slice(0, 60);
+      }
+      const amtMatch = text.match(/(?:total|net|grand\s*total|amount\s*due|sar|rs\.?)[\s:]*([0-9][0-9,]*\.?[0-9]{0,2})/i);
+      if (amtMatch) {
+        document.getElementById('purAmount').value = amtMatch[1].replace(/,/g, '');
+      } else {
+        const nums = (text.match(/\d+\.\d{2}/g) || []).map(Number).filter(n => n > 0);
+        if (nums.length) document.getElementById('purAmount').value = Math.max(...nums).toFixed(2);
+      }
+      const qtyMatch = text.match(/(?:qty|quantity|pcs|pieces|units?)[\s:]*([0-9]+(?:\.[0-9]+)?)/i);
+      if (qtyMatch) document.getElementById('purQty').value = qtyMatch[1];
+      const dateMatch = text.match(/(\d{4}-\d{2}-\d{2})|(\d{2}[\/\-]\d{2}[\/\-]\d{4})/);
+      if (dateMatch) {
+        if (dateMatch[1]) document.getElementById('purDate').value = dateMatch[1];
+        else if (dateMatch[2]) {
+          const p = dateMatch[2].split(/[\/\-]/);
+          if (p.length === 3) document.getElementById('purDate').value = `${p[2]}-${p[1]}-${p[0]}`;
+        }
+      }
+      if (!document.getElementById('purItem').value) {
+        const matLine = lines.find(l => /foam|fabric|cloth|spring|coil|wood|ply|glue|thread|zip|raw|material|item|desc/i.test(l));
+        document.getElementById('purItem').value = matLine ? matLine.slice(0, 60) : 'Scanned Bill Material';
+      }
+    }
+
     function saveSettings() {
       state.settings.company = document.getElementById('setCompany').value.trim();
       state.settings.branch = document.getElementById('setBranch').value.trim();
@@ -577,7 +788,8 @@
         date: document.getElementById('idDocDate').value,
         dueDate: document.getElementById('idDueDate').value,
         rep: document.getElementById('idRep').value.trim() || 'Unassigned',
-        client, payTerm: document.getElementById('idPayTerm').value,
+        client, phone: document.getElementById('idPhone').value.trim(),
+        payTerm: document.getElementById('idPayTerm').value,
         store: document.getElementById('idStore').value.trim(),
         itemCode: document.getElementById('idItemCode').value.trim(),
         itemName: document.getElementById('idItemName').value.trim(),
@@ -585,7 +797,7 @@
         subtotal: total, vat, net: +(total + vat).toFixed(2),
         posted: document.getElementById('idPosted').checked
       });
-      ['idDocNo','idOrderNo','idClient','idItemCode','idItemName','idTotal'].forEach(id => document.getElementById(id).value = '');
+      ['idDocNo','idOrderNo','idClient','idPhone','idItemCode','idItemName','idTotal'].forEach(id => document.getElementById(id).value = '');
       persist();
     }
     function addReceipt() {
@@ -602,6 +814,8 @@
       if (!supplier || amount <= 0) return;
       state.purchases.push({ date: document.getElementById('purDate').value, supplier, item: document.getElementById('purItem').value.trim(), qty: parseFloat(document.getElementById('purQty').value) || 0, amount });
       ['purSupplier','purItem','purQty','purAmount'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('scanStatus').textContent = '';
+      document.getElementById('billFile').value = '';
       persist();
     }
     function addExpense() {
@@ -655,8 +869,10 @@
       const keys = Object.keys(map);
       document.getElementById('agingBody').innerHTML = keys.map(k => {
         const m = map[k];
-        return `<tr><td><b>${k}</b></td><td>${m.d30.toFixed(2)}</td><td>${m.d60.toFixed(2)}</td><td>${m.d90.toFixed(2)}</td><td>${m.d90p.toFixed(2)}</td><td>${m.billed.toFixed(2)}</td><td>${m.paid.toFixed(2)}</td><td><b>${cur()}${(m.billed-m.paid).toFixed(2)}</b></td></tr>`;
-      }).join('') || '<tr><td colspan="8" style="color:var(--muted);">No client balances yet</td></tr>';
+        const due = m.billed - m.paid;
+        const safeK = k.replace(/'/g, "\'");
+        return `<tr><td><button class="btn-wa" onclick="sendWhatsApp('${safeK}', ${due}, '', 'Aging Statement Summary')">WhatsApp</button></td><td><b>${k}</b></td><td>${m.d30.toFixed(2)}</td><td>${m.d60.toFixed(2)}</td><td>${m.d90.toFixed(2)}</td><td>${m.d90p.toFixed(2)}</td><td>${m.billed.toFixed(2)}</td><td>${m.paid.toFixed(2)}</td><td><b>${cur()}${due.toFixed(2)}</b></td></tr>`;
+      }).join('') || '<tr><td colspan="9" style="color:var(--muted);">No client balances yet</td></tr>';
     }
     function renderFinTx() {
       const f = document.getElementById('ftClient').value.toLowerCase();
@@ -680,7 +896,11 @@
         Object.values(map).forEach(m => { if (m.client === r.from) m.cr += r.amount; });
       });
       const vals = Object.values(map);
-      document.getElementById('repBalBody').innerHTML = vals.map(m => `<tr><td>${m.rep}</td><td>${m.client}</td><td>${m.dr.toFixed(2)}</td><td>${m.cr.toFixed(2)}</td><td><b>${cur()}${(m.dr-m.cr).toFixed(2)}</b></td></tr>`).join('') || '<tr><td colspan="5" style="color:var(--muted);">No rep balance records</td></tr>';
+      document.getElementById('repBalBody').innerHTML = vals.map(m => {
+        const bal = m.dr - m.cr;
+        const safeC = m.client.replace(/'/g, "\'");
+        return `<tr><td><button class="btn-wa" onclick="sendWhatsApp('${safeC}', ${bal}, '', 'Account Balance Reminder')">WhatsApp</button></td><td>${m.rep}</td><td>${m.client}</td><td>${m.dr.toFixed(2)}</td><td>${m.cr.toFixed(2)}</td><td><b>${cur()}${bal.toFixed(2)}</b></td></tr>`;
+      }).join('') || '<tr><td colspan="6" style="color:var(--muted);">No rep balance records</td></tr>';
     }
 
     function render() {
@@ -712,15 +932,27 @@
       document.getElementById('statSkusSub').textContent = finC + ' Finished · ' + rawC + ' Raw';
 
       document.getElementById('stockTxBody').innerHTML = state.stockTx.map((x,i)=>`<tr><td>${x.docNo}</td><td>${x.date}</td><td>${x.docType}</td><td>${x.wo} ${x.stage?'/ '+x.stage:''}</td><td>${x.itemCode}</td><td>${x.itemName}</td><td>${x.unit}</td><td>${x.qty}</td><td>${x.total.toFixed(2)}</td><td><span class="badge ${x.posted?'badge-green':'badge-amber'}">${x.posted?'Posted':'Open'}</span></td><td><button class="btn-outline" onclick="delItem('stockTx',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('invDragBody').innerHTML = state.invOrders.map((x,i)=>`<tr><td>${x.docNo} / ${x.orderNo||'-'}</td><td>${x.date}<br/><small>${x.dueDate||''}</small></td><td>${x.client}</td><td>${x.rep}</td><td>${x.itemName}</td><td>${x.qty}</td><td>${x.subtotal.toFixed(2)}</td><td>${x.vat.toFixed(2)}</td><td><b>${x.net.toFixed(2)}</b></td><td><span class="badge badge-blue">${x.payTerm}</span></td><td><button class="btn-outline" onclick="delItem('invOrders',${i})">✕</button></td></tr>`).join('');
+      document.getElementById('invDragBody').innerHTML = state.invOrders.map((x,i)=>{
+        const safeC = x.client.replace(/'/g, "\'");
+        const safeP = (x.phone || '').replace(/'/g, "\'");
+        return `<tr><td><button class="btn-wa" onclick="sendWhatsApp('${safeC}', ${x.net}, '${safeP}', 'Invoice #${x.docNo} (Due: ${x.dueDate||x.date})')">WhatsApp</button></td><td>${x.docNo} / ${x.orderNo||'-'}</td><td>${x.date}<br/><small>${x.dueDate||''}</small></td><td>${x.client}</td><td>${x.rep}</td><td>${x.itemName}</td><td>${x.qty}</td><td>${x.subtotal.toFixed(2)}</td><td>${x.vat.toFixed(2)}</td><td><b>${x.net.toFixed(2)}</b></td><td><span class="badge badge-blue">${x.payTerm}</span></td><td><button class="btn-outline" onclick="delItem('invOrders',${i})">✕</button></td></tr>`;
+      }).join('');
       document.getElementById('receiptsBody').innerHTML = state.receipts.map((x,i)=>`<tr><td>${x.date}</td><td>${x.from}</td><td>${x.method}</td><td>${x.amount.toFixed(2)}</td><td>${x.note}</td><td><button class="btn-outline" onclick="delItem('receipts',${i})">✕</button></td></tr>`).join('');
       document.getElementById('purchasesBody').innerHTML = state.purchases.map((x,i)=>`<tr><td>${x.date}</td><td>${x.supplier}</td><td>${x.item}</td><td>${x.qty}</td><td>${x.amount.toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('purchases',${i})">✕</button></td></tr>`).join('');
       document.getElementById('expBody').innerHTML = state.expenses.map((x,i)=>`<tr><td>${x.date}</td><td>${x.cat}</td><td>${x.desc}</td><td>${x.amount.toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('expenses',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('customersBody').innerHTML = state.customers.map((x,i)=>`<tr><td>${x.code}</td><td>${x.name}</td><td>${x.rep}</td><td>${x.limit.toFixed(2)}</td><td>${x.phone}</td><td><button class="btn-outline" onclick="delItem('customers',${i})">✕</button></td></tr>`).join('');
+      document.getElementById('customersBody').innerHTML = state.customers.map((x,i)=>{
+        const safeC = x.name.replace(/'/g, "\'");
+        const safeP = (x.phone || '').replace(/'/g, "\'");
+        const billed = state.invOrders.filter(o=>o.client.toLowerCase()===x.name.toLowerCase()).reduce((s,o)=>s+o.net,0);
+        const paid = state.receipts.filter(r=>r.from.toLowerCase()===x.name.toLowerCase()).reduce((s,r)=>s+r.amount,0);
+        const due = Math.max(0, billed - paid);
+        return `<tr><td><button class="btn-wa" onclick="sendWhatsApp('${safeC}', ${due}, '${safeP}', 'Pending Balance Reminder')">WhatsApp</button></td><td>${x.code}</td><td>${x.name}</td><td>${x.rep}</td><td>${x.limit.toFixed(2)}</td><td>${x.phone}</td><td><button class="btn-outline" onclick="delItem('customers',${i})">✕</button></td></tr>`;
+      }).join('');
       document.getElementById('skuBody').innerHTML = state.skus.map((x,i)=>`<tr><td>${x.code}</td><td>${x.name}</td><td>${x.store}</td><td>${x.type}</td><td>${x.qty}</td><td>${x.price.toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('skus',${i})">✕</button></td></tr>`).join('');
     }
     document.getElementById('manualContent').innerHTML = manuals.ta;
     render();
+    calcQuickTotal();
   </script>
 </body>
 </html>
