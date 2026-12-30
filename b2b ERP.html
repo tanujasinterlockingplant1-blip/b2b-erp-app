@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B2B ERP</title>
+  <title>B2B ERP — Complete Suite</title>
   <style>
     :root {
       --bg: #f3f5f9;
@@ -30,18 +30,19 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
     .sidebar {
-      width: 255px; background: var(--sidebar-bg); color: var(--sidebar-text);
-      padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0;
+      width: 265px; background: var(--sidebar-bg); color: var(--sidebar-text);
+      padding: 14px 10px; display: flex; flex-direction: column; gap: 3px; flex-shrink: 0;
       overflow-y: auto; max-height: 100vh; position: sticky; top: 0;
     }
-    .sidebar h2 { font-size: 16px; margin: 0 0 12px 6px; color: #fff; }
+    .sidebar h2 { font-size: 15.5px; margin: 0 0 10px 8px; color: #fff; }
+    .nav-group { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; padding: 8px 10px 3px; font-weight: 700; }
     .nav-btn {
       background: transparent; border: none; color: var(--sidebar-text);
-      text-align: left; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 13.5px;
+      text-align: left; padding: 8px 11px; border-radius: 7px; cursor: pointer; font-size: 13px;
       display: flex; align-items: center; gap: 8px; width: 100%;
     }
     .nav-btn:hover, .nav-btn.active { background: #1e293b; color: #fff; font-weight: 600; }
-    .nav-sep { height: 1px; background: #1e293b; margin: 8px 4px; }
+    .nav-sep { height: 1px; background: #1e293b; margin: 6px 4px; }
     .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
     .topbar {
       background: var(--card); border-bottom: 1px solid var(--border);
@@ -60,21 +61,21 @@
       background: transparent; color: var(--text); border: 1px solid var(--border);
       padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
     }
-    .content { padding: 16px; max-width: 1180px; width: 100%; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 14px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .content { padding: 16px; max-width: 1220px; width: 100%; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px;
+      border-radius: 12px; padding: 15px; margin-bottom: 12px;
     }
-    .card-title { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; font-weight: 600; }
-    .card-value { font-size: 22px; font-weight: 700; }
+    .card-title { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; font-weight: 600; }
+    .card-value { font-size: 21px; font-weight: 700; }
     .card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
     input, select, textarea {
-      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
-      background: var(--bg); color: var(--text); font-size: 14px; margin-top: 4px;
+      width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px;
+      background: var(--bg); color: var(--text); font-size: 13.5px; margin-top: 3px;
     }
-    label { display: block; font-size: 12.5px; font-weight: 600; margin-top: 6px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-top: 6px; }
     .hidden { display: none !important; }
     .lang-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .lang-btn {
@@ -83,17 +84,25 @@
     }
     .lang-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; min-width: 520px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
-    th { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px; min-width: 580px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+    th { font-size: 11px; color: var(--muted); text-transform: uppercase; }
     .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; display: inline-block; }
     .badge-green { background: #d1fae5; color: #065f46; }
     .badge-amber { background: #fef3c7; color: #92400e; }
     .badge-blue { background: #dbeafe; color: #1e40af; }
-    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+    .check-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 12.5px; }
+    .check-row label { display: flex; align-items: center; gap: 5px; margin: 0; font-weight: 500; }
+    .check-row input[type="checkbox"] { width: auto; margin: 0; }
     @media (max-width: 768px) {
-      .sidebar { position: fixed; left: -270px; top: 0; bottom: 0; z-index: 50; transition: 0.2s; }
+      .sidebar { position: fixed; left: -275px; top: 0; bottom: 0; z-index: 50; transition: 0.2s; }
       .sidebar.open { left: 0; box-shadow: 4px 0 24px rgba(0,0,0,0.4); }
+    }
+    @media print {
+      .sidebar, .topbar, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .content { max-width: 100%; padding: 0; }
     }
   </style>
 </head>
@@ -101,49 +110,63 @@
   <aside class="sidebar" id="sidebar">
     <h2 id="sideCompany">Your Company Name</h2>
     <button class="nav-btn active" data-view="dashboard" onclick="navigate('dashboard')">Dashboard</button>
-    <button class="nav-btn" data-view="sales" onclick="navigate('sales')">Sales / Tax Invoices</button>
+
+    <div class="nav-group">Core Transactions</div>
+    <button class="nav-btn" data-view="stocktx" onclick="navigate('stocktx')">Stock Daily Transaction</button>
+    <button class="nav-btn" data-view="invdrag" onclick="navigate('invdrag')">Inv. By Dragging Issue Orders</button>
     <button class="nav-btn" data-view="receipts" onclick="navigate('receipts')">Cash Receipts (Sanad)</button>
-    <button class="nav-btn" data-view="customers" onclick="navigate('customers')">Customers (B2B)</button>
     <button class="nav-btn" data-view="purchases" onclick="navigate('purchases')">Raw Material Purchases</button>
-    <button class="nav-btn" data-view="suppliers" onclick="navigate('suppliers')">Suppliers / Vendors</button>
-    <button class="nav-btn" data-view="inventory" onclick="navigate('inventory')">Inventory SKUs</button>
-    <button class="nav-btn" data-view="production" onclick="navigate('production')">Production Orders</button>
-    <button class="nav-btn" data-view="delivery" onclick="navigate('delivery')">Delivery Notes</button>
     <button class="nav-btn" data-view="expenses" onclick="navigate('expenses')">Expenses & Petty Cash</button>
-    <button class="nav-btn" data-view="reports" onclick="navigate('reports')">Reports & VAT Summary</button>
+
+    <div class="nav-group">Reports & Auditing</div>
+    <button class="nav-btn" data-view="salesbyitem" onclick="navigate('salesbyitem')">Sales Orders By Item</button>
+    <button class="nav-btn" data-view="salesjournal" onclick="navigate('salesjournal')">Sales Journal</button>
+    <button class="nav-btn" data-view="aging" onclick="navigate('aging')">Clients Statements - Aging</button>
+    <button class="nav-btn" data-view="fintx" onclick="navigate('fintx')">Financial Transactions In Per</button>
+    <button class="nav-btn" data-view="repbal" onclick="navigate('repbal')">Rep. Bal. (Detail) Client Card</button>
+
+    <div class="nav-group">Master Data & Setup</div>
+    <button class="nav-btn" data-view="customers" onclick="navigate('customers')">Customers & Sales Reps</button>
+    <button class="nav-btn" data-view="inventory" onclick="navigate('inventory')">Inventory SKUs & Stores</button>
     <div class="nav-sep"></div>
     <button class="nav-btn" data-view="manual" onclick="navigate('manual')">User Manual (4 Languages)</button>
     <button class="nav-btn" data-view="settings" onclick="navigate('settings')">Settings & Backup</button>
   </aside>
 
   <div class="main">
-    <header class="topbar">
+    <header class="topbar no-print">
       <div class="topbar-left">
         <button class="btn-outline" onclick="toggleSidebar()">☰</button>
         <button class="btn-outline" onclick="goBack()">←</button>
         <button class="btn-outline" onclick="goForward()">→</button>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn-outline" onclick="window.print()">Print</button>
         <button class="btn-outline" onclick="toggleDark()" id="darkBtn">Dark</button>
       </div>
     </header>
 
     <main class="content">
-      <!-- 1. DASHBOARD -->
+      <!-- DASHBOARD -->
       <section id="view-dashboard">
         <h1 style="margin:0 0 4px;">Dashboard</h1>
         <p id="dashSubtitle" style="margin:0 0 12px;color:var(--muted);">Your Company Name · Main Branch</p>
-        <div class="actions-row" style="margin-top:0;margin-bottom:8px;">
+        <div class="actions-row no-print" style="margin-top:0;margin-bottom:10px;">
           <button class="btn" onclick="navigate('manual')">User Manual (4 Languages)</button>
-          <button class="btn-outline" onclick="navigate('sales')">+ New Tax Invoice</button>
-          <button class="btn-outline" onclick="navigate('receipts')">+ Cash Receipt</button>
-          <button class="btn-outline" onclick="navigate('production')">+ Production</button>
+          <button class="btn-outline" onclick="navigate('stocktx')">+ Stock Daily Tx</button>
+          <button class="btn-outline" onclick="navigate('invdrag')">+ Inv. Issue Order</button>
+          <button class="btn-outline" onclick="navigate('aging')">Aging Report</button>
         </div>
         <div class="grid">
           <div class="card">
-            <div class="card-title">Total Sales (Incl. VAT)</div>
+            <div class="card-title">Total Sales (Net incl. VAT)</div>
             <div class="card-value" style="color:var(--primary);" id="statSales">SAR 0.00</div>
-            <div class="card-sub" id="statSalesSub">0 Tax Invoices</div>
+            <div class="card-sub" id="statSalesSub">0 Invoices</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Stock Daily Transactions</div>
+            <div class="card-value" style="color:var(--warning);" id="statStockTx">0</div>
+            <div class="card-sub">IN Stock / Production / Transfer</div>
           </div>
           <div class="card">
             <div class="card-title">Cash Receipts (Sanad)</div>
@@ -152,236 +175,280 @@
           </div>
           <div class="card">
             <div class="card-title">Raw Material Purchases</div>
-            <div class="card-value" style="color:var(--warning);" id="statPurchases">SAR 0.00</div>
+            <div class="card-value" id="statPurchases">SAR 0.00</div>
             <div class="card-sub" id="statPurchasesSub">0 Bills</div>
           </div>
           <div class="card">
-            <div class="card-title">Expenses</div>
-            <div class="card-value" style="color:var(--danger);" id="statExpenses">SAR 0.00</div>
-            <div class="card-sub" id="statExpensesSub">0 Entries</div>
+            <div class="card-title">Net Receivable (Due)</div>
+            <div class="card-value" style="color:var(--danger);" id="statDue">SAR 0.00</div>
+            <div class="card-sub">Sales minus Receipts</div>
           </div>
           <div class="card">
             <div class="card-title">Inventory SKUs</div>
             <div class="card-value" id="statSkus">0</div>
             <div class="card-sub" id="statSkusSub">0 Finished · 0 Raw</div>
           </div>
-          <div class="card">
-            <div class="card-title">Production Orders</div>
-            <div class="card-value" id="statProd">0</div>
-            <div class="card-sub" id="statProdSub">0 Units Completed</div>
-          </div>
-          <div class="card">
-            <div class="card-title">B2B Customers</div>
-            <div class="card-value" id="statCust">0</div>
-            <div class="card-sub">Registered Accounts</div>
-          </div>
-          <div class="card">
-            <div class="card-title">Net Receivable</div>
-            <div class="card-value" style="color:var(--primary);" id="statDue">SAR 0.00</div>
-            <div class="card-sub">Sales minus Receipts</div>
-          </div>
         </div>
       </section>
 
-      <!-- 2. SALES / TAX INVOICES -->
-      <section id="view-sales" class="hidden">
-        <h2>Sales / Tax Invoices</h2>
+      <!-- 1. STOCK DAILY TRANSACTION -->
+      <section id="view-stocktx" class="hidden">
+        <h2>Stock Daily Transaction</h2>
         <div class="card">
           <div class="form-grid">
-            <label>Invoice Date<input id="saleDate" type="date" /></label>
-            <label>Customer Name<input id="saleCustomer" placeholder="Enter customer name" /></label>
-            <label>Item / Description<input id="saleItem" placeholder="e.g., Mattress / Product" /></label>
-            <label>Qty<input id="saleQty" type="number" step="1" placeholder="1" value="1" /></label>
-            <label>Subtotal (SAR)<input id="saleAmount" type="number" step="0.01" placeholder="0.00" /></label>
-            <label>Payment Status<select id="saleStatus"><option value="Paid">Paid</option><option value="Credit">Credit</option></select></label>
+            <label>Branch Code<input id="stBranch" placeholder="1 - Main Branch" /></label>
+            <label>Document No.<input id="stDocNo" placeholder="e.g., 1" /></label>
+            <label>Doc. Date<input id="stDate" type="date" /></label>
+            <label>Stock Doc Type<select id="stDocType"><option>13 - IN Stock</option><option>14 - OUT Stock</option><option>15 - Transfer</option></select></label>
+            <label>Trans. Type<input id="stTransType" placeholder="e.g., 107 - In OK Production" /></label>
+            <label>Journal Code<input id="stJournal" placeholder="1 - GENERAL LEDGER" /></label>
+            <label>Client / Vendor<input id="stVendor" placeholder="Client or vendor" /></label>
+            <label>Section Recipient<input id="stSection" placeholder="1 - General" /></label>
+            <label>To Branch/Store<input id="stToStore" placeholder="Store name / code" /></label>
+            <label>Main W.O<input id="stMainWO" placeholder="e.g., 150" /></label>
+            <label>Sub W.O<input id="stSubWO" placeholder="e.g., 1" /></label>
+            <label>Stage<input id="stStage" placeholder="e.g., 1014" /></label>
+            <label>Item Code<input id="stItemCode" placeholder="e.g., 7010104006" /></label>
+            <label>Item Name<input id="stItemName" placeholder="Product name & size" /></label>
+            <label>BarCode<input id="stBarcode" placeholder="Barcode" /></label>
+            <label>Unit Name<input id="stUnit" placeholder="Piece" value="Piece" /></label>
+            <label>Quantity<input id="stQty" type="number" step="1" placeholder="1" value="1" /></label>
+            <label>Total Value<input id="stTotal" type="number" step="0.01" placeholder="0.00" /></label>
+            <label>From Ven. Order No<input id="stVenOrder" placeholder="Vendor order no" /></label>
+            <label>Notes<input id="stNotes" placeholder="Notes" /></label>
           </div>
-          <button class="btn" style="margin-top:12px;" onclick="addSale()">Add Tax Invoice</button>
+          <div class="check-row">
+            <label><input type="checkbox" id="stChkDoc" /> Check Document</label>
+            <label><input type="checkbox" id="stTransferred" /> Transferred</label>
+            <label><input type="checkbox" id="stPosted" /> Posted</label>
+            <label><input type="checkbox" id="stFinPost" /> Fin. Post</label>
+          </div>
+          <div class="actions-row">
+            <button class="btn" onclick="addStockTx()">Save Stock Transaction</button>
+          </div>
         </div>
-        <div class="card" style="margin-top:14px;">
+        <div class="card">
           <div class="table-wrap">
-            <table><thead><tr><th>Date</th><th>Customer</th><th>Item</th><th>Qty</th><th>Subtotal</th><th>VAT</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="salesBody"></tbody></table>
+            <table><thead><tr><th>Doc No</th><th>Date</th><th>Type</th><th>W.O / Stage</th><th>Item Code</th><th>Item Name</th><th>Unit</th><th>Qty</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="stockTxBody"></tbody></table>
           </div>
         </div>
       </section>
 
-      <!-- 3. CASH RECEIPTS (SANAD) -->
+      <!-- 2. INV. BY DRAGGING ISSUE ORDERS -->
+      <section id="view-invdrag" class="hidden">
+        <h2>Inv. By Dragging Issue Orders</h2>
+        <div class="card">
+          <div class="form-grid">
+            <label>Doc. No.<input id="idDocNo" placeholder="e.g., 10802" /></label>
+            <label>Order No.<input id="idOrderNo" placeholder="e.g., 12839" /></label>
+            <label>Doc. Date<input id="idDocDate" type="date" /></label>
+            <label>Due Date<input id="idDueDate" type="date" /></label>
+            <label>Sales Rep<input id="idRep" placeholder="Rep code & name" /></label>
+            <label>Client Code & Name<input id="idClient" placeholder="Client name" /></label>
+            <label>Journal Code<input id="idJournal" placeholder="1 - GENERAL LEDGER" /></label>
+            <label>Direct Code<input id="idDirect" placeholder="1 - Sales" /></label>
+            <label>Price List<input id="idPriceList" placeholder="Price List 1" /></label>
+            <label>Pay. Term<select id="idPayTerm"><option value="CRED">CRED (Credit)</option><option value="CASH">CASH</option></select></label>
+            <label>Store<input id="idStore" placeholder="PRODUCTS STORE" /></label>
+            <label>Item Code<input id="idItemCode" placeholder="e.g., 6030204015" /></label>
+            <label>Item Name<input id="idItemName" placeholder="Product name" /></label>
+            <label>Quantity<input id="idQty" type="number" value="1" /></label>
+            <label>Total (Excl. VAT)<input id="idTotal" type="number" step="0.01" placeholder="0.00" /></label>
+            <label>Weight / Vol.<input id="idWeight" placeholder="0" /></label>
+          </div>
+          <div class="check-row">
+            <label><input type="checkbox" id="idClosed" /> Closed By Audit</label>
+            <label><input type="checkbox" id="idPosted" /> Posted</label>
+            <label><input type="checkbox" id="idTransferred" /> Transferred</label>
+          </div>
+          <div class="actions-row">
+            <button class="btn" onclick="addInvOrder()">Create Invoice</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table><thead><tr><th>Doc / Ord</th><th>Date / Due</th><th>Client</th><th>Rep</th><th>Item</th><th>Qty</th><th>Total</th><th>VAT</th><th>Net</th><th>Term</th><th>Action</th></tr></thead><tbody id="invDragBody"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SALES ORDERS BY ITEM -->
+      <section id="view-salesbyitem" class="hidden">
+        <h2>Sales Orders By Item</h2>
+        <div class="card no-print">
+          <div class="form-grid">
+            <label>From Item<input id="siFromItem" placeholder="Item code or name" /></label>
+            <label>To Item<input id="siToItem" placeholder="Optional" /></label>
+            <label>From Date<input id="siFromDate" type="date" /></label>
+            <label>To Date<input id="siToDate" type="date" /></label>
+            <label>Store Code<input id="siStore" placeholder="All stores" /></label>
+            <label>Order Status<select id="siStatus"><option value="ALL">ALL</option><option value="CRED">CRED</option><option value="CASH">CASH</option></select></label>
+          </div>
+          <div class="actions-row"><button class="btn" onclick="renderSalesByItem()">Run Report</button></div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table><thead><tr><th>Order No</th><th>Date</th><th>Item Code</th><th>Item Name</th><th>Store</th><th>Qty</th><th>Total</th><th>Status</th></tr></thead><tbody id="salesByItemBody"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SALES JOURNAL -->
+      <section id="view-salesjournal" class="hidden">
+        <h2>Sales Journal</h2>
+        <div class="card no-print">
+          <div class="form-grid">
+            <label>From Date<input id="sjFromDate" type="date" /></label>
+            <label>To Date<input id="sjToDate" type="date" /></label>
+            <label>Client<input id="sjClient" placeholder="Filter client" /></label>
+            <label>Rep Code / Name<input id="sjRep" placeholder="Filter sales rep" /></label>
+            <label>Pay Code<select id="sjPay"><option value="ALL">ALL</option><option value="CASH">CASH</option><option value="CRED">CRED</option></select></label>
+          </div>
+          <div class="actions-row"><button class="btn" onclick="renderSalesJournal()">Generate Journal</button></div>
+        </div>
+        <div class="card">
+          <div id="sjSummary" style="font-size:13px;font-weight:600;margin-bottom:8px;"></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Doc No</th><th>Date</th><th>Client</th><th>Rep</th><th>Pay Term</th><th>Subtotal</th><th>VAT</th><th>Net Total</th></tr></thead><tbody id="salesJournalBody"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CLIENTS STATEMENTS - AGING REPORT -->
+      <section id="view-aging" class="hidden">
+        <h2>Clients Statements — Aging Report</h2>
+        <div class="card no-print">
+          <div class="form-grid">
+            <label>Client Filter<input id="agClient" placeholder="All clients" /></label>
+            <label>Sales Rep<input id="agRep" placeholder="All reps" /></label>
+            <label>As Of Date<input id="agDate" type="date" /></label>
+          </div>
+          <div class="actions-row"><button class="btn" onclick="renderAging()">Generate Aging Report</button></div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table><thead><tr><th>Client</th><th>0–30 Days</th><th>31–60 Days</th><th>61–90 Days</th><th>90+ Days</th><th>Total Billed</th><th>Paid</th><th>Net Due</th></tr></thead><tbody id="agingBody"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FINANCIAL TRANSACTIONS IN PER -->
+      <section id="view-fintx" class="hidden">
+        <h2>Financial Transactions In Per</h2>
+        <div class="card no-print">
+          <div class="form-grid">
+            <label>From Date<input id="ftFromDate" type="date" /></label>
+            <label>To Date<input id="ftToDate" type="date" /></label>
+            <label>Client / Party<input id="ftClient" placeholder="Filter client" /></label>
+          </div>
+          <div class="actions-row"><button class="btn" onclick="renderFinTx()">View Transactions</button></div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table><thead><tr><th>Date</th><th>Doc Type</th><th>Party / Client</th><th>Debit (Sales)</th><th>Credit (Receipt)</th><th>Running Note</th></tr></thead><tbody id="finTxBody"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. REP. BAL. (DETAIL) CLIENT CARD -->
+      <section id="view-repbal" class="hidden">
+        <h2>Rep. Bal. (Detail) Client Card</h2>
+        <div class="card no-print">
+          <div class="form-grid">
+            <label>Sales Rep<input id="rbRep" placeholder="All sales reps" /></label>
+            <label>Client<input id="rbClient" placeholder="All clients" /></label>
+            <label>Balance Type<select id="rbType"><option value="last">Last Trans.</option><option value="open">Opening</option></select></label>
+          </div>
+          <div class="actions-row"><button class="btn" onclick="renderRepBal()">Show Rep Balance</button></div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table><thead><tr><th>Sales Rep</th><th>Client</th><th>Debit (Invoiced)</th><th>Credit (Collected)</th><th>Net Balance</th></tr></thead><tbody id="repBalBody"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASH RECEIPTS (SANAD) -->
       <section id="view-receipts" class="hidden">
         <h2>Cash Receipts (Sanad)</h2>
         <div class="card">
           <div class="form-grid">
             <label>Date<input id="recDate" type="date" /></label>
-            <label>Received From<input id="recFrom" placeholder="Customer / Payer name" /></label>
-            <label>Payment Method<select id="recMethod"><option value="Cash">Cash</option><option value="Bank Transfer">Bank Transfer</option><option value="POS / Card">POS / Card</option></select></label>
-            <label>Amount (SAR)<input id="recAmount" type="number" step="0.01" placeholder="0.00" /></label>
-            <label>Reference / Note<input id="recNote" placeholder="Invoice # or note" /></label>
+            <label>Received From (Client)<input id="recFrom" placeholder="Client name" /></label>
+            <label>Method<select id="recMethod"><option>Cash</option><option>Bank Transfer</option><option>POS / Card</option></select></label>
+            <label>Amount<input id="recAmount" type="number" step="0.01" placeholder="0.00" /></label>
+            <label>Note / Doc Ref<input id="recNote" placeholder="Reference" /></label>
           </div>
-          <button class="btn" style="margin-top:12px;" onclick="addReceipt()">Save Receipt</button>
+          <button class="btn" style="margin-top:10px;" onclick="addReceipt()">Save Receipt</button>
         </div>
-        <div class="card" style="margin-top:14px;">
-          <div class="table-wrap">
-            <table><thead><tr><th>Date</th><th>From</th><th>Method</th><th>Amount</th><th>Note</th><th>Action</th></tr></thead><tbody id="receiptsBody"></tbody></table>
-          </div>
-        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>Method</th><th>Amount</th><th>Note</th><th>Action</th></tr></thead><tbody id="receiptsBody"></tbody></table></div></div>
       </section>
 
-      <!-- 4. CUSTOMERS (B2B) -->
-      <section id="view-customers" class="hidden">
-        <h2>Customers (B2B)</h2>
-        <div class="card">
-          <div class="form-grid">
-            <label>Customer / Company Name<input id="custName" placeholder="Company name" /></label>
-            <label>Phone<input id="custPhone" placeholder="Phone number" /></label>
-            <label>VAT / Tax Number<input id="custVat" placeholder="VAT number" /></label>
-            <label>City / Branch<input id="custCity" placeholder="e.g., Riyadh" /></label>
-          </div>
-          <button class="btn" style="margin-top:12px;" onclick="addCustomer()">Add Customer</button>
-        </div>
-        <div class="card" style="margin-top:14px;">
-          <div class="table-wrap">
-            <table><thead><tr><th>Name</th><th>Phone</th><th>VAT No</th><th>City</th><th>Action</th></tr></thead><tbody id="customersBody"></tbody></table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. RAW MATERIAL PURCHASES -->
+      <!-- RAW MATERIAL PURCHASES -->
       <section id="view-purchases" class="hidden">
         <h2>Raw Material Purchases</h2>
         <div class="card">
           <div class="form-grid">
             <label>Date<input id="purDate" type="date" /></label>
-            <label>Supplier Name<input id="purSupplier" placeholder="Enter supplier name" /></label>
-            <label>Material / Item<input id="purItem" placeholder="e.g., Foam / Fabric / Spring" /></label>
-            <label>Qty<input id="purQty" type="number" step="0.01" placeholder="0" /></label>
-            <label>Amount (SAR)<input id="purAmount" type="number" step="0.01" placeholder="0.00" /></label>
+            <label>Supplier<input id="purSupplier" placeholder="Supplier name" /></label>
+            <label>Material<input id="purItem" placeholder="Material description" /></label>
+            <label>Qty<input id="purQty" type="number" step="0.01" /></label>
+            <label>Amount<input id="purAmount" type="number" step="0.01" /></label>
           </div>
-          <button class="btn" style="margin-top:12px;" onclick="addPurchase()">Add Purchase Bill</button>
+          <button class="btn" style="margin-top:10px;" onclick="addPurchase()">Add Purchase</button>
         </div>
-        <div class="card" style="margin-top:14px;">
-          <div class="table-wrap">
-            <table><thead><tr><th>Date</th><th>Supplier</th><th>Material</th><th>Qty</th><th>Amount</th><th>Action</th></tr></thead><tbody id="purchasesBody"></tbody></table>
-          </div>
-        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Supplier</th><th>Material</th><th>Qty</th><th>Amount</th><th>Action</th></tr></thead><tbody id="purchasesBody"></tbody></table></div></div>
       </section>
 
-      <!-- 6. SUPPLIERS -->
-      <section id="view-suppliers" class="hidden">
-        <h2>Suppliers / Vendors</h2>
-        <div class="card">
-          <div class="form-grid">
-            <label>Supplier Name<input id="supName" placeholder="Supplier / Vendor name" /></label>
-            <label>Phone<input id="supPhone" placeholder="Phone number" /></label>
-            <label>Material Supplied<input id="supMat" placeholder="e.g., Raw foam, cloth" /></label>
-            <label>VAT No<input id="supVat" placeholder="Optional VAT number" /></label>
-          </div>
-          <button class="btn" style="margin-top:12px;" onclick="addSupplier()">Add Supplier</button>
-        </div>
-        <div class="card" style="margin-top:14px;">
-          <div class="table-wrap">
-            <table><thead><tr><th>Name</th><th>Phone</th><th>Material</th><th>VAT No</th><th>Action</th></tr></thead><tbody id="suppliersBody"></tbody></table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. INVENTORY SKUs -->
-      <section id="view-inventory" class="hidden">
-        <h2>Inventory SKUs</h2>
-        <div class="card">
-          <div class="form-grid">
-            <label>SKU / Item Name<input id="skuName" placeholder="Enter item name" /></label>
-            <label>Type<select id="skuType"><option value="Finished">Finished Goods</option><option value="Raw">Raw Material</option></select></label>
-            <label>Quantity<input id="skuQty" type="number" placeholder="0" /></label>
-            <label>Unit Price (SAR)<input id="skuPrice" type="number" step="0.01" placeholder="0.00" /></label>
-          </div>
-          <button class="btn" style="margin-top:12px;" onclick="addSku()">Add SKU</button>
-        </div>
-        <div class="card" style="margin-top:14px;">
-          <div class="table-wrap">
-            <table><thead><tr><th>Item</th><th>Type</th><th>Qty</th><th>Unit Price</th><th>Action</th></tr></thead><tbody id="skuBody"></tbody></table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. PRODUCTION ORDERS -->
-      <section id="view-production" class="hidden">
-        <h2>Production Orders</h2>
-        <div class="card">
-          <div class="form-grid">
-            <label>Date<input id="prodDate" type="date" /></label>
-            <label>Product Name<input id="prodProduct" placeholder="e.g., King Mattress" /></label>
-            <label>Qty Produced<input id="prodQty" type="number" placeholder="1" /></label>
-            <label>Status<select id="prodStatus"><option value="Completed">Completed</option><option value="In Progress">In Progress</option></select></label>
-          </div>
-          <button class="btn" style="margin-top:12px;" onclick="addProd()">Add Production Order</button>
-        </div>
-        <div class="card" style="margin-top:14px;">
-          <div class="table-wrap">
-            <table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Status</th><th>Action</th></tr></thead><tbody id="prodBody"></tbody></table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9. DELIVERY NOTES -->
-      <section id="view-delivery" class="hidden">
-        <h2>Delivery Notes / Dispatch</h2>
-        <div class="card">
-          <div class="form-grid">
-            <label>Date<input id="delDate" type="date" /></label>
-            <label>Customer<input id="delCustomer" placeholder="Customer name" /></label>
-            <label>Driver / Vehicle<input id="delDriver" placeholder="Driver or plate no" /></label>
-            <label>Items Summary<input id="delItems" placeholder="Items & qty" /></label>
-          </div>
-          <button class="btn" style="margin-top:12px;" onclick="addDelivery()">Create Delivery Note</button>
-        </div>
-        <div class="card" style="margin-top:14px;">
-          <div class="table-wrap">
-            <table><thead><tr><th>Date</th><th>Customer</th><th>Driver/Vehicle</th><th>Items</th><th>Action</th></tr></thead><tbody id="delBody"></tbody></table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 10. EXPENSES -->
+      <!-- EXPENSES -->
       <section id="view-expenses" class="hidden">
         <h2>Expenses & Petty Cash</h2>
         <div class="card">
           <div class="form-grid">
             <label>Date<input id="expDate" type="date" /></label>
-            <label>Category<select id="expCat"><option>Rent</option><option>Salaries</option><option>Transport / Fuel</option><option>Electricity / Utilities</option><option>Misc / Petty Cash</option></select></label>
+            <label>Category<select id="expCat"><option>Rent</option><option>Salaries</option><option>Transport / Fuel</option><option>Electricity / Utilities</option><option>Petty Cash</option></select></label>
             <label>Description<input id="expDesc" placeholder="Details" /></label>
-            <label>Amount (SAR)<input id="expAmount" type="number" step="0.01" placeholder="0.00" /></label>
+            <label>Amount<input id="expAmount" type="number" step="0.01" /></label>
           </div>
-          <button class="btn" style="margin-top:12px;" onclick="addExpense()">Add Expense</button>
+          <button class="btn" style="margin-top:10px;" onclick="addExpense()">Add Expense</button>
         </div>
-        <div class="card" style="margin-top:14px;">
-          <div class="table-wrap">
-            <table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expBody"></tbody></table>
-          </div>
-        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expBody"></tbody></table></div></div>
       </section>
 
-      <!-- 11. REPORTS & VAT SUMMARY -->
-      <section id="view-reports" class="hidden">
-        <h2>Reports & VAT Summary</h2>
-        <div class="grid">
-          <div class="card">
-            <div class="card-title">Total Sales (Excl. VAT)</div>
-            <div class="card-value" id="repSalesSub">SAR 0.00</div>
+      <!-- CUSTOMERS & REPS -->
+      <section id="view-customers" class="hidden">
+        <h2>Customers & Sales Reps</h2>
+        <div class="card">
+          <div class="form-grid">
+            <label>Client Code<input id="custCode" placeholder="e.g., 100515" /></label>
+            <label>Client Name<input id="custName" placeholder="Company name" /></label>
+            <label>Sales Rep<input id="custRep" placeholder="Assigned Rep" /></label>
+            <label>Credit Limit<input id="custLimit" type="number" step="0.01" placeholder="0.00" /></label>
+            <label>Phone<input id="custPhone" placeholder="Phone" /></label>
           </div>
-          <div class="card">
-            <div class="card-title">Total Output VAT Collected</div>
-            <div class="card-value" style="color:var(--primary);" id="repVat">SAR 0.00</div>
-          </div>
-          <div class="card">
-            <div class="card-title">Total Outflow (Purchases + Expenses)</div>
-            <div class="card-value" style="color:var(--danger);" id="repOutflow">SAR 0.00</div>
-          </div>
-          <div class="card">
-            <div class="card-title">Estimated Net Profit</div>
-            <div class="card-value" style="color:var(--success);" id="repProfit">SAR 0.00</div>
-          </div>
+          <button class="btn" style="margin-top:10px;" onclick="addCustomer()">Add Customer</button>
         </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Sales Rep</th><th>Credit Limit</th><th>Phone</th><th>Action</th></tr></thead><tbody id="customersBody"></tbody></table></div></div>
       </section>
 
-      <!-- 12. USER MANUAL (4 LANGUAGES) -->
+      <!-- INVENTORY SKUs -->
+      <section id="view-inventory" class="hidden">
+        <h2>Inventory SKUs & Stores</h2>
+        <div class="card">
+          <div class="form-grid">
+            <label>Item Code<input id="skuCode" placeholder="Item code" /></label>
+            <label>Item Name<input id="skuName" placeholder="Item name" /></label>
+            <label>Store<input id="skuStore" placeholder="PRODUCTS STORE" /></label>
+            <label>Type<select id="skuType"><option value="Finished">Finished</option><option value="Raw">Raw</option></select></label>
+            <label>Qty Balance<input id="skuQty" type="number" /></label>
+            <label>Unit Price<input id="skuPrice" type="number" step="0.01" /></label>
+          </div>
+          <button class="btn" style="margin-top:10px;" onclick="addSku()">Add SKU</button>
+        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Store</th><th>Type</th><th>Qty</th><th>Price</th><th>Action</th></tr></thead><tbody id="skuBody"></tbody></table></div></div>
+      </section>
+
+      <!-- USER MANUAL (4 LANGUAGES) -->
       <section id="view-manual" class="hidden">
         <h2>User Manual (4 Languages)</h2>
         <div class="lang-tabs">
@@ -400,7 +467,7 @@
           <div class="form-grid">
             <label>Company Name<input id="setCompany" placeholder="Your Company Name" /></label>
             <label>Branch Name<input id="setBranch" placeholder="Main Branch" /></label>
-            <label>Tax / VAT Number<input id="setTaxNo" placeholder="Enter VAT number" /></label>
+            <label>Tax / VAT Number<input id="setTaxNo" placeholder="VAT Number" /></label>
             <label>VAT Percentage (%)<input id="setVat" type="number" step="0.01" placeholder="15" /></label>
             <label>Currency Code<input id="setCurrency" placeholder="SAR" /></label>
           </div>
@@ -418,22 +485,23 @@
     const STORAGE_KEY = 'b2b_erp_app';
     const defaultState = {
       settings: { company: '', branch: '', taxNo: '', vat: 15, currency: 'SAR' },
-      sales: [], receipts: [], customers: [], purchases: [], suppliers: [],
-      skus: [], production: [], deliveries: [], expenses: []
+      stockTx: [], invOrders: [], receipts: [], purchases: [], expenses: [], customers: [], skus: []
     };
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultState;
     for (const k of Object.keys(defaultState)) { if (!state[k]) state[k] = defaultState[k]; }
     let historyStack = ['dashboard'], historyIndex = 0;
 
     const manuals = {
-      ta: '<h3>தமிழ் வழிகாட்டி (முழு 12 மாட்யூல்)</h3><ol><li><b>Settings & Backup:</b> முதலில் கம்பெனி பெயர், கிளை, வரி எண் மற்றும் 15% VAT போட்டு சேமிக்கவும். டேட்டாவை பாதுகாக்க Backup JSON எடுக்கலாம்.</li><li><b>Sales / Tax Invoices:</b> வாடிக்கையாளர் பில் போடும்போது VAT தானாகவே கணக்கிடப்படும்.</li><li><b>Cash Receipts (Sanad):</b> ரொக்கம் / வங்கி / கார்டு வழியாகப் பெற்ற பணத்தைப் பதிவு செய்யவும்.</li><li><b>Customers & Suppliers:</b> B2B வாடிக்கையாளர்கள் மற்றும் சப்ளையர் விவரங்களைத் தனித்தனியாகப் பராமரிக்கவும்.</li><li><b>Purchases & Inventory SKUs:</b> மூலப்பொருள் கொள்முதல் மற்றும் சரக்கு இருப்பை (Finished/Raw) கண்காணிக்கவும்.</li><li><b>Production Orders & Delivery Notes:</b> தயாரிப்பு விவரங்கள் மற்றும் டெலிவரி நோட்களைப் பதிவு செய்யவும்.</li><li><b>Expenses & Reports:</b> செலவுகள் மற்றும் மொத்த லாப-நஷ்டம் / VAT சுருக்கத்தை Reports-இல் பார்க்கவும்.</li></ol>',
-      ar: '<div dir="rtl"><h3>دليل الاستخدام (العربية)</h3><ol><li><b>الإعدادات:</b> أدخل اسم الشركة والفرع والرقم الضريبي ونسبة الضريبة 15% ثم احفظ. يمكنك تحميل نسخة احتياطية JSON.</li><li><b>المبيعات والفواتير الضريبية:</b> حساب تلقائي لضريبة القيمة المضافة.</li><li><b>سندات القبض:</b> تسجيل المدفوعات النقدية والتحويلات البنكية.</li><li><b>العملاء والموردين والمشتريات والمخزون:</b> إدارة كاملة للمواد الخام والمنتجات الجاهزة.</li><li><b>الإنتاج والتوصيل والمصروفات والتقارير:</b> متابعة أوامر الإنتاج وإشعارات التسليم وملخص الضريبة والأرباح.</li></ol></div>',
-      hi: '<h3>उपयोगकर्ता मार्गदर्शिका (हिन्दी)</h3><ol><li><b>Settings & Backup:</b> कंपनी का नाम, ब्रांच, VAT नंबर और 15% VAT सेव करें। JSON बैकअप भी डाउनलोड कर सकते हैं।</li><li><b>Sales / Tax Invoices:</b> ऑटोमैटिक VAT कैलकुलेशन के साथ बिल बनाएं।</li><li><b>Cash Receipts (Sanad):</b> प्राप्त पेमेंट रिकॉर्ड करें।</li><li><b>Customers, Suppliers, Purchases & Inventory:</b> B2B खाते और रॉ मटेरियल/फिनिश्ड स्टॉक ट्रैक करें।</li><li><b>Production, Delivery, Expenses & Reports:</b> उत्पादन, डिलीवरी नोट, खर्च और लाभ/VAT रिपोर्ट देखें।</li></ol>',
-      en: '<h3>User Manual (English — All 12 Modules)</h3><ol><li><b>Settings & Backup:</b> Configure Company Name, Branch, VAT Number, Currency, and 15% VAT. Use Download Backup (JSON) anytime.</li><li><b>Sales / Tax Invoices:</b> Create invoices with automatic VAT calculation and Paid/Credit tracking.</li><li><b>Cash Receipts (Sanad):</b> Record Cash, Bank Transfer, and POS payments.</li><li><b>Customers & Suppliers:</b> Maintain separate B2B directories.</li><li><b>Purchases & Inventory SKUs:</b> Track raw material bills and finished/raw stock levels.</li><li><b>Production & Delivery Notes:</b> Track manufacturing orders and dispatch details.</li><li><b>Expenses & Reports:</b> Log expenses and review VAT & Net Profit summaries.</li></ol>'
+      ta: '<h3>தமிழ் வழிகாட்டி</h3><ol><li><b>Stock Daily Transaction:</b> தினசரி IN Stock / Production / Transfer விவரங்களை Branch, W.O, Stage, Item Code, Barcode, Unit, Qty உடன் பதிவு செய்யவும்.</li><li><b>Inv. By Dragging Issue Orders:</b> Order No, Client, Sales Rep, Pay Term (CRED/CASH) மற்றும் 15% VAT தானாகக் கணக்கிடப்பட்டு Invoice உருவாகும்.</li><li><b>Reports & Auditing:</b> Sales Orders By Item, Sales Journal, Clients Aging Report, Financial Transactions In Per, Rep. Bal. Client Card ஆகிய 5 அறிக்கைகளையும் உடனுக்குடன் பார்க்கலாம்.</li><li><b>Settings & Backup:</b> Company Name, Branch, VAT % சேமித்து JSON Backup எடுத்துக்கொள்ளவும்.</li></ol>',
+      ar: '<div dir="rtl"><h3>دليل الاستخدام (العربية)</h3><ol><li><b>حركة المخزون اليومية (Stock Daily Transaction):</b> سجل أوامر الإنتاج والمخزون اليومي مع رقم المستند والباركود.</li><li><b>فواتير أوامر الصرف (Inv. By Dragging Issue Orders):</b> حساب تلقائي لضريبة 15% وشروط الدفع.</li><li><b>التقارير والتدقيق:</b> مبيعات الأصناف، يومية المبيعات، أعمار الديون (Aging)، الحركات المالية، وبطاقة العميل للمندوب.</li></ol></div>',
+      hi: '<h3>उपयोगकर्ता मार्गदर्शिका (हिन्दी)</h3><ol><li><b>Stock Daily Transaction:</b> W.O, Stage, Item Code, Barcode और Qty के साथ दैनिक स्टॉक एंट्री करें।</li><li><b>Inv. By Dragging Issue Orders:</b> ऑर्डर नंबर, सेल्स रेप, CRED/CASH और 15% VAT के साथ इनवॉइस बनाएं।</li><li><b>Reports:</b> Sales Orders By Item, Sales Journal, Aging Report, Financial Transactions और Rep. Balance देखें।</li></ol>',
+      en: '<h3>User Manual (English)</h3><ol><li><b>Stock Daily Transaction:</b> Log IN/OUT stock, production W.O/Stage, Item Code, Barcode, Unit, Qty, and posting flags.</li><li><b>Inv. By Dragging Issue Orders:</b> Create sales invoices with auto VAT calculation, Sales Rep, Due Date, and CRED/CASH terms.</li><li><b>Reports & Auditing:</b> Run Sales Orders By Item, Sales Journal, Clients Aging Report, Financial Transactions In Per, and Rep. Bal. Client Card.</li><li><b>Settings & Backup:</b> Set Company/Branch details and export JSON backups anytime.</li></ol>'
     };
 
     const today = new Date().toISOString().split('T')[0];
-    ['saleDate','recDate','purDate','prodDate','delDate','expDate'].forEach(id => { const el = document.getElementById(id); if (el) el.value = today; });
+    ['stDate','idDocDate','idDueDate','siFromDate','siToDate','sjFromDate','sjToDate','agDate','ftFromDate','ftToDate','recDate','purDate','expDate'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value = today;
+    });
 
     function cur() { return (state.settings.currency || 'SAR') + ' '; }
     function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); }
@@ -441,12 +509,13 @@
       document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
       document.getElementById('view-' + view).classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
-      if (push) {
-        historyStack = historyStack.slice(0, historyIndex + 1);
-        historyStack.push(view);
-        historyIndex = historyStack.length - 1;
-      }
+      if (push) { historyStack = historyStack.slice(0, historyIndex + 1); historyStack.push(view); historyIndex = historyStack.length - 1; }
       document.getElementById('sidebar').classList.remove('open');
+      if (view === 'salesbyitem') renderSalesByItem();
+      if (view === 'salesjournal') renderSalesJournal();
+      if (view === 'aging') renderAging();
+      if (view === 'fintx') renderFinTx();
+      if (view === 'repbal') renderRepBal();
     }
     function goBack() { if (historyIndex > 0) { historyIndex--; navigate(historyStack[historyIndex], false); } }
     function goForward() { if (historyIndex < historyStack.length - 1) { historyIndex++; navigate(historyStack[historyIndex], false); } }
@@ -460,136 +529,160 @@
       btn.classList.add('active');
       document.getElementById('manualContent').innerHTML = manuals[code];
     }
-    function delItem(arrName, idx) {
-      state[arrName].splice(idx, 1);
-      persist();
-    }
+    function delItem(arr, i) { state[arr].splice(i, 1); persist(); }
     function saveSettings() {
       state.settings.company = document.getElementById('setCompany').value.trim();
       state.settings.branch = document.getElementById('setBranch').value.trim();
       state.settings.taxNo = document.getElementById('setTaxNo').value.trim();
       state.settings.vat = parseFloat(document.getElementById('setVat').value) || 0;
       state.settings.currency = document.getElementById('setCurrency').value.trim() || 'SAR';
-      persist();
-      alert('Settings saved!');
+      persist(); alert('Settings saved!');
     }
     function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'b2b-erp-backup.json';
-      a.click();
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'b2b-erp-backup.json'; a.click();
     }
-    function resetAll() {
-      if (confirm('Clear all saved data?')) { localStorage.removeItem(STORAGE_KEY); location.reload(); }
-    }
-    function addSale() {
-      const c = document.getElementById('saleCustomer').value.trim();
-      const a = parseFloat(document.getElementById('saleAmount').value) || 0;
-      if (!c || a <= 0) return;
-      const vat = +(a * (state.settings.vat || 0) / 100).toFixed(2);
-      state.sales.push({
-        date: document.getElementById('saleDate').value, customer: c,
-        item: document.getElementById('saleItem').value.trim(),
-        qty: parseInt(document.getElementById('saleQty').value, 10) || 1,
-        amount: a, vat, total: +(a + vat).toFixed(2),
-        status: document.getElementById('saleStatus').value
+    function resetAll() { if (confirm('Clear all data?')) { localStorage.removeItem(STORAGE_KEY); location.reload(); } }
+
+    function addStockTx() {
+      const item = document.getElementById('stItemName').value.trim();
+      if (!item) return;
+      state.stockTx.push({
+        branch: document.getElementById('stBranch').value.trim(),
+        docNo: document.getElementById('stDocNo').value.trim() || String(state.stockTx.length + 1),
+        date: document.getElementById('stDate').value,
+        docType: document.getElementById('stDocType').value,
+        transType: document.getElementById('stTransType').value.trim(),
+        wo: document.getElementById('stMainWO').value.trim() + (document.getElementById('stSubWO').value ? '/' + document.getElementById('stSubWO').value : ''),
+        stage: document.getElementById('stStage').value.trim(),
+        itemCode: document.getElementById('stItemCode').value.trim(),
+        itemName: item, unit: document.getElementById('stUnit').value.trim() || 'Piece',
+        qty: parseFloat(document.getElementById('stQty').value) || 0,
+        total: parseFloat(document.getElementById('stTotal').value) || 0,
+        posted: document.getElementById('stPosted').checked,
+        finPost: document.getElementById('stFinPost').checked
       });
-      document.getElementById('saleCustomer').value = '';
-      document.getElementById('saleItem').value = '';
-      document.getElementById('saleAmount').value = '';
+      ['stDocNo','stItemCode','stItemName','stTotal','stNotes'].forEach(id => document.getElementById(id).value = '');
+      persist();
+    }
+    function addInvOrder() {
+      const client = document.getElementById('idClient').value.trim();
+      const total = parseFloat(document.getElementById('idTotal').value) || 0;
+      if (!client || total <= 0) return;
+      const vat = +(total * (state.settings.vat || 0) / 100).toFixed(2);
+      state.invOrders.push({
+        docNo: document.getElementById('idDocNo').value.trim() || String(10800 + state.invOrders.length + 1),
+        orderNo: document.getElementById('idOrderNo').value.trim(),
+        date: document.getElementById('idDocDate').value,
+        dueDate: document.getElementById('idDueDate').value,
+        rep: document.getElementById('idRep').value.trim() || 'Unassigned',
+        client, payTerm: document.getElementById('idPayTerm').value,
+        store: document.getElementById('idStore').value.trim(),
+        itemCode: document.getElementById('idItemCode').value.trim(),
+        itemName: document.getElementById('idItemName').value.trim(),
+        qty: parseInt(document.getElementById('idQty').value, 10) || 1,
+        subtotal: total, vat, net: +(total + vat).toFixed(2),
+        posted: document.getElementById('idPosted').checked
+      });
+      ['idDocNo','idOrderNo','idClient','idItemCode','idItemName','idTotal'].forEach(id => document.getElementById(id).value = '');
       persist();
     }
     function addReceipt() {
-      const f = document.getElementById('recFrom').value.trim();
-      const a = parseFloat(document.getElementById('recAmount').value) || 0;
-      if (!f || a <= 0) return;
-      state.receipts.push({
-        date: document.getElementById('recDate').value, from: f,
-        method: document.getElementById('recMethod').value, amount: a,
-        note: document.getElementById('recNote').value.trim()
-      });
-      document.getElementById('recFrom').value = '';
-      document.getElementById('recAmount').value = '';
-      document.getElementById('recNote').value = '';
-      persist();
-    }
-    function addCustomer() {
-      const n = document.getElementById('custName').value.trim();
-      if (!n) return;
-      state.customers.push({
-        name: n, phone: document.getElementById('custPhone').value.trim(),
-        vat: document.getElementById('custVat').value.trim(), city: document.getElementById('custCity').value.trim()
-      });
-      ['custName','custPhone','custVat','custCity'].forEach(i => document.getElementById(i).value = '');
+      const from = document.getElementById('recFrom').value.trim();
+      const amount = parseFloat(document.getElementById('recAmount').value) || 0;
+      if (!from || amount <= 0) return;
+      state.receipts.push({ date: document.getElementById('recDate').value, from, method: document.getElementById('recMethod').value, amount, note: document.getElementById('recNote').value.trim() });
+      ['recFrom','recAmount','recNote'].forEach(id => document.getElementById(id).value = '');
       persist();
     }
     function addPurchase() {
-      const s = document.getElementById('purSupplier').value.trim();
-      const a = parseFloat(document.getElementById('purAmount').value) || 0;
-      if (!s || a <= 0) return;
-      state.purchases.push({
-        date: document.getElementById('purDate').value, supplier: s,
-        item: document.getElementById('purItem').value.trim(),
-        qty: parseFloat(document.getElementById('purQty').value) || 0, amount: a
-      });
-      ['purSupplier','purItem','purQty','purAmount'].forEach(i => document.getElementById(i).value = '');
-      persist();
-    }
-    function addSupplier() {
-      const n = document.getElementById('supName').value.trim();
-      if (!n) return;
-      state.suppliers.push({
-        name: n, phone: document.getElementById('supPhone').value.trim(),
-        mat: document.getElementById('supMat').value.trim(), vat: document.getElementById('supVat').value.trim()
-      });
-      ['supName','supPhone','supMat','supVat'].forEach(i => document.getElementById(i).value = '');
-      persist();
-    }
-    function addSku() {
-      const n = document.getElementById('skuName').value.trim();
-      if (!n) return;
-      state.skus.push({
-        name: n, type: document.getElementById('skuType').value,
-        qty: parseInt(document.getElementById('skuQty').value, 10) || 0,
-        price: parseFloat(document.getElementById('skuPrice').value) || 0
-      });
-      ['skuName','skuQty','skuPrice'].forEach(i => document.getElementById(i).value = '');
-      persist();
-    }
-    function addProd() {
-      const p = document.getElementById('prodProduct').value.trim();
-      if (!p) return;
-      state.production.push({
-        date: document.getElementById('prodDate').value, product: p,
-        qty: parseInt(document.getElementById('prodQty').value, 10) || 1,
-        status: document.getElementById('prodStatus').value
-      });
-      ['prodProduct','prodQty'].forEach(i => document.getElementById(i).value = '');
-      persist();
-    }
-    function addDelivery() {
-      const c = document.getElementById('delCustomer').value.trim();
-      if (!c) return;
-      state.deliveries.push({
-        date: document.getElementById('delDate').value, customer: c,
-        driver: document.getElementById('delDriver').value.trim(),
-        items: document.getElementById('delItems').value.trim()
-      });
-      ['delCustomer','delDriver','delItems'].forEach(i => document.getElementById(i).value = '');
+      const supplier = document.getElementById('purSupplier').value.trim();
+      const amount = parseFloat(document.getElementById('purAmount').value) || 0;
+      if (!supplier || amount <= 0) return;
+      state.purchases.push({ date: document.getElementById('purDate').value, supplier, item: document.getElementById('purItem').value.trim(), qty: parseFloat(document.getElementById('purQty').value) || 0, amount });
+      ['purSupplier','purItem','purQty','purAmount'].forEach(id => document.getElementById(id).value = '');
       persist();
     }
     function addExpense() {
-      const a = parseFloat(document.getElementById('expAmount').value) || 0;
-      if (a <= 0) return;
-      state.expenses.push({
-        date: document.getElementById('expDate').value,
-        cat: document.getElementById('expCat').value,
-        desc: document.getElementById('expDesc').value.trim(), amount: a
-      });
-      ['expDesc','expAmount'].forEach(i => document.getElementById(i).value = '');
+      const amount = parseFloat(document.getElementById('expAmount').value) || 0;
+      if (amount <= 0) return;
+      state.expenses.push({ date: document.getElementById('expDate').value, cat: document.getElementById('expCat').value, desc: document.getElementById('expDesc').value.trim(), amount });
+      ['expDesc','expAmount'].forEach(id => document.getElementById(id).value = '');
       persist();
     }
+    function addCustomer() {
+      const name = document.getElementById('custName').value.trim();
+      if (!name) return;
+      state.customers.push({ code: document.getElementById('custCode').value.trim(), name, rep: document.getElementById('custRep').value.trim(), limit: parseFloat(document.getElementById('custLimit').value) || 0, phone: document.getElementById('custPhone').value.trim() });
+      ['custCode','custName','custRep','custLimit','custPhone'].forEach(id => document.getElementById(id).value = '');
+      persist();
+    }
+    function addSku() {
+      const name = document.getElementById('skuName').value.trim();
+      if (!name) return;
+      state.skus.push({ code: document.getElementById('skuCode').value.trim(), name, store: document.getElementById('skuStore').value.trim(), type: document.getElementById('skuType').value, qty: parseInt(document.getElementById('skuQty').value, 10) || 0, price: parseFloat(document.getElementById('skuPrice').value) || 0 });
+      ['skuCode','skuName','skuStore','skuQty','skuPrice'].forEach(id => document.getElementById(id).value = '');
+      persist();
+    }
+
+    function renderSalesByItem() {
+      const q = document.getElementById('siFromItem').value.toLowerCase();
+      const st = document.getElementById('siStatus').value;
+      const rows = state.invOrders.filter(x => (!q || (x.itemCode+' '+x.itemName).toLowerCase().includes(q)) && (st==='ALL' || x.payTerm===st));
+      document.getElementById('salesByItemBody').innerHTML = rows.map(x => `<tr><td>${x.orderNo||x.docNo}</td><td>${x.date}</td><td>${x.itemCode}</td><td>${x.itemName}</td><td>${x.store}</td><td>${x.qty}</td><td>${cur()}${x.net.toFixed(2)}</td><td>${x.payTerm}</td></tr>`).join('') || '<tr><td colspan="8" style="color:var(--muted);">No matching orders</td></tr>';
+    }
+    function renderSalesJournal() {
+      const cl = document.getElementById('sjClient').value.toLowerCase();
+      const rp = document.getElementById('sjRep').value.toLowerCase();
+      const pay = document.getElementById('sjPay').value;
+      const rows = state.invOrders.filter(x => (!cl || x.client.toLowerCase().includes(cl)) && (!rp || x.rep.toLowerCase().includes(rp)) && (pay==='ALL' || x.payTerm===pay));
+      const sumSub = rows.reduce((s,x)=>s+x.subtotal,0), sumVat = rows.reduce((s,x)=>s+x.vat,0), sumNet = rows.reduce((s,x)=>s+x.net,0);
+      document.getElementById('sjSummary').textContent = `Records: ${rows.length} | Subtotal: ${cur()}${sumSub.toFixed(2)} | VAT: ${cur()}${sumVat.toFixed(2)} | Net: ${cur()}${sumNet.toFixed(2)}`;
+      document.getElementById('salesJournalBody').innerHTML = rows.map(x => `<tr><td>${x.docNo}</td><td>${x.date}</td><td>${x.client}</td><td>${x.rep}</td><td>${x.payTerm}</td><td>${x.subtotal.toFixed(2)}</td><td>${x.vat.toFixed(2)}</td><td><b>${x.net.toFixed(2)}</b></td></tr>`).join('') || '<tr><td colspan="8" style="color:var(--muted);">No entries</td></tr>';
+    }
+    function renderAging() {
+      const f = document.getElementById('agClient').value.toLowerCase();
+      const map = {};
+      state.invOrders.forEach(x => {
+        if (f && !x.client.toLowerCase().includes(f)) return;
+        if (!map[x.client]) map[x.client] = { d30:0, d60:0, d90:0, d90p:0, billed:0, paid:0 };
+        map[x.client].billed += x.net;
+        const age = Math.max(0, Math.floor((new Date() - new Date(x.date)) / 86400000));
+        if (age <= 30) map[x.client].d30 += x.net; else if (age <= 60) map[x.client].d60 += x.net; else if (age <= 90) map[x.client].d90 += x.net; else map[x.client].d90p += x.net;
+      });
+      state.receipts.forEach(r => { if (map[r.from]) map[r.from].paid += r.amount; });
+      const keys = Object.keys(map);
+      document.getElementById('agingBody').innerHTML = keys.map(k => {
+        const m = map[k];
+        return `<tr><td><b>${k}</b></td><td>${m.d30.toFixed(2)}</td><td>${m.d60.toFixed(2)}</td><td>${m.d90.toFixed(2)}</td><td>${m.d90p.toFixed(2)}</td><td>${m.billed.toFixed(2)}</td><td>${m.paid.toFixed(2)}</td><td><b>${cur()}${(m.billed-m.paid).toFixed(2)}</b></td></tr>`;
+      }).join('') || '<tr><td colspan="8" style="color:var(--muted);">No client balances yet</td></tr>';
+    }
+    function renderFinTx() {
+      const f = document.getElementById('ftClient').value.toLowerCase();
+      const tx = [];
+      state.invOrders.forEach(x => tx.push({ date: x.date, type: 'Invoice #' + x.docNo, party: x.client, dr: x.net, cr: 0, note: x.payTerm }));
+      state.receipts.forEach(r => tx.push({ date: r.date, type: 'Receipt (' + r.method + ')', party: r.from, dr: 0, cr: r.amount, note: r.note }));
+      const rows = tx.filter(t => !f || t.party.toLowerCase().includes(f)).sort((a,b) => a.date.localeCompare(b.date));
+      document.getElementById('finTxBody').innerHTML = rows.map(t => `<tr><td>${t.date}</td><td>${t.type}</td><td>${t.party}</td><td>${t.dr?t.dr.toFixed(2):'-'}</td><td>${t.cr?t.cr.toFixed(2):'-'}</td><td>${t.note||''}</td></tr>`).join('') || '<tr><td colspan="6" style="color:var(--muted);">No financial transactions</td></tr>';
+    }
+    function renderRepBal() {
+      const rf = document.getElementById('rbRep').value.toLowerCase();
+      const cf = document.getElementById('rbClient').value.toLowerCase();
+      const map = {};
+      state.invOrders.forEach(x => {
+        if ((rf && !x.rep.toLowerCase().includes(rf)) || (cf && !x.client.toLowerCase().includes(cf))) return;
+        const key = x.rep + '|||' + x.client;
+        if (!map[key]) map[key] = { rep: x.rep, client: x.client, dr: 0, cr: 0 };
+        map[key].dr += x.net;
+      });
+      state.receipts.forEach(r => {
+        Object.values(map).forEach(m => { if (m.client === r.from) m.cr += r.amount; });
+      });
+      const vals = Object.values(map);
+      document.getElementById('repBalBody').innerHTML = vals.map(m => `<tr><td>${m.rep}</td><td>${m.client}</td><td>${m.dr.toFixed(2)}</td><td>${m.cr.toFixed(2)}</td><td><b>${cur()}${(m.dr-m.cr).toFixed(2)}</b></td></tr>`).join('') || '<tr><td colspan="5" style="color:var(--muted);">No rep balance records</td></tr>';
+    }
+
     function render() {
       const comp = state.settings.company || 'Your Company Name';
       const br = state.settings.branch || 'Main Branch';
@@ -601,45 +694,30 @@
       document.getElementById('setVat').value = state.settings.vat;
       document.getElementById('setCurrency').value = state.settings.currency || 'SAR';
 
-      const salesSub = state.sales.reduce((s, x) => s + x.amount, 0);
-      const vatSum = state.sales.reduce((s, x) => s + x.vat, 0);
-      const salesSum = state.sales.reduce((s, x) => s + x.total, 0);
-      const recSum = state.receipts.reduce((s, x) => s + x.amount, 0);
-      const purSum = state.purchases.reduce((s, x) => s + x.amount, 0);
-      const expSum = state.expenses.reduce((s, x) => s + x.amount, 0);
-      const finCount = state.skus.filter(x => x.type === 'Finished').length;
-      const rawCount = state.skus.filter(x => x.type === 'Raw').length;
-      const prodUnits = state.production.filter(x => x.status === 'Completed').reduce((s, x) => s + x.qty, 0);
+      const salesSum = state.invOrders.reduce((s,x)=>s+x.net,0);
+      const recSum = state.receipts.reduce((s,x)=>s+x.amount,0);
+      const purSum = state.purchases.reduce((s,x)=>s+x.amount,0);
+      const finC = state.skus.filter(x=>x.type==='Finished').length;
+      const rawC = state.skus.filter(x=>x.type==='Raw').length;
 
       document.getElementById('statSales').textContent = cur() + salesSum.toFixed(2);
-      document.getElementById('statSalesSub').textContent = state.sales.length + ' Tax Invoices';
+      document.getElementById('statSalesSub').textContent = state.invOrders.length + ' Invoices';
+      document.getElementById('statStockTx').textContent = state.stockTx.length;
       document.getElementById('statReceipts').textContent = cur() + recSum.toFixed(2);
       document.getElementById('statReceiptsSub').textContent = state.receipts.length + ' Receipts';
       document.getElementById('statPurchases').textContent = cur() + purSum.toFixed(2);
       document.getElementById('statPurchasesSub').textContent = state.purchases.length + ' Bills';
-      document.getElementById('statExpenses').textContent = cur() + expSum.toFixed(2);
-      document.getElementById('statExpensesSub').textContent = state.expenses.length + ' Entries';
-      document.getElementById('statSkus').textContent = state.skus.length;
-      document.getElementById('statSkusSub').textContent = finCount + ' Finished · ' + rawCount + ' Raw';
-      document.getElementById('statProd').textContent = state.production.length;
-      document.getElementById('statProdSub').textContent = prodUnits + ' Units Completed';
-      document.getElementById('statCust').textContent = state.customers.length;
       document.getElementById('statDue').textContent = cur() + Math.max(0, salesSum - recSum).toFixed(2);
+      document.getElementById('statSkus').textContent = state.skus.length;
+      document.getElementById('statSkusSub').textContent = finC + ' Finished · ' + rawC + ' Raw';
 
-      document.getElementById('repSalesSub').textContent = cur() + salesSub.toFixed(2);
-      document.getElementById('repVat').textContent = cur() + vatSum.toFixed(2);
-      document.getElementById('repOutflow').textContent = cur() + (purSum + expSum).toFixed(2);
-      document.getElementById('repProfit').textContent = cur() + (salesSub - (purSum + expSum)).toFixed(2);
-
-      document.getElementById('salesBody').innerHTML = state.sales.map((x,i) => `<tr><td>${x.date||''}</td><td>${x.customer}</td><td>${x.item||''}</td><td>${x.qty||1}</td><td>${x.amount.toFixed(2)}</td><td>${x.vat.toFixed(2)}</td><td><b>${x.total.toFixed(2)}</b></td><td><span class="badge ${x.status==='Paid'?'badge-green':'badge-amber'}">${x.status||'Paid'}</span></td><td><button class="btn-outline" onclick="delItem('sales',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('receiptsBody').innerHTML = state.receipts.map((x,i) => `<tr><td>${x.date||''}</td><td>${x.from}</td><td>${x.method||''}</td><td>${x.amount.toFixed(2)}</td><td>${x.note||''}</td><td><button class="btn-outline" onclick="delItem('receipts',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('customersBody').innerHTML = state.customers.map((x,i) => `<tr><td>${x.name}</td><td>${x.phone}</td><td>${x.vat}</td><td>${x.city}</td><td><button class="btn-outline" onclick="delItem('customers',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('purchasesBody').innerHTML = state.purchases.map((x,i) => `<tr><td>${x.date||''}</td><td>${x.supplier}</td><td>${x.item||''}</td><td>${x.qty||0}</td><td>${x.amount.toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('purchases',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('suppliersBody').innerHTML = state.suppliers.map((x,i) => `<tr><td>${x.name}</td><td>${x.phone}</td><td>${x.mat}</td><td>${x.vat}</td><td><button class="btn-outline" onclick="delItem('suppliers',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('skuBody').innerHTML = state.skus.map((x,i) => `<tr><td>${x.name}</td><td><span class="badge badge-blue">${x.type}</span></td><td>${x.qty}</td><td>${(x.price||0).toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('skus',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('prodBody').innerHTML = state.production.map((x,i) => `<tr><td>${x.date||''}</td><td>${x.product}</td><td>${x.qty}</td><td><span class="badge ${x.status==='Completed'?'badge-green':'badge-amber'}">${x.status}</span></td><td><button class="btn-outline" onclick="delItem('production',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('delBody').innerHTML = state.deliveries.map((x,i) => `<tr><td>${x.date||''}</td><td>${x.customer}</td><td>${x.driver}</td><td>${x.items}</td><td><button class="btn-outline" onclick="delItem('deliveries',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('expBody').innerHTML = state.expenses.map((x,i) => `<tr><td>${x.date||''}</td><td>${x.cat}</td><td>${x.desc}</td><td>${x.amount.toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('expenses',${i})">✕</button></td></tr>`).join('');
+      document.getElementById('stockTxBody').innerHTML = state.stockTx.map((x,i)=>`<tr><td>${x.docNo}</td><td>${x.date}</td><td>${x.docType}</td><td>${x.wo} ${x.stage?'/ '+x.stage:''}</td><td>${x.itemCode}</td><td>${x.itemName}</td><td>${x.unit}</td><td>${x.qty}</td><td>${x.total.toFixed(2)}</td><td><span class="badge ${x.posted?'badge-green':'badge-amber'}">${x.posted?'Posted':'Open'}</span></td><td><button class="btn-outline" onclick="delItem('stockTx',${i})">✕</button></td></tr>`).join('');
+      document.getElementById('invDragBody').innerHTML = state.invOrders.map((x,i)=>`<tr><td>${x.docNo} / ${x.orderNo||'-'}</td><td>${x.date}<br/><small>${x.dueDate||''}</small></td><td>${x.client}</td><td>${x.rep}</td><td>${x.itemName}</td><td>${x.qty}</td><td>${x.subtotal.toFixed(2)}</td><td>${x.vat.toFixed(2)}</td><td><b>${x.net.toFixed(2)}</b></td><td><span class="badge badge-blue">${x.payTerm}</span></td><td><button class="btn-outline" onclick="delItem('invOrders',${i})">✕</button></td></tr>`).join('');
+      document.getElementById('receiptsBody').innerHTML = state.receipts.map((x,i)=>`<tr><td>${x.date}</td><td>${x.from}</td><td>${x.method}</td><td>${x.amount.toFixed(2)}</td><td>${x.note}</td><td><button class="btn-outline" onclick="delItem('receipts',${i})">✕</button></td></tr>`).join('');
+      document.getElementById('purchasesBody').innerHTML = state.purchases.map((x,i)=>`<tr><td>${x.date}</td><td>${x.supplier}</td><td>${x.item}</td><td>${x.qty}</td><td>${x.amount.toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('purchases',${i})">✕</button></td></tr>`).join('');
+      document.getElementById('expBody').innerHTML = state.expenses.map((x,i)=>`<tr><td>${x.date}</td><td>${x.cat}</td><td>${x.desc}</td><td>${x.amount.toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('expenses',${i})">✕</button></td></tr>`).join('');
+      document.getElementById('customersBody').innerHTML = state.customers.map((x,i)=>`<tr><td>${x.code}</td><td>${x.name}</td><td>${x.rep}</td><td>${x.limit.toFixed(2)}</td><td>${x.phone}</td><td><button class="btn-outline" onclick="delItem('customers',${i})">✕</button></td></tr>`).join('');
+      document.getElementById('skuBody').innerHTML = state.skus.map((x,i)=>`<tr><td>${x.code}</td><td>${x.name}</td><td>${x.store}</td><td>${x.type}</td><td>${x.qty}</td><td>${x.price.toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('skus',${i})">✕</button></td></tr>`).join('');
     }
     document.getElementById('manualContent').innerHTML = manuals.ta;
     render();
