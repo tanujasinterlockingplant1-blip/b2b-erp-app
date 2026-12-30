@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>B2B ERP — Complete Suite</title>
+  <title>B2B ERP</title>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
@@ -34,16 +34,11 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
     body { display: flex; }
-    /* Strict mobile scroll lock when menu is open */
     body.menu-open {
-      position: fixed !important;
-      left: 0; right: 0; width: 100% !important;
-      overflow: hidden !important;
-      touch-action: none !important;
+      position: fixed; left: 0; right: 0; width: 100%; overflow: hidden; touch-action: none;
     }
     .backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 40;
-      touch-action: none;
     }
     .backdrop.open { display: block; }
     .sidebar {
@@ -51,7 +46,6 @@
       padding: 14px 10px 40px; display: flex; flex-direction: column; gap: 3px; flex-shrink: 0;
       overflow-y: auto; max-height: 100vh; position: sticky; top: 0;
       overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
     }
     .sidebar h2 { font-size: 15.5px; margin: 0 0 10px 8px; color: #fff; }
     .nav-group { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; padding: 8px 10px 3px; font-weight: 700; }
@@ -74,7 +68,6 @@
       border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
     }
     .btn:hover { background: var(--primary-hover); }
-    .btn-success { background: var(--success); }
     .btn-danger { background: var(--danger); }
     .btn-wa {
       background: var(--wa); color: #fff; border: none; padding: 6px 12px;
@@ -168,12 +161,11 @@
   <div class="main">
     <header class="topbar no-print">
       <div class="topbar-left">
-        <button class="btn-outline" onclick="toggleSidebar()">☰</button>
-        <button class="btn-outline" onclick="goBack()">←</button>
-        <button class="btn-outline" onclick="goForward()">→</button>
+        <button class="btn-outline" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+        <button class="btn-outline" onclick="goBack()" aria-label="Back">←</button>
+        <button class="btn-outline" onclick="goForward()" aria-label="Forward">→</button>
       </div>
       <div style="display:flex;gap:6px;align-items:center;">
-        <button class="btn-wa" onclick="openQuickWhatsApp()">WhatsApp</button>
         <button class="btn-outline" onclick="window.print()">Print</button>
         <button class="btn-outline" onclick="toggleDark()" id="darkBtn">Dark</button>
       </div>
@@ -186,7 +178,6 @@
         <p id="dashSubtitle" style="margin:0 0 12px;color:var(--muted);">Your Company Name · Main Branch</p>
         <div class="actions-row no-print" style="margin-top:0;margin-bottom:10px;">
           <button class="btn" onclick="navigate('quickinv')">+ Quick Invoice</button>
-          <button class="btn-wa" onclick="openQuickWhatsApp()">WhatsApp Reminder</button>
           <button class="btn-outline" onclick="navigate('purchases')">Scan Purchase Bill</button>
           <button class="btn-outline" onclick="navigate('manual')">User Manual (4 Lang)</button>
         </div>
@@ -559,10 +550,10 @@
     }
 
     const manuals = {
-      ta: '<h3>தமிழ் வழிகாட்டி</h3><ol><li><b>Quick Invoice:</b> ஒரே கிளிக்கில் வாடிக்கையாளருக்கு 15% VAT உடன் பில் போட்டு WhatsApp-இல் அனுப்பலாம்.</li><li><b>Raw Material Purchases (Auto Scan):</b> பில் போட்டோ (JPG/PNG) அல்லது PDF அப்லோட் செய்தால், Supplier பெயர், Material, தேதி, Qty மற்றும் தொகை தானாகவே நிரம்பும்.</li><li><b>WhatsApp Reminder:</b> மேல் பார், Dashboard, Invoices, Customers, Aging Report, Rep Balance ஆகிய எல்லா இடங்களிலும் உள்ள பச்சை நிற <b>WhatsApp</b> பட்டனைப் பயன்படுத்தலாம்.</li><li><b>Stock Daily Transaction & Reports:</b> தினசரி ஸ்டாக், Sales Journal, Aging Report, Financial Transactions மற்றும் Rep Balance அறிக்கைகளைப் பார்க்கலாம்.</li></ol>',
-      ar: '<div dir="rtl"><h3>دليل الاستخدام (العربية)</h3><ol><li><b>فاتورة سريعة (Quick Invoice):</b> إنشاء فاتورة مع ضريبة 15% وإرسالها عبر واتساب فوراً.</li><li><b>مسح فواتير المشتريات:</b> ارفع صورة الفاتورة أو ملف PDF ليتم تعبئة اسم المورد والكمية والمبلغ تلقائياً.</li><li><b>تذكير واتساب:</b> زر واتساب الأخضر متوفر في الأعلى وفي التقارير لتذكير العملاء بالرصيد المستحق.</li></ol></div>',
-      hi: '<h3>उपयोगकर्ता मार्गदर्शिका (हिन्दी)</h3><ol><li><b>Quick Invoice:</b> एक क्लिक में 15% VAT के साथ इनवॉइस बनाएं और WhatsApp पर भेजें।</li><li><b>Purchase Bill Scanner:</b> बिल की फोटो या PDF अपलोड करने पर Supplier, Material, Qty और Amount अपने आप भर जाएंगे।</li><li><b>WhatsApp Reminder:</b> ऊपर बार, Dashboard, Invoices, Customers और Aging Report में हरे WhatsApp बटन से रिमाइंडर भेजें।</li></ol>',
-      en: '<h3>User Manual (English)</h3><ol><li><b>Quick Invoice:</b> Create a VAT invoice in seconds and share directly on WhatsApp.</li><li><b>Purchase Bill Auto-Scan:</b> Upload a photo (JPG/PNG) or PDF in Raw Material Purchases to auto-extract Supplier Name, Material, Date, Qty, and Amount.</li><li><b>WhatsApp Reminders:</b> Available in the top bar, Dashboard, Invoices, Customers, Aging Report, and Rep Balance.</li><li><b>Reports & Backup:</b> Run Sales Journal, Aging Report, Rep Balance, and download JSON backups from Settings.</li></ol>'
+      ta: '<h3>தமிழ் வழிகாட்டி</h3><ol><li><b>Quick Invoice:</b> ஒரே கிளிக்கில் வாடிக்கையாளருக்கு 15% VAT உடன் பில் போட்டு WhatsApp-இல் அனுப்பலாம்.</li><li><b>Raw Material Purchases (Auto Scan):</b> பில் போட்டோ (JPG/PNG) அல்லது PDF அப்லோட் செய்தால், Supplier பெயர், Material, தேதி, Qty மற்றும் தொகை தானாகவே நிரம்பும்.</li><li><b>WhatsApp Share:</b> Quick Invoice, Invoices, Customers, Aging Report, Rep Balance ஆகிய இடங்களில் மட்டும் பச்சை நிற <b>WhatsApp</b> பட்டன் இருக்கும்.</li><li><b>Stock Daily Transaction & Reports:</b> தினசரி ஸ்டாக், Sales Journal, Aging Report, Financial Transactions மற்றும் Rep Balance அறிக்கைகளைப் பார்க்கலாம்.</li></ol>',
+      ar: '<div dir="rtl"><h3>دليل الاستخدام (العربية)</h3><ol><li><b>فاتورة سريعة (Quick Invoice):</b> إنشاء فاتورة مع ضريبة 15% وإرسالها عبر واتساب فوراً.</li><li><b>مسح فواتير المشتريات:</b> ارفع صورة الفاتورة أو ملف PDF ليتم تعبئة اسم المورد والكمية والمبلغ تلقائياً.</li><li><b>تذكير واتساب:</b> متوفر داخل الفواتير والعملاء وتقارير أعمار الديون.</li></ol></div>',
+      hi: '<h3>उपयोगकर्ता मार्गदर्शिका (हिन्दी)</h3><ol><li><b>Quick Invoice:</b> एक क्लिक में 15% VAT के साथ इनवॉइस बनाएं और WhatsApp पर भेजें।</li><li><b>Purchase Bill Scanner:</b> बिल की फोटो या PDF अपलोड करने पर Supplier, Material, Qty और Amount अपने आप भर जाएंगे।</li><li><b>WhatsApp Reminder:</b> इनवॉइस, ग्राहक और Aging Report में हरे WhatsApp बटन से रिमाइंडर भेजें।</li></ol>',
+      en: '<h3>User Manual (English)</h3><ol><li><b>Quick Invoice:</b> Create a VAT invoice in seconds and share directly on WhatsApp.</li><li><b>Purchase Bill Auto-Scan:</b> Upload a photo (JPG/PNG) or PDF in Raw Material Purchases to auto-extract Supplier Name, Material, Date, Qty, and Amount.</li><li><b>WhatsApp Reminders:</b> Available inside Quick Invoice, Invoices, Customers, Aging Report, and Rep Balance.</li><li><b>Reports & Backup:</b> Run Sales Journal, Aging Report, Rep Balance, and download JSON backups from Settings.</li></ol>'
     };
 
     const today = new Date().toISOString().split('T')[0];
@@ -581,19 +572,9 @@
     function sendWhatsApp(client, amount, phone, extra) {
       const comp = state.settings.company || 'Our Company';
       const ph = cleanPhone(phone || findClientPhone(client));
-      const msg = `Hello ${client},
-
-Friendly payment reminder from *${comp}*.
-${extra ? extra + '
-' : ''}Amount Due: *${cur()}${Number(amount).toFixed(2)}*
-
-Thank you for your business!`;
-      const url = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      const msg = 'Hello ' + client + ',\n\nFriendly payment reminder from *' + comp + '*.\n' + (extra ? extra + '\n' : '') + 'Amount Due: *' + cur() + Number(amount).toFixed(2) + '*\n\nThank you for your business!';
+      const url = ph ? ('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg)) : ('https://wa.me/?text=' + encodeURIComponent(msg));
       window.open(url, '_blank');
-    }
-    function openQuickWhatsApp() {
-      const totalDue = Math.max(0, state.invOrders.reduce((s,x)=>s+x.net,0) - state.receipts.reduce((s,x)=>s+x.amount,0));
-      sendWhatsApp('Customer', totalDue, '', 'Payment Reminder');
     }
 
     function closeSidebar() {
@@ -613,7 +594,7 @@ Thank you for your business!`;
         document.getElementById('backdrop').classList.add('open');
         if (window.innerWidth <= 768) {
           savedScrollY = window.scrollY || window.pageYOffset || 0;
-          document.body.style.top = `-${savedScrollY}px`;
+          document.body.style.top = '-' + savedScrollY + 'px';
           document.body.classList.add('menu-open');
         }
       } else {
@@ -655,7 +636,7 @@ Thank you for your business!`;
       const vatPct = state.settings.vat || 0;
       const vat = +(sub * vatPct / 100).toFixed(2);
       const net = +(sub + vat).toFixed(2);
-      document.getElementById('qiPreview').textContent = `Subtotal: ${sub.toFixed(2)} | VAT (${vatPct}%): ${vat.toFixed(2)} | Net Total: ${cur()}${net.toFixed(2)}`;
+      document.getElementById('qiPreview').textContent = 'Subtotal: ' + sub.toFixed(2) + ' | VAT (' + vatPct + '%): ' + vat.toFixed(2) + ' | Net Total: ' + cur() + net.toFixed(2);
       return { qty, sub, vat, net };
     }
     function saveQuickInvoice(sendWa) {
@@ -673,8 +654,8 @@ Thank you for your business!`;
         qty, subtotal: sub, vat, net, posted: true
       });
       persist();
-      if (sendWa) sendWhatsApp(client, net, phone, `Invoice #${docNo} — ${item}`);
-      else alert(`Quick Invoice #${docNo} saved!`);
+      if (sendWa) sendWhatsApp(client, net, phone, 'Invoice #' + docNo + ' - ' + item);
+      else alert('Quick Invoice #' + docNo + ' saved!');
       ['qiClient','qiPhone','qiItem','qiPrice'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('qiQty').value = '1';
       calcQuickTotal();
@@ -695,13 +676,12 @@ Thank you for your business!`;
           for (let p = 1; p <= pages; p++) {
             const page = await pdf.getPage(p);
             const content = await page.getTextContent();
-            text += content.items.map(it => it.str).join(' ') + '
-';
+            text += content.items.map(it => it.str).join(' ') + '\n';
           }
         } else {
           if (!window.Tesseract) throw new Error('OCR engine unavailable');
           const res = await Tesseract.recognize(file, 'eng', {
-            logger: m => { if (m.status === 'recognizing text') status.textContent = `Scanning photo: ${Math.round((m.progress||0)*100)}%`; }
+            logger: m => { if (m.status === 'recognizing text') status.textContent = 'Scanning photo: ' + Math.round((m.progress || 0) * 100) + '%'; }
           });
           text = res.data.text || '';
         }
@@ -712,8 +692,7 @@ Thank you for your business!`;
       }
     }
     function autoFillPurchase(text) {
-      const lines = text.split(/?
-/).map(l => l.trim()).filter(l => l.length > 2);
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 2);
       if (lines.length > 0 && !document.getElementById('purSupplier').value) {
         const supLine = lines.find(l => /supplier|vendor|from|traders|company|est\.|co\./i.test(l)) || lines[0];
         document.getElementById('purSupplier').value = supLine.replace(/supplier|vendor|from|:/gi, '').trim().slice(0, 60);
@@ -722,7 +701,7 @@ Thank you for your business!`;
       if (amtMatch) {
         document.getElementById('purAmount').value = amtMatch[1].replace(/,/g, '');
       } else {
-        const nums = (text.match(/\d+\.\d{2}/g) || []).map(Number).filter(n => n > 0);
+        const nums = (text.match(/\b\d+\.\d{2}\b/g) || []).map(Number).filter(n => n > 0);
         if (nums.length) document.getElementById('purAmount').value = Math.max(...nums).toFixed(2);
       }
       const qtyMatch = text.match(/(?:qty|quantity|pcs|pieces|units?)[\s:]*([0-9]+(?:\.[0-9]+)?)/i);
@@ -732,7 +711,7 @@ Thank you for your business!`;
         if (dateMatch[1]) document.getElementById('purDate').value = dateMatch[1];
         else if (dateMatch[2]) {
           const p = dateMatch[2].split(/[\/\-]/);
-          if (p.length === 3) document.getElementById('purDate').value = `${p[2]}-${p[1]}-${p[0]}`;
+          if (p.length === 3) document.getElementById('purDate').value = p[2] + '-' + p[1] + '-' + p[0];
         }
       }
       if (!document.getElementById('purItem').value) {
@@ -840,27 +819,28 @@ Thank you for your business!`;
       persist();
     }
 
+    function esc(s) { return String(s || '').replace(/'/g, "\\'"); }
     function renderSalesByItem() {
       const q = document.getElementById('siFromItem').value.toLowerCase();
       const st = document.getElementById('siStatus').value;
-      const rows = state.invOrders.filter(x => (!q || (x.itemCode+' '+x.itemName).toLowerCase().includes(q)) && (st==='ALL' || x.payTerm===st));
-      document.getElementById('salesByItemBody').innerHTML = rows.map(x => `<tr><td>${x.orderNo||x.docNo}</td><td>${x.date}</td><td>${x.itemCode}</td><td>${x.itemName}</td><td>${x.store}</td><td>${x.qty}</td><td>${cur()}${x.net.toFixed(2)}</td><td>${x.payTerm}</td></tr>`).join('') || '<tr><td colspan="8" style="color:var(--muted);">No matching orders</td></tr>';
+      const rows = state.invOrders.filter(x => (!q || (x.itemCode + ' ' + x.itemName).toLowerCase().includes(q)) && (st === 'ALL' || x.payTerm === st));
+      document.getElementById('salesByItemBody').innerHTML = rows.map(x => '<tr><td>' + (x.orderNo || x.docNo) + '</td><td>' + x.date + '</td><td>' + x.itemCode + '</td><td>' + x.itemName + '</td><td>' + x.store + '</td><td>' + x.qty + '</td><td>' + cur() + x.net.toFixed(2) + '</td><td>' + x.payTerm + '</td></tr>').join('') || '<tr><td colspan="8" style="color:var(--muted);">No matching orders</td></tr>';
     }
     function renderSalesJournal() {
       const cl = document.getElementById('sjClient').value.toLowerCase();
       const rp = document.getElementById('sjRep').value.toLowerCase();
       const pay = document.getElementById('sjPay').value;
-      const rows = state.invOrders.filter(x => (!cl || x.client.toLowerCase().includes(cl)) && (!rp || x.rep.toLowerCase().includes(rp)) && (pay==='ALL' || x.payTerm===pay));
-      const sumSub = rows.reduce((s,x)=>s+x.subtotal,0), sumVat = rows.reduce((s,x)=>s+x.vat,0), sumNet = rows.reduce((s,x)=>s+x.net,0);
-      document.getElementById('sjSummary').textContent = `Records: ${rows.length} | Subtotal: ${cur()}${sumSub.toFixed(2)} | VAT: ${cur()}${sumVat.toFixed(2)} | Net: ${cur()}${sumNet.toFixed(2)}`;
-      document.getElementById('salesJournalBody').innerHTML = rows.map(x => `<tr><td>${x.docNo}</td><td>${x.date}</td><td>${x.client}</td><td>${x.rep}</td><td>${x.payTerm}</td><td>${x.subtotal.toFixed(2)}</td><td>${x.vat.toFixed(2)}</td><td><b>${x.net.toFixed(2)}</b></td></tr>`).join('') || '<tr><td colspan="8" style="color:var(--muted);">No entries</td></tr>';
+      const rows = state.invOrders.filter(x => (!cl || x.client.toLowerCase().includes(cl)) && (!rp || x.rep.toLowerCase().includes(rp)) && (pay === 'ALL' || x.payTerm === pay));
+      const sumSub = rows.reduce((s, x) => s + x.subtotal, 0), sumVat = rows.reduce((s, x) => s + x.vat, 0), sumNet = rows.reduce((s, x) => s + x.net, 0);
+      document.getElementById('sjSummary').textContent = 'Records: ' + rows.length + ' | Subtotal: ' + cur() + sumSub.toFixed(2) + ' | VAT: ' + cur() + sumVat.toFixed(2) + ' | Net: ' + cur() + sumNet.toFixed(2);
+      document.getElementById('salesJournalBody').innerHTML = rows.map(x => '<tr><td>' + x.docNo + '</td><td>' + x.date + '</td><td>' + x.client + '</td><td>' + x.rep + '</td><td>' + x.payTerm + '</td><td>' + x.subtotal.toFixed(2) + '</td><td>' + x.vat.toFixed(2) + '</td><td><b>' + x.net.toFixed(2) + '</b></td></tr>').join('') || '<tr><td colspan="8" style="color:var(--muted);">No entries</td></tr>';
     }
     function renderAging() {
       const f = document.getElementById('agClient').value.toLowerCase();
       const map = {};
       state.invOrders.forEach(x => {
         if (f && !x.client.toLowerCase().includes(f)) return;
-        if (!map[x.client]) map[x.client] = { d30:0, d60:0, d90:0, d90p:0, billed:0, paid:0 };
+        if (!map[x.client]) map[x.client] = { d30: 0, d60: 0, d90: 0, d90p: 0, billed: 0, paid: 0 };
         map[x.client].billed += x.net;
         const age = Math.max(0, Math.floor((new Date() - new Date(x.date)) / 86400000));
         if (age <= 30) map[x.client].d30 += x.net; else if (age <= 60) map[x.client].d60 += x.net; else if (age <= 90) map[x.client].d90 += x.net; else map[x.client].d90p += x.net;
@@ -868,10 +848,8 @@ Thank you for your business!`;
       state.receipts.forEach(r => { if (map[r.from]) map[r.from].paid += r.amount; });
       const keys = Object.keys(map);
       document.getElementById('agingBody').innerHTML = keys.map(k => {
-        const m = map[k];
-        const due = m.billed - m.paid;
-        const safeK = k.replace(/'/g, "\'");
-        return `<tr><td><button class="btn-wa" onclick="sendWhatsApp('${safeK}', ${due}, '', 'Aging Statement Summary')">WhatsApp</button></td><td><b>${k}</b></td><td>${m.d30.toFixed(2)}</td><td>${m.d60.toFixed(2)}</td><td>${m.d90.toFixed(2)}</td><td>${m.d90p.toFixed(2)}</td><td>${m.billed.toFixed(2)}</td><td>${m.paid.toFixed(2)}</td><td><b>${cur()}${due.toFixed(2)}</b></td></tr>`;
+        const m = map[k]; const due = m.billed - m.paid;
+        return '<tr><td><button class="btn-wa" onclick="sendWhatsApp(\'' + esc(k) + '\',' + due + ',\'\',\'Aging Statement Summary\')">WhatsApp</button></td><td><b>' + k + '</b></td><td>' + m.d30.toFixed(2) + '</td><td>' + m.d60.toFixed(2) + '</td><td>' + m.d90.toFixed(2) + '</td><td>' + m.d90p.toFixed(2) + '</td><td>' + m.billed.toFixed(2) + '</td><td>' + m.paid.toFixed(2) + '</td><td><b>' + cur() + due.toFixed(2) + '</b></td></tr>';
       }).join('') || '<tr><td colspan="9" style="color:var(--muted);">No client balances yet</td></tr>';
     }
     function renderFinTx() {
@@ -879,8 +857,8 @@ Thank you for your business!`;
       const tx = [];
       state.invOrders.forEach(x => tx.push({ date: x.date, type: 'Invoice #' + x.docNo, party: x.client, dr: x.net, cr: 0, note: x.payTerm }));
       state.receipts.forEach(r => tx.push({ date: r.date, type: 'Receipt (' + r.method + ')', party: r.from, dr: 0, cr: r.amount, note: r.note }));
-      const rows = tx.filter(t => !f || t.party.toLowerCase().includes(f)).sort((a,b) => a.date.localeCompare(b.date));
-      document.getElementById('finTxBody').innerHTML = rows.map(t => `<tr><td>${t.date}</td><td>${t.type}</td><td>${t.party}</td><td>${t.dr?t.dr.toFixed(2):'-'}</td><td>${t.cr?t.cr.toFixed(2):'-'}</td><td>${t.note||''}</td></tr>`).join('') || '<tr><td colspan="6" style="color:var(--muted);">No financial transactions</td></tr>';
+      const rows = tx.filter(t => !f || t.party.toLowerCase().includes(f)).sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById('finTxBody').innerHTML = rows.map(t => '<tr><td>' + t.date + '</td><td>' + t.type + '</td><td>' + t.party + '</td><td>' + (t.dr ? t.dr.toFixed(2) : '-') + '</td><td>' + (t.cr ? t.cr.toFixed(2) : '-') + '</td><td>' + (t.note || '') + '</td></tr>').join('') || '<tr><td colspan="6" style="color:var(--muted);">No financial transactions</td></tr>';
     }
     function renderRepBal() {
       const rf = document.getElementById('rbRep').value.toLowerCase();
@@ -892,14 +870,11 @@ Thank you for your business!`;
         if (!map[key]) map[key] = { rep: x.rep, client: x.client, dr: 0, cr: 0 };
         map[key].dr += x.net;
       });
-      state.receipts.forEach(r => {
-        Object.values(map).forEach(m => { if (m.client === r.from) m.cr += r.amount; });
-      });
+      state.receipts.forEach(r => { Object.values(map).forEach(m => { if (m.client === r.from) m.cr += r.amount; }); });
       const vals = Object.values(map);
       document.getElementById('repBalBody').innerHTML = vals.map(m => {
         const bal = m.dr - m.cr;
-        const safeC = m.client.replace(/'/g, "\'");
-        return `<tr><td><button class="btn-wa" onclick="sendWhatsApp('${safeC}', ${bal}, '', 'Account Balance Reminder')">WhatsApp</button></td><td>${m.rep}</td><td>${m.client}</td><td>${m.dr.toFixed(2)}</td><td>${m.cr.toFixed(2)}</td><td><b>${cur()}${bal.toFixed(2)}</b></td></tr>`;
+        return '<tr><td><button class="btn-wa" onclick="sendWhatsApp(\'' + esc(m.client) + '\',' + bal + ',\'\',\'Account Balance Reminder\')">WhatsApp</button></td><td>' + m.rep + '</td><td>' + m.client + '</td><td>' + m.dr.toFixed(2) + '</td><td>' + m.cr.toFixed(2) + '</td><td><b>' + cur() + bal.toFixed(2) + '</b></td></tr>';
       }).join('') || '<tr><td colspan="6" style="color:var(--muted);">No rep balance records</td></tr>';
     }
 
@@ -914,11 +889,11 @@ Thank you for your business!`;
       document.getElementById('setVat').value = state.settings.vat;
       document.getElementById('setCurrency').value = state.settings.currency || 'SAR';
 
-      const salesSum = state.invOrders.reduce((s,x)=>s+x.net,0);
-      const recSum = state.receipts.reduce((s,x)=>s+x.amount,0);
-      const purSum = state.purchases.reduce((s,x)=>s+x.amount,0);
-      const finC = state.skus.filter(x=>x.type==='Finished').length;
-      const rawC = state.skus.filter(x=>x.type==='Raw').length;
+      const salesSum = state.invOrders.reduce((s, x) => s + x.net, 0);
+      const recSum = state.receipts.reduce((s, x) => s + x.amount, 0);
+      const purSum = state.purchases.reduce((s, x) => s + x.amount, 0);
+      const finC = state.skus.filter(x => x.type === 'Finished').length;
+      const rawC = state.skus.filter(x => x.type === 'Raw').length;
 
       document.getElementById('statSales').textContent = cur() + salesSum.toFixed(2);
       document.getElementById('statSalesSub').textContent = state.invOrders.length + ' Invoices';
@@ -931,24 +906,18 @@ Thank you for your business!`;
       document.getElementById('statSkus').textContent = state.skus.length;
       document.getElementById('statSkusSub').textContent = finC + ' Finished · ' + rawC + ' Raw';
 
-      document.getElementById('stockTxBody').innerHTML = state.stockTx.map((x,i)=>`<tr><td>${x.docNo}</td><td>${x.date}</td><td>${x.docType}</td><td>${x.wo} ${x.stage?'/ '+x.stage:''}</td><td>${x.itemCode}</td><td>${x.itemName}</td><td>${x.unit}</td><td>${x.qty}</td><td>${x.total.toFixed(2)}</td><td><span class="badge ${x.posted?'badge-green':'badge-amber'}">${x.posted?'Posted':'Open'}</span></td><td><button class="btn-outline" onclick="delItem('stockTx',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('invDragBody').innerHTML = state.invOrders.map((x,i)=>{
-        const safeC = x.client.replace(/'/g, "\'");
-        const safeP = (x.phone || '').replace(/'/g, "\'");
-        return `<tr><td><button class="btn-wa" onclick="sendWhatsApp('${safeC}', ${x.net}, '${safeP}', 'Invoice #${x.docNo} (Due: ${x.dueDate||x.date})')">WhatsApp</button></td><td>${x.docNo} / ${x.orderNo||'-'}</td><td>${x.date}<br/><small>${x.dueDate||''}</small></td><td>${x.client}</td><td>${x.rep}</td><td>${x.itemName}</td><td>${x.qty}</td><td>${x.subtotal.toFixed(2)}</td><td>${x.vat.toFixed(2)}</td><td><b>${x.net.toFixed(2)}</b></td><td><span class="badge badge-blue">${x.payTerm}</span></td><td><button class="btn-outline" onclick="delItem('invOrders',${i})">✕</button></td></tr>`;
-      }).join('');
-      document.getElementById('receiptsBody').innerHTML = state.receipts.map((x,i)=>`<tr><td>${x.date}</td><td>${x.from}</td><td>${x.method}</td><td>${x.amount.toFixed(2)}</td><td>${x.note}</td><td><button class="btn-outline" onclick="delItem('receipts',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('purchasesBody').innerHTML = state.purchases.map((x,i)=>`<tr><td>${x.date}</td><td>${x.supplier}</td><td>${x.item}</td><td>${x.qty}</td><td>${x.amount.toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('purchases',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('expBody').innerHTML = state.expenses.map((x,i)=>`<tr><td>${x.date}</td><td>${x.cat}</td><td>${x.desc}</td><td>${x.amount.toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('expenses',${i})">✕</button></td></tr>`).join('');
-      document.getElementById('customersBody').innerHTML = state.customers.map((x,i)=>{
-        const safeC = x.name.replace(/'/g, "\'");
-        const safeP = (x.phone || '').replace(/'/g, "\'");
-        const billed = state.invOrders.filter(o=>o.client.toLowerCase()===x.name.toLowerCase()).reduce((s,o)=>s+o.net,0);
-        const paid = state.receipts.filter(r=>r.from.toLowerCase()===x.name.toLowerCase()).reduce((s,r)=>s+r.amount,0);
+      document.getElementById('stockTxBody').innerHTML = state.stockTx.map((x, i) => '<tr><td>' + x.docNo + '</td><td>' + x.date + '</td><td>' + x.docType + '</td><td>' + x.wo + (x.stage ? ' / ' + x.stage : '') + '</td><td>' + x.itemCode + '</td><td>' + x.itemName + '</td><td>' + x.unit + '</td><td>' + x.qty + '</td><td>' + x.total.toFixed(2) + '</td><td><span class="badge ' + (x.posted ? 'badge-green' : 'badge-amber') + '">' + (x.posted ? 'Posted' : 'Open') + '</span></td><td><button class="btn-outline" onclick="delItem(\'stockTx\',' + i + ')">✕</button></td></tr>').join('');
+      document.getElementById('invDragBody').innerHTML = state.invOrders.map((x, i) => '<tr><td><button class="btn-wa" onclick="sendWhatsApp(\'' + esc(x.client) + '\',' + x.net + ',\'' + esc(x.phone) + '\',\'Invoice #' + esc(x.docNo) + '\')">WhatsApp</button></td><td>' + x.docNo + ' / ' + (x.orderNo || '-') + '</td><td>' + x.date + '<br/><small>' + (x.dueDate || '') + '</small></td><td>' + x.client + '</td><td>' + x.rep + '</td><td>' + x.itemName + '</td><td>' + x.qty + '</td><td>' + x.subtotal.toFixed(2) + '</td><td>' + x.vat.toFixed(2) + '</td><td><b>' + x.net.toFixed(2) + '</b></td><td><span class="badge badge-blue">' + x.payTerm + '</span></td><td><button class="btn-outline" onclick="delItem(\'invOrders\',' + i + ')">✕</button></td></tr>').join('');
+      document.getElementById('receiptsBody').innerHTML = state.receipts.map((x, i) => '<tr><td>' + x.date + '</td><td>' + x.from + '</td><td>' + x.method + '</td><td>' + x.amount.toFixed(2) + '</td><td>' + x.note + '</td><td><button class="btn-outline" onclick="delItem(\'receipts\',' + i + ')">✕</button></td></tr>').join('');
+      document.getElementById('purchasesBody').innerHTML = state.purchases.map((x, i) => '<tr><td>' + x.date + '</td><td>' + x.supplier + '</td><td>' + x.item + '</td><td>' + x.qty + '</td><td>' + x.amount.toFixed(2) + '</td><td><button class="btn-outline" onclick="delItem(\'purchases\',' + i + ')">✕</button></td></tr>').join('');
+      document.getElementById('expBody').innerHTML = state.expenses.map((x, i) => '<tr><td>' + x.date + '</td><td>' + x.cat + '</td><td>' + x.desc + '</td><td>' + x.amount.toFixed(2) + '</td><td><button class="btn-outline" onclick="delItem(\'expenses\',' + i + ')">✕</button></td></tr>').join('');
+      document.getElementById('customersBody').innerHTML = state.customers.map((x, i) => {
+        const billed = state.invOrders.filter(o => o.client.toLowerCase() === x.name.toLowerCase()).reduce((s, o) => s + o.net, 0);
+        const paid = state.receipts.filter(r => r.from.toLowerCase() === x.name.toLowerCase()).reduce((s, r) => s + r.amount, 0);
         const due = Math.max(0, billed - paid);
-        return `<tr><td><button class="btn-wa" onclick="sendWhatsApp('${safeC}', ${due}, '${safeP}', 'Pending Balance Reminder')">WhatsApp</button></td><td>${x.code}</td><td>${x.name}</td><td>${x.rep}</td><td>${x.limit.toFixed(2)}</td><td>${x.phone}</td><td><button class="btn-outline" onclick="delItem('customers',${i})">✕</button></td></tr>`;
+        return '<tr><td><button class="btn-wa" onclick="sendWhatsApp(\'' + esc(x.name) + '\',' + due + ',\'' + esc(x.phone) + '\',\'Pending Balance Reminder\')">WhatsApp</button></td><td>' + x.code + '</td><td>' + x.name + '</td><td>' + x.rep + '</td><td>' + x.limit.toFixed(2) + '</td><td>' + x.phone + '</td><td><button class="btn-outline" onclick="delItem(\'customers\',' + i + ')">✕</button></td></tr>';
       }).join('');
-      document.getElementById('skuBody').innerHTML = state.skus.map((x,i)=>`<tr><td>${x.code}</td><td>${x.name}</td><td>${x.store}</td><td>${x.type}</td><td>${x.qty}</td><td>${x.price.toFixed(2)}</td><td><button class="btn-outline" onclick="delItem('skus',${i})">✕</button></td></tr>`).join('');
+      document.getElementById('skuBody').innerHTML = state.skus.map((x, i) => '<tr><td>' + x.code + '</td><td>' + x.name + '</td><td>' + x.store + '</td><td>' + x.type + '</td><td>' + x.qty + '</td><td>' + x.price.toFixed(2) + '</td><td><button class="btn-outline" onclick="delItem(\'skus\',' + i + ')">✕</button></td></tr>').join('');
     }
     document.getElementById('manualContent').innerHTML = manuals.ta;
     render();
